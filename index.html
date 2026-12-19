@@ -417,12 +417,63 @@ details[open] summary::after{content:" ‹"}
 .outfit-mode[hidden]{display:none}
 .outfit-mode{margin:8px 0 2px;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
 .outfit-mode .check-inline{margin:0;justify-self:start}
+
+/* v7 기능 (예전 카드 모양 유지) */
+#outfitPanel > .pt-seg{margin-bottom:8px}
+#outfitDrawView > .toolbar{flex-wrap:nowrap}
+.outfit-card-top .outfit-list-btn,.outfit-card-top .or-layer-add{flex:none;height:calc(20px * var(--fs,1));padding:0 7px;font-size:calc(10.5px * var(--fs,1));font-weight:400}
+.outfit-card-top .outfit-list-btn[aria-expanded="true"]{border-color:var(--accent);color:var(--accent-ink)}
+.outfit-card.has-layer .or-layer-add{display:none}
+.outfit-layer{margin-top:5px}
+.outfit-layer.hidden{display:none}
+.outfit-layer .or-sub{display:block;font-size:calc(10.5px * var(--fs,1));color:var(--muted);margin-bottom:3px}
+.outfit-layer .outfit-controls select{flex:1;min-width:0}
+.outfit-card.is-covered .outfit-select{opacity:.5}
+.outfit-inline-list{margin-top:6px;max-height:260px;overflow-y:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper)}
+.outfit-inline-list.hidden{display:none}
+.ol-group{font-size:calc(10.5px * var(--fs,1));font-weight:600;color:var(--accent-ink);padding:7px 9px 2px}
+.ol-row{display:block;width:100%;height:auto!important;text-align:left;border:0;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent);border-radius:0;background:transparent;padding:6px 9px;font-weight:400}
+.ol-group + .ol-row{border-top:0}
+.ol-row b{display:block;font-size:calc(12px * var(--fs,1));font-weight:600;color:var(--ink)}
+.ol-row span{display:block;margin-top:1px;font-size:calc(10.5px * var(--fs,1));line-height:1.45;color:var(--muted)}
+.ol-row:hover{background:var(--soft)}
+.ol-row.on{background:var(--soft)}
+.ol-row.on b{color:var(--accent-ink)}
+.ol-empty{padding:10px;font-size:calc(11px * var(--fs,1));color:var(--muted)}
+.ol-chips{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 8px}
+.ol-chip{height:calc(24px * var(--fs,1));padding:0 9px;font-size:calc(11px * var(--fs,1));font-weight:400}
+.ol-chip.active{background:var(--accent);border-color:var(--accent-edge);color:var(--on-accent)}
+#outfitListSearch{width:100%;margin-bottom:6px}
+.ol-rows{border:1px solid var(--line);border-radius:var(--radius);background:var(--field);overflow:hidden}
+.outfit-paste{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;margin:6px 0 2px}
+.outfit-paste[hidden]{display:none}
+.outfit-paste input{min-width:0}
+.outfit-paste-note{grid-column:1/-1;margin:0;font-size:calc(10.5px * var(--fs,1));line-height:1.45;color:var(--muted)}
+#outfitPasteToggle.active{border-color:var(--accent);color:var(--accent-ink)}
+@media (max-width:460px){#outfitDrawView .outfit-mode-sum{display:none}}
+.pt-brand-wrap{display:flex;align-items:baseline;gap:6px}
+.pt-ver{height:auto;border:0;background:none;padding:0;font-size:calc(10px * var(--fs,1));font-weight:400;color:var(--faint);letter-spacing:0}
+.pt-ver:hover{color:var(--accent-ink)}
+.pt-version{margin-top:10px;border:1px solid var(--line);border-radius:var(--radius);background:var(--field);padding:9px 12px}
+.pt-version summary{cursor:pointer;font-size:calc(12px * var(--fs,1));font-weight:600;color:var(--accent-ink)}
+.pt-version ul{margin:6px 0 2px;padding-left:16px;font-size:calc(11.5px * var(--fs,1));line-height:1.6;color:var(--ink)}
+.pt-version-old{margin-top:6px;border-top:1px solid var(--line);padding-top:6px}
+.pt-version-old summary{font-size:calc(11px * var(--fs,1));font-weight:400;color:var(--muted)}
+.pt-version-entry{margin-top:6px}
+.pt-version-head{font-size:calc(11px * var(--fs,1));font-weight:600;color:var(--muted)}
+#outfitSetText{min-height:96px;margin:6px 0 2px}
+.outfit-set-list{display:grid;gap:4px;margin-top:4px}
+.outfit-set-row{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:calc(11.5px * var(--fs,1));border:1px solid var(--line);border-radius:var(--radius);padding:5px 8px;background:var(--paper)}
+.outfit-set-row span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body>
   <div class="pt-app" id="toolboxWindow">
     <header class="pt-header">
-      <button class="pt-brand" type="button" data-route="home" aria-label="P. Toolbox 홈">TOOLBOX</button>
+      <div class="pt-brand-wrap">
+        <button class="pt-brand" type="button" data-route="home" aria-label="P. Toolbox 홈">TOOLBOX</button>
+        <button class="pt-ver" type="button" id="ptVersionBadge" aria-label="버전과 수정 내역 보기">v7</button>
+      </div>
       <div class="pt-header-actions">
         <button class="pt-link" type="button" id="ptThemeOpen" data-settings-open="theme">테마</button>
         <button class="pt-link" type="button" id="openRoomSettings" data-settings-open="data">설정</button>
@@ -457,6 +508,14 @@ details[open] summary::after{content:" ‹"}
             <span class="home-room-desc">프롬프트 보관함 · 사진 갤러리</span>
           </button>
         </div>
+        <details class="pt-version" id="ptVersionCard">
+          <summary><span id="ptVersionTitle">이번에 바뀐 것</span></summary>
+          <div class="pt-version-now" id="ptVersionNow"></div>
+          <details class="pt-version-old">
+            <summary>지난 버전 내역</summary>
+            <div id="ptVersionOld"></div>
+          </details>
+        </details>
       </section>
 
       <!-- PROMPT RANDOM -->
@@ -580,14 +639,26 @@ details[open] summary::after{content:" ‹"}
 
       <!-- OUTFIT RANDOM -->
       <section class="tab-panel" id="outfitPanel">
+        <div class="pt-seg" role="tablist" aria-label="옷 뽑기 화면">
+          <button type="button" class="active" data-outfit-view="draw" role="tab" aria-selected="true">뽑기</button>
+          <button type="button" data-outfit-view="list" role="tab" aria-selected="false">옷 목록</button>
+        </div>
+
+        <div id="outfitDrawView">
         <div class="toolbar">
           <button class="primary" id="outfitRandomAll" type="button">전체 랜덤</button>
           <button id="outfitFillEmpty" type="button">빈 항목만 랜덤</button>
           <button id="outfitReset" type="button">초기화</button>
           <div class="outfit-mode-head">
             <span class="outfit-mode-sum" id="outfitModeSum">합쳐서 · 전신</span>
+            <button type="button" class="outfit-mode-toggle" id="outfitPasteToggle" aria-expanded="false" aria-controls="outfitPasteRow">붙여넣기</button>
             <button type="button" class="outfit-mode-toggle" id="outfitModeToggle" aria-expanded="false" aria-controls="outfitModePanel">설정 <span aria-hidden="true">▾</span></button>
           </div>
+        </div>
+        <div class="outfit-paste" id="outfitPasteRow" hidden>
+          <input id="outfitPasteInput" type="text" placeholder="태그를 붙여넣으세요 (쉼표로 구분)" aria-label="되살릴 태그">
+          <button class="primary" id="outfitPasteApply" type="button">세팅</button>
+          <p class="outfit-paste-note" id="outfitPasteNote">예전에 뽑은 영어 태그를 넣으면 그 조합으로 칸을 맞춰요.</p>
         </div>
         <div class="outfit-mode" id="outfitModePanel" hidden>
           <span class="field-label">의상</span>
@@ -631,6 +702,13 @@ details[open] summary::after{content:" ‹"}
           </div>
           <div id="outfitFavoritesList" class="outfit-favorites"><span class="empty-note">저장된 의상 프롬프트가 없습니다.</span></div>
         </section>
+        </div>
+
+        <div id="outfitListView" class="hidden">
+          <div class="ol-chips" id="outfitListChips" role="group" aria-label="옷 종류"></div>
+          <input id="outfitListSearch" type="search" placeholder="이름·설명으로 찾기" aria-label="옷 목록 검색">
+          <div class="ol-rows" id="outfitListRows" role="listbox" aria-label="옷 목록"></div>
+        </div>
       </section>
 
       <!-- PROMPT EDITOR -->
@@ -988,6 +1066,24 @@ details[open] summary::after{content:" ‹"}
             <input id="importRoomJsonFile" type="file" accept=".json,application/json" hidden>
           </div>
           <p class="tiny-note" id="roomJsonStatus"></p>
+        </section>
+
+        <section class="settings-card" id="settingsOutfitSet">
+          <h2 class="settings-title">옷 세트 가져오기</h2>
+          <p class="tiny-note">템플릿을 복사해서 챗지피티 같은 AI에게 붙이고, 받은 결과를 파일로 올리거나 아래에 붙여 넣으면 옷 뽑기 칸에 더해져요. 이미 있는 아이템은 건너뛰어요.</p>
+          <div class="output-actions">
+            <button id="outfitSetTemplate" type="button">템플릿 복사</button>
+            <button id="outfitSetUpload" type="button">파일 올리기</button>
+            <input id="outfitSetFile" type="file" accept=".txt,.tsv,.csv,.md,text/plain" hidden>
+          </div>
+          <textarea id="outfitSetText" spellcheck="false" placeholder="AI가 준 결과를 여기에 붙여 넣기"></textarea>
+          <p class="tiny-note" id="outfitSetPreview"></p>
+          <div class="output-actions">
+            <button class="primary" id="outfitSetAdd" type="button">추가</button>
+            <button id="outfitSetClear" type="button">비우기</button>
+          </div>
+          <div class="field-label">가져온 세트</div>
+          <div id="outfitSetList" class="outfit-set-list"></div>
         </section>
 
         <section class="settings-card">
@@ -5444,8 +5540,8 @@ function startPromptToolbox() {
       ['butter yellow','버터 옐로','#f2e3a0'],['lemon yellow','레몬 옐로','#f2dd4a'],['rust orange','러스트 오렌지','#b5532a'],['terracotta','테라코타','#c56b4c']
     ];
     const PT_OUTFIT_COLORLESS = new Set(['style','palette','framing']);
-    const PT_COLOR_WORDS_EN = /(?:\b(?:off-white|black|white|ivory|cream|beige|camel|chocolate|brown|taupe|charcoal|gray|grey|heather|silver|gold|golden|red|burgundy|wine|cherry|scarlet|crimson|coral|pink|blush|lavender|lilac|plum|purple|violet|navy|cobalt|blue|sky|powder|teal|mint|sage|olive|green|forest|emerald|mustard|yellow|butter|lemon|orange|rust|terracotta|tan|nude|khaki)\b(?:\s+and\s+|\s*,\s*|\s+)?)+/gi;
-    const PT_COLOR_WORDS_KO = /(?:(?:블랙|화이트|오프화이트|아이보리|크림|베이지|카멜|브라운|토프|차콜|그레이|회색|실버|골드|금빛|레드|빨간|버건디|와인|체리|스칼렛|코랄|핑크|분홍|라벤더|라일락|플럼|퍼플|보라|네이비|코발트|블루|파란|스카이|파우더|틸|민트|세이지|올리브|그린|초록|에메랄드|머스터드|옐로|노란|버터|레몬|오렌지|러스트|테라코타|검은|검정|흰|하얀|탄|누드|카키)(?:\s*·\s*|\s*와\s*|\s*과\s*|\s+)?)+/g;
+    const PT_COLOR_WORDS_EN = /(?:\b(?:dark|pale|off-white|black|white|ivory|cream|beige|camel|chocolate|brown|taupe|charcoal|gray|grey|heather|silver|gold|golden|red|burgundy|wine|cherry|scarlet|crimson|coral|pink|blush|lavender|lilac|plum|purple|violet|navy|cobalt|blue|sky|powder|teal|mint|sage|olive|green|forest|emerald|mustard|yellow|butter|lemon|orange|rust|terracotta|tan|nude|khaki)\b(?:\s+and\s+|\s*,\s*|\s+)?)+/gi;
+    const PT_COLOR_WORDS_KO = /(?:(?:다크|진한|연한|블랙|화이트|오프화이트|아이보리|크림|베이지|카멜|브라운|토프|차콜|그레이|회색|실버|골드|금빛|레드|빨간|버건디|와인|체리|스칼렛|코랄|핑크|분홍|라벤더|라일락|플럼|퍼플|보라|네이비|코발트|블루|파란|스카이|파우더|틸|민트|세이지|올리브|그린|초록|에메랄드|머스터드|옐로|노란|버터|레몬|오렌지|러스트|테라코타|검은|검정|흰|하얀|탄|누드|카키)(?:\s*·\s*|\s*와\s*|\s*과\s*|\s+)?)+/g;
     let ptOutfitColorRandom = !!loadStorage('promptToolbox.outfitColorRandom', false);
     function ptOutfitColorOf(card){
       const value = card?.dataset.color;
@@ -5459,7 +5555,7 @@ function startPromptToolbox() {
       dot.style.background = color ? color[2] : 'transparent';
       dot.classList.toggle('none', !color);
       button.querySelector('.outfit-color-name').textContent = color ? color[1] : '색 없음';
-      card.querySelectorAll('.outfit-color-row').forEach(row => row.classList.toggle('on', row.dataset.value === (card.dataset.color || '')));
+      card.querySelectorAll('.outfit-color-row').forEach(row => { if (row.parentElement.closest('.outfit-layer, .outfit-card') !== card) return; row.classList.toggle('on', row.dataset.value === (card.dataset.color || '')); });
     }
     function ptSetOutfitColor(card, value){
       card.dataset.color = value === '' || value === undefined ? '' : String(value);
@@ -5468,6 +5564,46 @@ function startPromptToolbox() {
     function ptRandomOutfitColor(card){
       if (!card.querySelector('.outfit-color-btn')) return;
       ptSetOutfitColor(card, Math.floor(Math.random() * PT_OUTFIT_COLORS.length));
+    }
+    // 색도 랜덤: 고른 색상 조합(팔레트) 안에서만 색을 고르고, 작은 장식에는 색을 안 붙임
+    const PT_PALETTE_ALIASES = [
+      [/\bblack\b|charcoal black/, 'black'], [/\bwhite\b|pearl|cool white/, 'white'], [/ivory|champagne/, 'ivory'], [/cream|ecru|oatmeal/, 'cream'],
+      [/beige/, 'beige'], [/camel/, 'camel'], [/chocolate|espresso|cocoa|dark brown|muted brown/, 'chocolate brown'], [/taupe/, 'taupe'],
+      [/charcoal/, 'charcoal gray'], [/gray|grey|stone/, 'heather gray'], [/silver/, 'silver'], [/gold/, 'gold'],
+      [/burgundy/, 'burgundy'], [/wine/, 'wine red'], [/cherry|\bred\b/, 'cherry red'], [/scarlet/, 'scarlet'], [/coral/, 'coral'],
+      [/dusty rose|dusty pink|powder pink/, 'dusty pink'], [/baby pink|pastel pink|\bpink\b/, 'baby pink'], [/lavender/, 'lavender'], [/lilac/, 'lilac'],
+      [/plum/, 'plum'], [/purple/, 'purple'], [/navy/, 'navy'], [/cobalt/, 'cobalt blue'], [/denim|indigo|slate blue|dusty blue/, 'denim blue'],
+      [/sky blue|icy blue|iridescent blue/, 'sky blue'], [/powder blue|pale blue/, 'powder blue'], [/teal/, 'teal'], [/mint/, 'mint'],
+      [/sage/, 'sage green'], [/olive/, 'olive'], [/forest green/, 'forest green'], [/emerald/, 'emerald'], [/mustard/, 'mustard'],
+      [/butter/, 'butter yellow'], [/lemon/, 'lemon yellow'], [/rust/, 'rust orange'], [/terracotta/, 'terracotta']
+    ];
+    const PT_NEUTRAL_COLORS = ['black','white','ivory','cream','beige','charcoal gray','heather gray','navy','chocolate brown','camel','taupe'];
+    const PT_COLOR_MAIN = new Set(['top','bottom','layer','outerwear','footwear','bag','headwear','legwear']);
+    function ptColorIndex(name){ return PT_OUTFIT_COLORS.findIndex(c => c[0] === name); }
+    function ptPaletteColors(){
+      const card = outfitCategoryGrid?.querySelector('[data-outfit-category="palette"]');
+      const select = card?.querySelector('.outfit-select');
+      if (!select || select.value === '' || !card.querySelector('.outfit-enabled').checked) return [];
+      const text = String(outfitValues('palette')[Number(select.value)]?.[0] || '').toLowerCase();
+      const out = [];
+      PT_PALETTE_ALIASES.forEach(([rx, name]) => { if (rx.test(text) && !out.includes(name)) out.push(name); });
+      if (/monochrome|all-black/.test(text) && !out.length) out.push('black');
+      if (/all-white/.test(text)) out.push('white');
+      return out;
+    }
+    function ptColorizeCards(cards){
+      let pool = ptPaletteColors();
+      if (!pool.length) {
+        const neutrals = PT_NEUTRAL_COLORS.slice().sort(() => Math.random() - 0.5).slice(0, 2);
+        const accents = PT_OUTFIT_COLORS.map(c => c[0]).filter(n => !PT_NEUTRAL_COLORS.includes(n));
+        pool = [...neutrals, accents[Math.floor(Math.random() * accents.length)]];
+      }
+      cards.forEach(card => {
+        if (!card.querySelector('.outfit-color-btn')) return;
+        const id = card.dataset.outfitCategory || (card.classList.contains('outfit-layer') ? 'layer' : '');
+        if (!PT_COLOR_MAIN.has(id) && Math.random() < 0.7) { ptSetOutfitColor(card, ''); return; }
+        ptSetOutfitColor(card, ptColorIndex(pool[Math.floor(Math.random() * pool.length)]));
+      });
     }
     function ptCloseOutfitColorPanels(except = null){
       document.querySelectorAll('.outfit-color-panel').forEach(panel => {
@@ -5511,6 +5647,7 @@ function startPromptToolbox() {
     }
     function ptApplyOutfitColor(item, color){
       if (!color) return item;
+      if (/^(no |bare legs)/i.test(String(item[0]))) return item;
       const clean = (text, pattern) => String(text).replace(pattern, ' ').replace(/\s{2,}/g, ' ').replace(/^[\s,·]+|[\s,·]+$/g, '').trim();
       const en = clean(item[0], PT_COLOR_WORDS_EN) || item[0];
       const koText = clean(item[1], PT_COLOR_WORDS_KO) || item[1];
@@ -6129,7 +6266,7 @@ function startPromptToolbox() {
     let ptOutfitRange = loadStorage('promptToolbox.outfitRange', 'full');
     if (!['full','half'].includes(ptOutfitRange)) ptOutfitRange = 'full';
     const PT_STRICT_VIBES = ['fantasy','uniform','home','traditional'];
-    const PT_HALF_HIDDEN = new Set(['legwear','footwear','framing']);
+    const PT_HALF_HIDDEN = new Set(['bottom','legwear','footwear','framing']);
     const PT_LOWER_RX = /trouser|pants|jeans|slacks|chinos|shorts|skirt|hem\b|hemline|bloomers|anklet|shoe|sock|ankle|waistband|leg\b|legs/i;
     const PT_BOTTOM_EN = /skirt|pants|trousers|jeans|shorts|slacks|chinos|leggings|bloomers|joggers|sweatpants|hakama|denim$|\bdenim\b(?! jacket| shirt)/i;
     const PT_BOTTOM_KO = /스커트|치마|바지|팬츠|슬랙스|쇼츠|레깅스|조거|치노|하카마|블루머|청바지|와이드 진|스트레이트 진|배기 진|데님$/;
@@ -6171,12 +6308,39 @@ function startPromptToolbox() {
       const hit = PT_STYLE_SIGNATURE.find(([rx]) => rx.test(String(style[0]).toLowerCase()));
       return hit ? hit[1] : null;
     }
+    // 칼라(깃)·목선 겹침 막기: 옷 자체에 깃이나 목선이 있으면 깃 디테일을 안 붙임
+    const PT_NECK_DETAIL_RX = /collar|lapel|neckline|\bneck\b|cowl|high neck/;
+    const PT_HAS_NECK_RX = /collar|lapel|hood|hoodie|turtleneck|mock-neck|high-neck|off-shoulder|strapless|halter|one-shoulder|cowl|scoop-neck|shirt|polo|blazer|suit|tuxedo|uniform|tailcoat|cassock|tunic|kimono|qipao|hanbok|jeogori|changshan|robe|apron|jersey|track jacket|button-down|button-up|henley|camisole|corset|bodice|waistcoat|vest/;
+    function ptSelectedOutfitText(ids){
+      return ids.map(k => {
+        const card = outfitCategoryGrid?.querySelector(`[data-outfit-category="${k}"]`);
+        const select = card?.querySelector('.outfit-select');
+        if (!select || select.value === '' || !card.querySelector('.outfit-enabled').checked) return '';
+        return String(outfitValues(k)[Number(select.value)]?.[0] || '').toLowerCase();
+      }).join(' | ');
+    }
+    function ptNeckOk(id, item){
+      if (id !== 'detail' || !PT_NECK_DETAIL_RX.test(String(item[0]).toLowerCase())) return true;
+      const base = ptSelectedOutfitText(['top']) + ' | ' + String(ptLayerItem(ptOutfitCard('top'))?.[0] || '').toLowerCase();
+      const outer = ptSelectedOutfitText(['outerwear']);
+      if (PT_HAS_NECK_RX.test(base)) return false;
+      if (/collar|lapel/.test(String(item[0]).toLowerCase()) && /collar|lapel|hood/.test(outer)) return false;
+      return true;
+    }
     function ptOutfitFilter(id, list){
       const byGender = list.filter(item => ptGenderOk(item, ptEffectiveGender(id)));
-      let out = byGender.filter(item => ptHalfOk(id, item));
+      let out = byGender.filter(item => ptHalfOk(id, item) && ptNeckOk(id, item));
       if (id !== 'style') {
         const style = ptOutfitStyleItem();
         if (style) { const fit = out.filter(item => ptVibeOk(item, ptMeta(style[0])[1])); if (fit.length) out = fit; }
+        if (id === 'bottom') {
+          const top = ptOutfitSelected('top');
+          if (top) {
+            const tv = ptMeta(top[0])[1], tg = ptMeta(top[0])[0];
+            const fit = out.filter(item => { const [g, v] = ptMeta(item[0]); return (tg === 'm' ? g !== 'f' : true) && (!v.length || !tv.length || v.some(x => tv.includes(x))); });
+            if (fit.length) out = fit;
+          }
+        }
         const sig = id === 'framing' ? null : ptStyleSignature();
         if (sig && (id === 'palette' || Math.random() < 0.85)) { const own = out.filter(item => sig.test(String(item[0]).toLowerCase())); if (own.length) out = own; }
       }
@@ -6197,10 +6361,14 @@ function startPromptToolbox() {
         const card = outfitCategoryGrid.querySelector(`[data-outfit-category="${id}"]`); if (!card) return;
         const select = card.querySelector('.outfit-select');
         const current = select.value;
-        const g = ptOutfitGender;
-        const html = outfitValues(id).map((item, index) => ptGenderOk(item, g) ? `<option value="${index}">${escapeHtml(item[1])}</option>` : '').join('');
-        select.innerHTML = '<option value="">— 랜덤 / 직접 선택 —</option>' + html;
+        select.innerHTML = '<option value="">— 랜덤 / 직접 선택 —</option>' + ptOptionsHtml(id, ptOutfitGender);
         select.value = [...select.options].some(option => option.value === current) ? current : '';
+        const layerSelect = card.querySelector('.outfit-layer-select');
+        if (layerSelect) {
+          const layerCurrent = layerSelect.value;
+          layerSelect.innerHTML = '<option value="">— 직접 선택 —</option>' + ptOptionsHtml('top', ptOutfitGender, { layer: true });
+          layerSelect.value = [...layerSelect.options].some(option => option.value === layerCurrent) ? layerCurrent : '';
+        }
       });
     }
     function ptApplyOutfitRange(){
@@ -6209,15 +6377,20 @@ function startPromptToolbox() {
     }
     function ptOutfitUpdateDescs(){
       if (!outfitCategoryGrid) return;
+      const onePiece = ptTopIsOnePiece();
       outfitCategoryOrder.forEach(id => {
         const card = outfitCategoryGrid.querySelector(`[data-outfit-category="${id}"]`); if (!card) return;
         const desc = card.querySelector('.outfit-desc'); if (!desc) return;
         const select = card.querySelector('.outfit-select');
         const item = select.value === '' ? null : outfitValues(id)[Number(select.value)];
-        const hits = item ? ptOutfitGlossaryFor(item[0]) : [];
-        desc.replaceChildren();
-        hits.forEach(([term, text]) => { const line = document.createElement('div'); const b = document.createElement('b'); b.textContent = term; line.append(b, document.createTextNode(` — ${text}`)); desc.appendChild(line); });
-        desc.classList.toggle('hidden', !hits.length);
+        const lines = [];
+        if (id === 'bottom' && onePiece) lines.push(['', '원피스·한 벌을 골라서 하의는 비워 둬요.']);
+        else if (item) { const text = ptOutfitDescText(item); if (text) lines.push([item[1], text]); }
+        if (id === 'top') { const layerItem = ptLayerItem(card); if (layerItem) lines.push([`겹침 ${layerItem[1]}`, ptOutfitDescText(layerItem)]); }
+        desc.replaceChildren(...lines.map(([term, text]) => { const line = document.createElement('div'); if (term) { const b = document.createElement('b'); b.textContent = term; line.append(b, document.createTextNode(text ? ` — ${text}` : '')); } else line.textContent = text; return line; }));
+        desc.classList.toggle('hidden', !lines.length);
+        card.classList.toggle('has-excluded', outfitExcluded[id].size > 0);
+        if (id === 'top') card.classList.toggle('has-layer', !!ptLayerEl(card) && !ptLayerEl(card).classList.contains('hidden'));
       });
     }
     function ptInitOutfitModes(){
@@ -6247,6 +6420,491 @@ function startPromptToolbox() {
       }));
       paint(); ptRebuildOutfitOptions(); ptApplyOutfitRange(); updateOutfitOutput();
     }
+    const PT_TB = [["top", "티셔츠", "plain white tee", "흰 반팔 티", "u", ["casual", "minimal", "street", "classic"], "무늬 없는 기본 흰 반팔 티셔츠"], ["top", "티셔츠", "plain black tee", "검은 반팔 티", "u", ["casual", "minimal", "street", "gothic"], "무늬 없는 기본 검은 반팔 티셔츠"], ["top", "티셔츠", "boxy cropped tee", "박시 크롭 티", "f", ["casual", "street", "minimal"], "네모나게 떨어지고 배 위에서 끝나는 짧은 티셔츠"], ["top", "티셔츠", "fitted baby tee", "베이비 티", "f", ["casual", "street", "romantic"], "몸에 딱 붙는 작고 짧은 반팔 티"], ["top", "티셔츠", "oversized graphic tee", "오버핏 그래픽 티", "u", ["casual", "street", "sporty"], "큼직한 그림이 찍힌 품 넉넉한 반팔 티"], ["top", "티셔츠", "washed vintage band tee", "빈티지 밴드 티", "u", ["street", "vintage", "casual", "gothic"], "색이 바래고 밴드 그림이 찍힌 낡은 느낌의 티셔츠"], ["top", "티셔츠", "striped long-sleeve tee", "스트라이프 긴팔 티", "u", ["casual", "minimal", "resort", "classic"], "가로 줄무늬가 들어간 긴팔 티셔츠"], ["top", "티셔츠", "layered long-sleeve under a short-sleeve tee", "긴팔 위 반팔 레이어드 티", "u", ["street", "casual"], "긴팔 티 위에 반팔 티를 겹쳐 입은 모양"], ["top", "티셔츠", "mock-neck tee", "모크넥 티", "u", ["minimal", "casual", "classic"], "목이 손가락 한 마디만큼 살짝 올라온 티셔츠"], ["top", "티셔츠", "waffle-knit henley", "와플 헨리넥 티", "m", ["casual", "outdoor", "vintage"], "와플처럼 칸칸이 짠 원단에 목 앞에만 단추가 있는 긴팔 티"], ["top", "티셔츠", "pocket tee", "포켓 티", "m", ["casual", "minimal", "vintage"], "가슴에 작은 주머니 하나가 달린 기본 반팔 티"], ["top", "티셔츠", "ringer tee", "링거 티", "u", ["casual", "vintage", "street"], "목둘레와 소매 끝에만 다른 색 테두리가 둘러진 티셔츠"], ["top", "티셔츠", "soccer jersey", "축구 유니폼 상의", "u", ["sporty", "street", "casual"], "줄무늬나 배색이 들어간 반질한 축구 유니폼 티"], ["top", "셔츠·블라우스", "crisp white button-down shirt", "흰 버튼다운 셔츠", "u", ["classic", "minimal", "academia", "formal", "casual"], "깃 끝을 단추로 고정한 빳빳한 흰 셔츠"], ["top", "셔츠·블라우스", "oversized button-up shirt", "오버핏 버튼업 셔츠", "u", ["casual", "minimal", "street"], "엉덩이를 덮는 품 큰 단추 셔츠"], ["top", "셔츠·블라우스", "oxford shirt worn untucked", "셔츠 빼 입은 옥스퍼드 셔츠", "m", ["casual", "academia", "classic"], "도톰한 면 셔츠를 바지 밖으로 빼 입은 모양"], ["top", "셔츠·블라우스", "striped poplin shirt", "스트라이프 셔츠", "u", ["casual", "minimal", "classic"], "얇은 세로 줄무늬가 들어간 빳빳한 셔츠"], ["top", "셔츠·블라우스", "linen open-collar shirt", "린넨 오픈칼라 셔츠", "m", ["resort", "casual", "minimal"], "깃이 납작하게 펼쳐진 시원한 린넨 셔츠"], ["top", "셔츠·블라우스", "flannel check shirt", "플란넬 체크 셔츠", "u", ["casual", "outdoor", "vintage", "street"], "보들하게 기모가 난 체크무늬 셔츠"], ["top", "셔츠·블라우스", "denim shirt", "데님 셔츠", "u", ["casual", "vintage", "outdoor"], "청 원단으로 만든 단추 셔츠"], ["top", "셔츠·블라우스", "short-sleeve camp collar shirt", "반팔 캠프칼라 셔츠", "m", ["resort", "casual", "street", "vintage"], "깃이 납작하게 펼쳐진 넉넉한 반팔 셔츠"], ["top", "셔츠·블라우스", "hawaiian print shirt", "하와이안 셔츠", "m", ["resort", "casual", "vintage"], "큰 꽃·야자수 무늬가 찍힌 깃 넓은 반팔 셔츠"], ["top", "셔츠·블라우스", "rugby shirt", "럭비 셔츠", "m", ["casual", "sporty", "vintage", "academia"], "굵은 가로줄 몸판에 흰 카라가 달린 긴팔 셔츠"], ["top", "셔츠·블라우스", "polo shirt", "폴로 셔츠", "u", ["casual", "sporty", "academia", "classic"], "카라와 짧은 단추 여밈이 있는 반팔 피케 셔츠"], ["top", "셔츠·블라우스", "mandarin collar shirt", "차이나 칼라 셔츠", "m", ["eastern", "minimal", "classic"], "깃이 목을 따라 짧게 서 있는 셔츠"], ["top", "셔츠·블라우스", "silk blouse", "실크 블라우스", "f", ["classic", "romantic", "formal", "minimal"], "윤기 나고 부드럽게 흐르는 블라우스"], ["top", "셔츠·블라우스", "ruffled blouse", "러플 블라우스", "f", ["romantic", "vintage", "classic"], "깃이나 앞판에 주름 장식이 달린 블라우스"], ["top", "셔츠·블라우스", "puff-sleeve blouse", "퍼프소매 블라우스", "f", ["romantic", "vintage", "academia"], "어깨가 동그랗게 부푼 블라우스"], ["top", "셔츠·블라우스", "high-neck lace blouse", "하이넥 레이스 블라우스", "f", ["romantic", "vintage", "gothic", "classic"], "목을 높게 감싸는 레이스 블라우스"], ["top", "셔츠·블라우스", "sailor collar blouse", "세일러 블라우스", "f", ["academia", "romantic", "uniform", "vintage"], "등 뒤로 넓게 떨어지는 해군풍 깃이 달린 블라우스"], ["top", "셔츠·블라우스", "sheer chiffon blouse", "시스루 블라우스", "f", ["romantic", "classic", "formal"], "속이 비치는 하늘하늘한 블라우스"], ["top", "니트·스웨터", "cable-knit crewneck sweater", "꽈배기 크루넥 스웨터", "u", ["casual", "classic", "academia", "vintage"], "꽈배기 무늬로 도톰하게 짠 목이 둥근 스웨터"], ["top", "니트·스웨터", "turtleneck sweater", "터틀넥 스웨터", "u", ["classic", "minimal", "academia", "formal"], "목을 접어 감싸는 니트"], ["top", "니트·스웨터", "half-zip knit", "하프집업 니트", "m", ["casual", "classic", "minimal"], "목 앞에 반만 지퍼가 달린 니트"], ["top", "니트·스웨터", "oversized chunky knit sweater", "오버핏 굵은 니트", "u", ["casual", "romantic", "minimal"], "굵은 실로 짠 품 넉넉한 니트"], ["top", "니트·스웨터", "fitted ribbed knit top", "골지 니트 탑", "f", ["minimal", "casual", "classic"], "세로 골이 진 몸에 붙는 니트 상의"], ["top", "니트·스웨터", "off-shoulder knit top", "오프숄더 니트", "f", ["romantic", "casual"], "양 어깨가 드러나는 니트"], ["top", "니트·스웨터", "knit polo", "니트 폴로", "u", ["classic", "casual", "academia", "vintage"], "카라 달린 니트 상의"], ["top", "니트·스웨터", "striped knit sweater", "스트라이프 니트", "u", ["casual", "resort", "classic"], "가로 줄무늬로 짠 니트"], ["top", "니트·스웨터", "fuzzy mohair sweater", "모헤어 스웨터", "u", ["casual", "romantic", "vintage"], "털이 뿌옇게 일어난 보송한 니트"], ["top", "니트·스웨터", "argyle sweater", "아가일 스웨터", "u", ["academia", "vintage", "classic"], "마름모 무늬가 들어간 스웨터"], ["top", "니트·스웨터", "button-front knit cardigan", "버튼 니트 가디건", "u", ["casual", "romantic", "classic", "academia"], "앞을 단추로 여미는 니트 가디건"], ["top", "니트·스웨터", "cropped cardigan", "크롭 가디건", "f", ["romantic", "casual"], "배 위에서 끝나는 짧은 가디건"], ["top", "니트·스웨터", "soft wrap cardigan", "랩 가디건", "f", ["romantic", "casual", "minimal"], "앞판을 감싸 끈으로 묶는 부드러운 가디건"], ["top", "니트·스웨터", "oversized knit cardigan", "오버핏 니트 가디건", "u", ["casual", "minimal", "street"], "엉덩이를 덮는 굵은 니트 가디건"], ["top", "니트·스웨터", "varsity sweater", "바시티 스웨터", "u", ["academia", "sporty", "vintage"], "가슴에 큰 학교 글자가 붙은 스웨터"], ["top", "니트·스웨터", "nordic pattern knit sweater", "노르딕 니트", "u", ["casual", "outdoor", "vintage"], "눈송이·사슴 무늬가 둘러진 두툼한 겨울 니트"], ["top", "후디·맨투맨", "oversized hoodie", "오버핏 후디", "u", ["casual", "street", "sporty"], "엉덩이를 덮는 모자 달린 맨투맨"], ["top", "후디·맨투맨", "zip-up hoodie", "집업 후디", "u", ["casual", "street", "sporty"], "지퍼로 여미는 모자 달린 맨투맨"], ["top", "후디·맨투맨", "cropped zip-up hoodie", "크롭 집업 후디", "f", ["street", "sporty", "casual"], "배 위에서 끝나는 지퍼 후디"], ["top", "후디·맨투맨", "crewneck sweatshirt", "맨투맨", "u", ["casual", "sporty", "street", "minimal"], "목이 둥근 도톰한 면 맨투맨"], ["top", "후디·맨투맨", "faded vintage sweatshirt", "빈티지 맨투맨", "u", ["casual", "vintage", "street"], "색이 바래고 목이 살짝 늘어난 낡은 느낌의 맨투맨"], ["top", "후디·맨투맨", "fleece half-zip pullover", "플리스 하프집업", "u", ["outdoor", "casual", "street"], "보송한 털 원단에 목 앞만 지퍼인 맨투맨"], ["top", "후디·맨투맨", "track jacket", "트랙 재킷", "u", ["sporty", "street", "casual"], "소매 옆줄이 있는 지퍼 운동복 상의"], ["top", "조끼", "knit sweater vest", "니트 조끼", "u", ["academia", "casual", "classic", "vintage"], "소매 없이 몸통만 덮는 니트 조끼"], ["top", "조끼", "tailored waistcoat", "정장 조끼", "u", ["formal", "classic", "vintage"], "각 잡힌 단추 정장 조끼"], ["top", "조끼", "puffer vest", "패딩 조끼", "u", ["outdoor", "casual", "street"], "칸칸이 누빈 빵빵한 소매 없는 패딩"], ["top", "조끼", "utility vest", "유틸리티 조끼", "u", ["outdoor", "street", "casual"], "주머니가 많이 달린 작업용 조끼"], ["top", "민소매·크롭", "ribbed tank top", "골지 민소매", "u", ["casual", "minimal", "street", "sporty"], "세로 골이 진 몸에 붙는 민소매"], ["top", "민소매·크롭", "satin camisole", "새틴 캐미솔", "f", ["romantic", "minimal", "classic"], "가는 끈의 윤기 나는 민소매"], ["top", "민소매·크롭", "lace-trim camisole", "레이스 캐미솔", "f", ["romantic", "vintage"], "가장자리에 레이스를 단 민소매"], ["top", "민소매·크롭", "halter-neck top", "홀터넥 탑", "f", ["resort", "romantic", "street"], "목 뒤로 끈을 걸어 어깨가 드러나는 상의"], ["top", "민소매·크롭", "corset top", "코르셋 탑", "f", ["romantic", "gothic", "vintage", "fantasy"], "허리를 끈으로 조이는 몸에 붙는 상의"], ["top", "민소매·크롭", "tube top", "튜브 탑", "f", ["street", "resort", "casual"], "어깨끈 없이 가슴에 두르는 짧은 상의"], ["top", "전통·동양풍", "modern hanbok jeogori top", "생활한복 저고리", "u", ["eastern", "traditional", "minimal"], "고름과 깃을 살린 짧은 저고리 모양 상의"], ["top", "전통·동양풍", "chinese knot button jacket", "매듭단추 재킷", "u", ["eastern", "classic"], "천 매듭 단추로 여미는 차이나 칼라 상의"], ["top", "전통·동양풍", "samue top", "사무에 상의", "m", ["eastern", "casual", "outdoor"], "앞을 끈으로 여미는 일본식 작업복 상의"], ["top", "전통·동양풍", "haori over a tee", "티셔츠 위 하오리", "u", ["eastern", "street", "casual"], "티셔츠 위에 소매 넓은 일본식 겉옷을 열어 걸친 것"], ["top", "전통·동양풍", "linen wrap top", "린넨 여밈 상의", "u", ["eastern", "minimal", "resort"], "앞을 감싸 끈으로 묶는 린넨 상의"], ["top", "유니폼·직업", "school uniform shirt with a ribbon tie", "교복 셔츠와 리본", "f", ["uniform", "academia"], "흰 교복 셔츠에 목 리본을 단 것"], ["top", "유니폼·직업", "school uniform shirt with a necktie", "교복 셔츠와 넥타이", "m", ["uniform", "academia"], "흰 교복 셔츠에 넥타이를 맨 것"], ["top", "유니폼·직업", "bartender vest and shirt", "바텐더 조끼와 셔츠", "m", ["formal", "uniform"], "흰 셔츠 위에 몸에 맞는 검은 조끼"], ["top", "유니폼·직업", "chef's whites", "조리복", "u", ["uniform"], "요리사가 입는 흰 더블 버튼 상의"], ["top", "유니폼·직업", "basketball jersey", "농구 유니폼 상의", "u", ["sporty", "street"], "헐렁한 민소매 농구 유니폼"], ["top", "원피스·한 벌", "black knit mini dress", "블랙 니트 미니 원피스", "f", ["casual", "minimal", "street"], "몸에 붙는 짧은 검은 니트 원피스"], ["top", "원피스·한 벌", "turtleneck knit dress", "터틀넥 니트 원피스", "f", ["minimal", "classic", "casual"], "목을 감싸는 니트가 무릎까지 이어진 원피스"], ["top", "원피스·한 벌", "satin slip dress", "새틴 슬립 원피스", "f", ["romantic", "minimal", "classic"], "가는 끈의 윤기 나는 미끄러운 원피스"], ["top", "원피스·한 벌", "floral midi dress", "꽃무늬 미디 원피스", "f", ["romantic", "resort", "vintage"], "꽃무늬가 찍힌 종아리 길이 원피스"], ["top", "원피스·한 벌", "puff-sleeve mini dress", "퍼프소매 미니 원피스", "f", ["romantic", "vintage"], "어깨가 동그랗게 부푼 짧은 원피스"], ["top", "원피스·한 벌", "linen shirt dress", "린넨 셔츠 원피스", "f", ["resort", "minimal", "casual"], "셔츠처럼 단추로 여미는 린넨 원피스"], ["top", "원피스·한 벌", "wrap dress", "랩 원피스", "f", ["classic", "romantic"], "앞판을 감싸 허리끈으로 묶는 원피스"], ["top", "원피스·한 벌", "pinafore dress over a blouse", "블라우스 위 앞치마 원피스", "f", ["romantic", "academia", "vintage"], "블라우스 위에 멜빵처럼 걸치는 소매 없는 원피스"], ["top", "원피스·한 벌", "velvet mini dress", "벨벳 미니 원피스", "f", ["romantic", "formal", "vintage"], "보드라운 벨벳 짧은 원피스"], ["top", "원피스·한 벌", "corset bodice dress with a tulle skirt", "코르셋 튤 드레스", "f", ["romantic", "fantasy", "formal"], "허리를 조인 상의에 망사 치마가 부푼 드레스"], ["top", "원피스·한 벌", "gothic lolita dress", "고스로리 원피스", "f", ["gothic", "fantasy", "romantic"], "검은 레이스·프릴의 종 모양 원피스"], ["top", "원피스·한 벌", "qipao midi dress", "치파오 원피스", "f", ["eastern", "classic", "romantic"], "차이나 칼라와 사선 단추, 옆트임이 있는 몸에 붙는 원피스"], ["top", "원피스·한 벌", "hanbok with a full skirt", "치마 한복", "f", ["eastern", "traditional"], "짧은 저고리에 가슴부터 풍성한 치마"], ["top", "원피스·한 벌", "one-shoulder evening gown", "원숄더 드레스", "f", ["formal", "romantic"], "한쪽 어깨만 덮고 바닥까지 끌리는 드레스"], ["top", "원피스·한 벌", "maid apron dress", "메이드 원피스", "f", ["uniform", "romantic"], "검은 원피스에 프릴 흰 앞치마"], ["top", "원피스·한 벌", "fitted jumpsuit", "점프슈트", "f", ["minimal", "classic", "street"], "상의와 바지가 붙은 한 벌"], ["top", "원피스·한 벌", "denim overalls over a striped tee", "줄무늬 티와 청 멜빵바지", "u", ["casual", "vintage", "street"], "줄무늬 티 위에 청 멜빵바지"], ["top", "원피스·한 벌", "matching knit set", "니트 셋업", "f", ["casual", "minimal", "romantic"], "같은 니트로 맞춘 상하의 한 벌"], ["top", "원피스·한 벌", "tracksuit set", "트레이닝 셋업", "u", ["sporty", "street", "casual"], "같은 원단의 지퍼 상의와 운동복 바지 한 벌"], ["top", "원피스·한 벌", "silk pajama set", "실크 파자마", "u", ["home", "romantic", "minimal"], "카라 달린 실크 잠옷 상하의"], ["top", "원피스·한 벌", "slim navy suit", "네이비 슬림 정장", "m", ["formal", "classic"], "몸에 붙게 재단한 남색 재킷과 바지"], ["top", "원피스·한 벌", "charcoal three-piece suit", "차콜 쓰리피스", "m", ["formal", "classic", "vintage"], "재킷·조끼·바지를 다 갖춘 짙은 회색 정장"], ["top", "원피스·한 벌", "black tuxedo with a bow tie", "블랙 턱시도", "m", ["formal"], "깃이 반짝이는 검은 예복과 나비넥타이"], ["top", "원피스·한 벌", "relaxed linen suit", "린넨 셋업", "m", ["resort", "minimal", "classic"], "구김 있는 린넨으로 헐렁하게 맞춘 재킷과 바지"], ["top", "원피스·한 벌", "casual knit setup", "니트 셋업(남)", "m", ["casual", "minimal"], "같은 니트로 맞춘 편한 상의와 통바지"], ["top", "원피스·한 벌", "gakuran school uniform", "가쿠란", "m", ["uniform", "academia"], "목까지 단추를 채우는 깃 선 검은 일본식 교복"], ["top", "원피스·한 벌", "boys' school uniform with blazer", "남학생 교복", "m", ["uniform", "academia"], "교복 재킷·셔츠·넥타이·바지"], ["top", "원피스·한 벌", "traditional men's hanbok", "남자 한복", "m", ["eastern", "traditional"], "저고리·바지·두루마기를 갖춘 남자 한복"], ["top", "원피스·한 벌", "kimono with hakama", "하카마", "u", ["eastern", "traditional"], "기모노 위에 주름 잡힌 통 넓은 치마바지"], ["top", "원피스·한 벌", "butler tailcoat uniform", "집사 연미복", "m", ["formal", "uniform", "fantasy"], "뒤가 제비 꼬리처럼 긴 연미복과 조끼"], ["top", "원피스·한 벌", "military dress uniform", "군 예복", "m", ["uniform", "formal"], "가슴에 훈장을 단 각 잡힌 예복"], ["top", "원피스·한 벌", "prince's military-style coat", "왕자풍 군복 코트", "m", ["fantasy", "formal", "uniform"], "어깨 금술 견장과 가슴 금줄 장식의 코트"], ["top", "원피스·한 벌", "knight's tunic over chainmail", "기사 튜닉", "m", ["fantasy", "traditional"], "쇠고리 갑옷 위에 문장 그려진 천 상의"], ["top", "원피스·한 벌", "doctor's white coat over scrubs", "의사 가운", "u", ["uniform"], "수술복 위에 무릎 길이 흰 가운"], ["bottom", "청바지", "straight-leg jeans", "스트레이트 진", "u", ["casual", "minimal", "street", "classic"], "허벅지부터 발목까지 일자로 떨어지는 청바지"], ["bottom", "청바지", "wide-leg jeans", "와이드 진", "u", ["casual", "street", "minimal"], "통이 넓게 떨어지는 청바지"], ["bottom", "청바지", "baggy jeans", "배기 진", "u", ["street", "casual", "sporty"], "아주 헐렁하게 떨어지는 청바지"], ["bottom", "청바지", "low-rise wide jeans", "로우라이즈 와이드 진", "f", ["street", "casual"], "골반에 걸치는 통 넓은 청바지"], ["bottom", "청바지", "raw selvedge denim", "셀비지 생지 데님", "m", ["vintage", "casual", "outdoor", "classic"], "빨지 않아 짙고 빳빳한 청바지, 밑단을 접으면 흰 시접선이 보임"], ["bottom", "청바지", "distressed straight jeans", "찢청", "u", ["street", "casual", "vintage"], "무릎·허벅지를 해지게 찢은 일자 청바지"], ["bottom", "청바지", "black skinny jeans", "블랙 스키니 진", "u", ["street", "gothic", "casual"], "다리에 딱 붙는 검은 청바지"], ["bottom", "청바지", "carpenter jeans", "카펜터 진", "m", ["outdoor", "street", "vintage", "casual"], "옆에 망치 고리와 연장 주머니가 달린 헐렁한 작업 청바지"], ["bottom", "슬랙스·면바지", "wide pleated slacks", "와이드 핀턱 슬랙스", "u", ["classic", "minimal", "formal", "casual"], "허리 앞주름이 잡혀 통 넓게 떨어지는 정장 바지"], ["bottom", "슬랙스·면바지", "straight slacks", "일자 슬랙스", "u", ["classic", "minimal", "formal"], "발목까지 곧게 떨어지는 정장 바지"], ["bottom", "슬랙스·면바지", "black slacks", "블랙 슬랙스", "u", ["classic", "minimal", "formal"], "검은 정장 바지"], ["bottom", "슬랙스·면바지", "cream chinos", "크림 치노", "u", ["classic", "casual", "academia", "resort"], "크림색 면 바지"], ["bottom", "슬랙스·면바지", "corduroy pants", "코듀로이 바지", "u", ["vintage", "academia", "casual"], "세로 골이 볼록한 도톰한 바지"], ["bottom", "슬랙스·면바지", "cuffed trousers", "밑단 접은 바지", "m", ["classic", "vintage", "formal"], "밑단을 한 번 접어 올린 정장 바지"], ["bottom", "슬랙스·면바지", "high-waisted trousers", "하이웨이스트 바지", "f", ["classic", "vintage", "minimal"], "허리선을 배꼽 위로 올린 바지"], ["bottom", "슬랙스·면바지", "linen drawstring pants", "린넨 끈 바지", "u", ["resort", "minimal", "eastern"], "허리를 끈으로 조이는 헐렁한 린넨 바지"], ["bottom", "와이드·카고", "cargo pants", "카고 바지", "u", ["street", "outdoor", "casual", "sporty"], "허벅지 옆에 큰 주머니가 달린 바지"], ["bottom", "와이드·카고", "parachute pants", "파라슈트 바지", "u", ["street", "sporty"], "바스락거리는 얇은 나일론의 헐렁한 바지"], ["bottom", "와이드·카고", "balloon pants", "벌룬 팬츠", "u", ["street", "casual", "minimal"], "허벅지는 둥글게 부풀고 발목으로 좁아지는 바지"], ["bottom", "와이드·카고", "fatigue pants", "퍼티그 팬츠", "m", ["outdoor", "vintage", "street"], "앞에 큰 주머니가 달린 군용 작업 바지"], ["bottom", "와이드·카고", "painter pants", "페인터 팬츠", "m", ["outdoor", "vintage", "casual"], "흰 면에 망치 고리가 달린 헐렁한 작업 바지"], ["bottom", "와이드·카고", "hakama trousers", "하카마 바지", "u", ["eastern", "traditional"], "주름 잡힌 통 넓은 일본식 치마바지"], ["bottom", "반바지", "tailored bermuda shorts", "버뮤다 쇼츠", "u", ["classic", "minimal", "resort"], "무릎 위까지 오는 정장 반바지"], ["bottom", "반바지", "denim shorts", "청반바지", "u", ["casual", "resort", "street"], "청 원단 반바지"], ["bottom", "반바지", "biker shorts", "바이커 쇼츠", "f", ["sporty", "street", "casual"], "허벅지까지 붙는 짧은 쫄바지"], ["bottom", "반바지", "sweat shorts", "트레이닝 반바지", "u", ["sporty", "casual", "home"], "면 원단의 편한 반바지"], ["bottom", "반바지", "cargo shorts", "카고 반바지", "m", ["outdoor", "street", "casual"], "옆에 큰 주머니가 달린 무릎 길이 반바지"], ["bottom", "반바지", "nylon running shorts", "나일론 러닝 쇼츠", "u", ["sporty", "outdoor"], "가볍고 옆이 트인 짧은 달리기 반바지"], ["bottom", "치마", "pleated mini skirt", "플리츠 미니스커트", "f", ["academia", "street", "casual", "romantic"], "주름이 촘촘한 짧은 치마"], ["bottom", "치마", "plaid pleated skirt", "체크 플리츠 스커트", "f", ["academia", "vintage", "street", "uniform"], "체크무늬 주름 치마"], ["bottom", "치마", "tennis skirt", "테니스 스커트", "f", ["sporty", "academia", "casual"], "짧은 주름 테니스 치마"], ["bottom", "치마", "denim mini skirt", "데님 미니스커트", "f", ["casual", "street"], "청 원단 짧은 치마"], ["bottom", "치마", "long denim skirt", "롱 데님 스커트", "f", ["casual", "vintage", "minimal"], "발목까지 오는 청 치마"], ["bottom", "치마", "satin midi skirt", "새틴 미디스커트", "f", ["romantic", "minimal", "classic"], "윤기 나는 종아리 길이 치마"], ["bottom", "치마", "pencil skirt", "펜슬 스커트", "f", ["classic", "formal"], "무릎께까지 좁게 떨어지는 일자 치마"], ["bottom", "치마", "A-line skirt", "A라인 스커트", "f", ["classic", "romantic", "academia"], "아래로 갈수록 A자로 퍼지는 치마"], ["bottom", "치마", "tiered maxi skirt", "티어드 롱스커트", "f", ["romantic", "resort", "vintage"], "여러 단으로 층층이 퍼지는 긴 치마"], ["bottom", "치마", "tulle skirt", "튤 스커트", "f", ["romantic", "fantasy"], "얇은 망사가 여러 겹 부푼 치마"], ["bottom", "치마", "cargo mini skirt", "카고 미니스커트", "f", ["street", "sporty"], "큰 주머니가 달린 짧은 치마"], ["bottom", "치마", "knit mini skirt", "니트 미니스커트", "f", ["casual", "minimal", "romantic"], "니트로 짠 짧은 치마"], ["bottom", "치마", "suspender skirt", "멜빵 스커트", "f", ["romantic", "academia", "vintage"], "어깨끈이 달린 치마"], ["bottom", "운동복·편한 바지", "jogger pants", "조거 팬츠", "u", ["sporty", "casual", "street"], "발목을 고무단으로 오므린 편한 바지"], ["bottom", "운동복·편한 바지", "nylon track pants", "나일론 트랙 팬츠", "u", ["sporty", "street", "vintage"], "옆줄이 있는 바스락거리는 운동복 바지"], ["bottom", "운동복·편한 바지", "gray sweatpants", "회색 트레이닝 바지", "u", ["sporty", "casual", "home"], "도톰한 면의 편한 운동복 바지"], ["bottom", "운동복·편한 바지", "leggings", "레깅스", "f", ["sporty", "casual"], "발목까지 몸에 딱 붙는 신축성 바지"], ["bottom", "운동복·편한 바지", "leather pants", "가죽 바지", "u", ["street", "gothic", "formal"], "몸에 붙는 매끈한 가죽 바지"], ["bottom", "운동복·편한 바지", "pajama pants", "잠옷 바지", "u", ["home", "casual"], "헐렁하고 부드러운 잠옷 바지"]];
+    const PT_MALE_EXTRA = [["style", "korean oversized daily look", "한국 오버핏 데일리룩", "m", ["casual", "minimal", "street"], "품 큰 셔츠나 니트에 와이드 팬츠, 운동화로 맞춘 요즘 한국 남자 일상복"], ["style", "pinterest boyfriend knit look", "핀터레스트 남친 니트룩", "m", ["casual", "minimal", "classic", "academia"], "보송한 니트·셔츠 깃·면바지·로퍼로 부드럽게 맞춘 사진 잘 받는 남자 차림"], ["style", "clean office casual for men", "남자 오피스 캐주얼", "m", ["classic", "minimal", "formal", "casual"], "셔츠·니트·슬랙스·로퍼로 넥타이 없이 단정하게 입은 출근룩"], ["style", "japanese vintage americana", "일본식 빈티지 아메카지", "m", ["vintage", "casual", "outdoor", "classic"], "워크 재킷·생지 청바지·작업화를 오래 입은 느낌으로 맞춘 차림"], ["style", "gorpcore city look for men", "남자 시티 고프코어", "m", ["outdoor", "sporty", "street", "casual"], "바람막이·플리스·카고 바지·트레일 운동화로 맞춘 도시형 등산복 차림"], ["style", "soft layered knit look for men", "남자 소프트 니트 레이어드", "m", ["casual", "romantic", "minimal", "academia"], "셔츠 위 니트 조끼, 그 위 가디건처럼 부드러운 니트를 겹친 차림"], ["style", "minimal monotone menswear", "남자 원톤 미니멀", "m", ["minimal", "classic", "casual"], "한 가지 색 계열로 위아래를 맞춘 깔끔한 차림"], ["style", "retro sporty menswear", "남자 레트로 스포티", "m", ["sporty", "vintage", "street", "casual"], "트랙 재킷·링거 티·옛날 운동화의 80~90년대 운동복 차림"], ["outerwear", "boxy wool blouson", "박시 울 블루종", "m", ["casual", "classic", "minimal"], "허리에서 끝나고 품이 네모나게 넉넉한 울 점퍼"], ["outerwear", "suede blouson", "스웨이드 블루종", "m", ["casual", "vintage", "classic"], "허리 길이의 보들보들 기모 가죽 점퍼"], ["outerwear", "oversized single-breasted coat", "오버핏 싱글 코트", "m", ["classic", "minimal", "formal"], "어깨가 내려오고 단추가 한 줄인 무릎 길이 코트"], ["outerwear", "mountain parka", "마운틴 파카", "m", ["outdoor", "sporty", "street"], "모자와 큰 주머니가 달린 방수 등산 점퍼"], ["outerwear", "boa fleece jacket", "보아 플리스 재킷", "u", ["outdoor", "casual", "street"], "양털처럼 몽글몽글한 원단의 지퍼 재킷"], ["outerwear", "nylon down vest", "나일론 패딩 조끼", "m", ["outdoor", "casual", "street"], "칸칸이 누빈 소매 없는 패딩 조끼"], ["outerwear", "washed denim jacket", "워싱 데님 재킷", "u", ["casual", "vintage", "street"], "물 빠진 색의 허리 길이 청 재킷"], ["outerwear", "hooded varsity zip-up", "후드 바시티 집업", "m", ["street", "sporty", "casual"], "모자 달린 지퍼형 야구 점퍼"], ["outerwear", "knit zip-up cardigan", "니트 집업 가디건", "m", ["casual", "minimal", "classic"], "지퍼로 여미는 도톰한 니트 겉옷"], ["outerwear", "cropped work jacket", "크롭 워크 재킷", "m", ["outdoor", "vintage", "street"], "허리 위에서 끝나는 튼튼한 작업 재킷"], ["footwear", "three-eye leather derby shoes", "3홀 가죽 더비 슈즈", "m", ["classic", "casual", "street", "vintage"], "끈 구멍이 세 개인 둥근 앞코의 투박한 가죽 구두"], ["footwear", "gray retro running sneakers", "회색 레트로 러닝화", "m", ["casual", "sporty", "street", "vintage"], "회색 기모 가죽과 망사의 옛날 조깅 운동화"], ["footwear", "trail running shoes", "트레일 러닝화", "u", ["outdoor", "sporty", "street"], "밑창이 울퉁불퉁한 산길 달리기용 운동화"], ["footwear", "suede clogs", "스웨이드 클로그", "u", ["casual", "outdoor", "minimal"], "앞이 막히고 뒤가 트인 기모 가죽 나막신"], ["footwear", "sandals worn with socks", "양말에 신은 샌들", "u", ["casual", "street", "outdoor"], "두꺼운 양말 위에 신은 끈 샌들"], ["footwear", "white canvas sneakers with crew socks", "흰 캔버스화와 양말", "u", ["casual", "minimal", "academia"], "흰 천 운동화에 발목 위 양말이 보이게 신은 것"], ["footwear", "suede loafers", "스웨이드 로퍼", "m", ["classic", "casual", "minimal"], "보들보들 기모 가죽 단화"], ["accessory", "silver chain bracelet", "은 체인 팔찌", "u", ["casual", "street", "minimal"], "가는 은 사슬 팔찌"], ["accessory", "ball chain necklace", "볼체인 목걸이", "m", ["street", "casual"], "작은 쇠구슬이 줄지어 이어진 목걸이"], ["accessory", "crossbody phone pouch", "크로스 폰 파우치", "u", ["casual", "street", "minimal"], "휴대폰만 들어가는 작은 몸에 메는 주머니"], ["accessory", "knit muffler", "니트 머플러", "u", ["casual", "classic", "academia"], "목에 둘러 감는 도톰한 니트 목도리"], ["accessory", "digital wristwatch", "전자 손목시계", "u", ["casual", "sporty", "vintage", "street"], "숫자가 화면에 나오는 플라스틱 손목시계"], ["accessory", "carabiner keychain on belt loop", "벨트고리 카라비너 열쇠고리", "m", ["outdoor", "street", "casual"], "바지 고리에 건 등산용 고리와 열쇠"], ["headwear", "washed bucket hat", "워싱 버킷햇", "u", ["casual", "street", "outdoor"], "물 빠진 색의 챙이 아래로 둘러진 천 모자"], ["headwear", "fleece beanie", "플리스 비니", "u", ["outdoor", "casual", "street"], "보송한 털 원단 니트 모자"], ["headwear", "unstructured six-panel cap", "언스트럭처 볼캡", "u", ["casual", "minimal", "street"], "앞판이 흐물하게 눌리는 부드러운 야구모자"], ["headwear", "wool flat cap", "울 헌팅캡", "m", ["vintage", "classic", "academia"], "울로 만든 앞이 납작한 챙 모자"], ["bag", "nylon messenger bag", "나일론 메신저백", "m", ["street", "casual", "sporty"], "덮개가 앞을 덮는 대각선으로 메는 나일론 가방"], ["bag", "canvas tote with a keyring", "키링 단 캔버스 토트", "u", ["casual", "minimal", "academia"], "손잡이에 열쇠고리를 단 천 가방"], ["bag", "compact sling pouch", "작은 슬링 파우치", "u", ["street", "casual", "sporty"], "가슴에 비스듬히 메는 작은 지퍼 가방"]];
+
+    // ===== v7: 상의·하의 나누기, 겹쳐 입기, 붙여넣기 되살리기, 옷 목록 =====
+    const PT_OLD_ENSEMBLE = [];
+    const PT_OUTFIT_GROUPS = {};
+    const PT_OUTFIT_SHORT = {};
+    const PT_ONE_PIECE = '원피스·한 벌';
+    const PT_ICON_LIST = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6 4h7M6 8h7M6 12h7"/><circle cx="3" cy="4" r=".7" fill="currentColor" stroke="none"/><circle cx="3" cy="8" r=".7" fill="currentColor" stroke="none"/><circle cx="3" cy="12" r=".7" fill="currentColor" stroke="none"/></svg>';
+    const PT_ICON_DICE = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2.6"/><circle cx="5.7" cy="5.7" r=".95" fill="currentColor" stroke="none"/><circle cx="8" cy="8" r=".95" fill="currentColor" stroke="none"/><circle cx="10.3" cy="10.3" r=".95" fill="currentColor" stroke="none"/></svg>';
+    (function ptOutfitV7Data(){
+      if (outfitData.ensemble) PT_OLD_ENSEMBLE.push(...outfitData.ensemble.values);
+      const make = cat => PT_TB.filter(r => r[0] === cat).map(([, group, en, ko, g, vibes, desc]) => {
+        PT_OUTFIT_GROUPS[en] = group; PT_OUTFIT_META[en] = [g, vibes]; PT_OUTFIT_DESC[en] = [ko, desc];
+        return [en, ko];
+      });
+      const rebuilt = {};
+      Object.keys(outfitData).forEach(id => {
+        if (id === 'ensemble') {
+          rebuilt.top = { label: '상의', en: 'TOP', values: make('top') };
+          rebuilt.bottom = { label: '하의', en: 'BOTTOM', values: make('bottom') };
+        } else rebuilt[id] = outfitData[id];
+      });
+      Object.keys(outfitData).forEach(key => delete outfitData[key]);
+      Object.assign(outfitData, rebuilt);
+      PT_MALE_EXTRA.forEach(([cat, en, ko, g, vibes, desc]) => {
+        const list = outfitData[cat]?.values;
+        if (!list || list.some(item => item[0].toLowerCase() === en.toLowerCase())) return;
+        list.push([en, ko]); PT_OUTFIT_META[en] = [g, vibes]; PT_OUTFIT_DESC[en] = [ko, desc];
+      });
+      const short = { style: '스타일', top: '상의', bottom: '하의', outerwear: '겉옷', fabric: '소재', palette: '색 조합', detail: '디테일', headwear: '모자', accessory: '액세서리', legwear: '양말', footwear: '신발', bag: '가방', framing: '구도' };
+      Object.assign(PT_OUTFIT_SHORT, short);
+    })();
+    function ptOutfitCard(id){ return outfitCategoryGrid?.querySelector(`[data-outfit-category="${id}"]`) || null; }
+    function ptOutfitSelected(id){
+      const card = ptOutfitCard(id); if (!card) return null;
+      const select = card.querySelector('.outfit-select');
+      if (!select || select.value === '') return null;
+      return outfitValues(id)[Number(select.value)] || null;
+    }
+    function ptIsOnePiece(item){ return !!item && PT_OUTFIT_GROUPS[item[0]] === PT_ONE_PIECE; }
+    function ptTopIsOnePiece(){
+      const card = ptOutfitCard('top');
+      if (!card || !card.querySelector('.outfit-enabled').checked) return false;
+      return ptIsOnePiece(ptOutfitSelected('top'));
+    }
+    function ptLayerEl(card){ return card?.querySelector('.outfit-layer') || null; }
+    function ptLayerItem(card){
+      const layer = ptLayerEl(card); if (!layer || layer.classList.contains('hidden')) return null;
+      const select = layer.querySelector('.outfit-layer-select');
+      if (!select || select.value === '') return null;
+      return outfitValues('top')[Number(select.value)] || null;
+    }
+    function ptClearLayer(card){
+      const layer = ptLayerEl(card); if (!layer) return;
+      layer.classList.add('hidden'); card.classList.remove('has-layer');
+      layer.querySelector('.outfit-layer-select').value = '';
+      ptSetOutfitColor(layer, '');
+    }
+    function ptOptionsHtml(id, g, { layer = false } = {}){
+      const values = outfitValues(id);
+      const opt = (item, index) => `<option value="${index}">${escapeHtml(item[1])}</option>`;
+      if (id !== 'top' && id !== 'bottom') return values.map((item, index) => ptGenderOk(item, g) ? opt(item, index) : '').join('');
+      const groups = new Map();
+      values.forEach((item, index) => {
+        if (!ptGenderOk(item, g)) return;
+        const key = PT_OUTFIT_GROUPS[item[0]] || '내가 추가한 것';
+        if (layer && key === PT_ONE_PIECE) return;
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(opt(item, index));
+      });
+      return [...groups].map(([key, opts]) => `<optgroup label="${escapeHtml(key)}">${opts.join('')}</optgroup>`).join('');
+    }
+    function ptOutfitDescText(item){
+      if (!item) return '';
+      const hit = ptOutfitGlossaryFor(item[0])[0];
+      return hit ? hit[1] : '';
+    }
+    const PT_LAYERABLE_RX = /cardigan|vest|waistcoat|crewneck sweater|cable-knit|chunky knit|mohair sweater|argyle|nordic|zip-up hoodie|half-zip|track jacket|haori|varsity sweater|fleece half-zip/;
+    const PT_LAYER_BASE_GROUPS = ['티셔츠', '셔츠·블라우스', '민소매·크롭'];
+    function ptRandomLayer(card){
+      ptClearLayer(card);
+      const top = ptOutfitSelected('top'); if (!top) return false;
+      const group = PT_OUTFIT_GROUPS[top[0]];
+      const baseOk = PT_LAYER_BASE_GROUPS.includes(group) || (group === PT_ONE_PIECE && /slip dress|shirt dress|knit dress|mini dress|midi dress/.test(top[0]));
+      if (!baseOk || Math.random() > 0.3) return false;
+      const pool = ptOutfitFilter('top', outfitValues('top').filter(item => PT_LAYERABLE_RX.test(item[0]) && item[0] !== top[0] && !outfitExcluded.top.has(item[0])));
+      if (!pool.length) return false;
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      const layer = ptLayerEl(card);
+      layer.classList.remove('hidden'); card.classList.add('has-layer');
+      layer.querySelector('.outfit-layer-select').value = String(outfitValues('top').findIndex(item => item[0] === pick[0]));
+      return true;
+    }
+    // 목록 한 줄 (칸별 목록·옷 목록 화면 공용)
+    function ptOutfitListRows(id, { query = '', onPick } = {}){
+      const frag = document.createDocumentFragment();
+      const values = outfitValues(id);
+      const selected = ptOutfitCard(id)?.querySelector('.outfit-select')?.value ?? '';
+      const q = query.trim().toLowerCase();
+      let shown = 0;
+      const entries = [];
+      values.forEach((item, index) => {
+        if (!ptGenderOk(item, ptOutfitGender)) return;
+        const desc = ptOutfitDescText(item);
+        if (q && !(`${item[0]} ${item[1]} ${desc}`.toLowerCase().includes(q))) return;
+        entries.push({ item, index, desc, group: (id === 'top' || id === 'bottom') ? (PT_OUTFIT_GROUPS[item[0]] || '내가 추가한 것') : null });
+      });
+      const order = [];
+      entries.forEach(entry => { if (!order.includes(entry.group)) order.push(entry.group); });
+      order.forEach(group => {
+        if (group) { const head = document.createElement('div'); head.className = 'ol-group'; head.textContent = group; frag.appendChild(head); }
+        entries.filter(entry => entry.group === group).forEach(({ item, index, desc }) => {
+          const row = document.createElement('button');
+          row.type = 'button'; row.className = 'ol-row' + (String(index) === selected ? ' on' : '');
+          row.setAttribute('role', 'option'); row.setAttribute('aria-selected', String(String(index) === selected));
+          const name = document.createElement('b'); name.textContent = item[1];
+          const sub = document.createElement('span'); sub.textContent = desc || item[0];
+          row.append(name, sub);
+          row.addEventListener('click', () => onPick(index, item));
+          frag.appendChild(row); shown++;
+        });
+      });
+      if (!shown) { const empty = document.createElement('div'); empty.className = 'ol-empty'; empty.textContent = '맞는 항목이 없어요.'; frag.appendChild(empty); }
+      return frag;
+    }
+    function ptPutOutfit(id, index){
+      const card = ptOutfitCard(id); if (!card) return false;
+      const select = card.querySelector('.outfit-select');
+      if (![...select.options].some(option => option.value === String(index))) {
+        ptOutfitGender = 'all'; saveStorage('promptToolbox.outfitGender', 'all');
+        window.ptOutfitModePaint?.(); ptRebuildOutfitOptions();
+      }
+      select.value = String(index);
+      card.querySelector('.outfit-enabled').checked = true; card.classList.remove('disabled');
+      return true;
+    }
+    function ptRenderInlineList(card){
+      const id = card.dataset.outfitCategory;
+      const box = card.querySelector('.outfit-inline-list');
+      box.replaceChildren(ptOutfitListRows(id, { onPick: index => { ptPutOutfit(id, index); updateOutfitOutput(); ptRenderInlineList(card); setStatus(`${outfitData[id].label}: ${outfitValues(id)[index][1]}`); } }));
+    }
+    // ===== 붙여넣으면 그 조합으로 되돌리기 =====
+    function ptStripColorWords(text){ return String(text).toLowerCase().replace(PT_COLOR_WORDS_EN, ' ').replace(/\s{2,}/g, ' ').trim(); }
+    function ptOutfitIndex(){
+      const exact = new Map(), loose = new Map();
+      outfitCategoryOrder.forEach(id => outfitValues(id).forEach((item, idx) => {
+        const key = item[0].toLowerCase();
+        if (!exact.has(key)) exact.set(key, { id, idx });
+        const stripped = ptStripColorWords(key);
+        if (stripped && !loose.has(stripped)) loose.set(stripped, { id, idx });
+      }));
+      return { exact, loose };
+    }
+    function ptStem(word){ let w = word.replace(/s$/, ''); if (/er$/.test(w)) w = w.slice(0, -1); return w; }
+    function ptWordScore(a, b){
+      const wa = new Set((a.toLowerCase().match(/[a-z]+/g) || []).map(ptStem)), wb = (b.toLowerCase().match(/[a-z]+/g) || []).map(ptStem);
+      if (!wb.length) return 0;
+      return wb.filter(w => wa.has(w)).length / Math.max(wb.length, wa.size);
+    }
+    function ptMatchPart(part, ids){
+      let best = null;
+      ids.forEach(id => outfitValues(id).forEach((item, idx) => {
+        const score = item[0].toLowerCase() === part ? 2 : ptWordScore(part, item[0]);
+        if (!best || score > best.score) best = { id, idx, score };
+      }));
+      return best && best.score >= 0.6 ? best : null;
+    }
+    function ptOutfitRestore(text, { quiet = false } = {}){
+      const tokens = String(text || '').split(',').map(part => part.trim()).filter(Boolean);
+      if (!tokens.length) return { found: 0, total: 0, missing: [] };
+      const { exact, loose } = ptOutfitIndex();
+      const colors = PT_OUTFIT_COLORS.map((color, index) => [color[0].toLowerCase(), index]).sort((a, b) => b[0].length - a[0].length);
+      const oldMatch = t => {
+        const old = PT_OLD_ENSEMBLE.find(item => item[0].toLowerCase() === t || ptUpperOnly(item)[0].toLowerCase() === t);
+        if (!old) return null;
+        const parts = old[0].toLowerCase().split(/\s+(?:paired with|layered over|with|over)\s+(?:an?\s+|the\s+)?/);
+        const hits = parts.map((part, i) => ptMatchPart(part, i === 0 ? ['top'] : ['bottom', 'top'])).filter(Boolean);
+        return hits.length ? hits.map((hit, i) => ({ id: hit.id, idx: hit.idx, layer: i > 0 && hit.id === 'top' })) : null;
+      };
+      const core = (t, single, soft = true) => {
+        const direct = exact.get(t);
+        if (direct) return [{ ...direct }];
+        if (!single || !soft) return null;
+        const loosely = loose.get(ptStripColorWords(t));
+        if (loosely) return [{ ...loosely }];
+        return oldMatch(t) || oldMatch(ptStripColorWords(t));
+      };
+      const lookup = (raw, single) => {
+        let t = raw.toLowerCase().trim(), layer = false;
+        if (/ layered on top$/.test(t)) { layer = true; t = t.replace(/ layered on top$/, ''); }
+        const tag = (hits, color) => hits.map(hit => ({ ...hit, color: hits.length === 1 ? color : null, layer: hit.layer || layer }));
+        const plain = core(t, single, false);
+        if (plain) return tag(plain, null);
+        if (!single) return null;
+        for (const [name, colorIndex] of colors) {
+          if (!t.startsWith(name + ' ')) continue;
+          const hit = core(t.slice(name.length + 1), true);
+          if (hit) return tag(hit, colorIndex);
+        }
+        const loosely = core(t, true);
+        if (loosely) return tag(loosely, null);
+        if (layer) {
+          const part = ptMatchPart(ptStripColorWords(t), ['top']);
+          const colorHit = colors.find(([name]) => t.startsWith(name + ' '));
+          if (part) return [{ id: 'top', idx: part.idx, color: colorHit ? colorHit[1] : null, layer: true }];
+        }
+        return null;
+      };
+      const results = [], missing = [];
+      for (let i = 0; i < tokens.length;) {
+        let done = false;
+        for (let len = Math.min(4, tokens.length - i); len >= 1; len--) {
+          const hit = lookup(tokens.slice(i, i + len).join(', '), len === 1);
+          if (hit) { results.push(...hit); i += len; done = true; break; }
+        }
+        if (!done) { missing.push(tokens[i]); i++; }
+      }
+      // 화면에 세팅: 잠금 안 한 칸은 비우고 찾은 것만 넣기
+      outfitCategoryOrder.forEach(id => {
+        if (outfitLocked.has(id)) return;
+        const card = ptOutfitCard(id); if (!card) return;
+        const emptySelect = card.querySelector('.outfit-select'); emptySelect.value = '';
+        ptSetOutfitColor(card, ''); ptClearLayer(card);
+      });
+      const used = new Set();
+      results.forEach(hit => {
+        const card = ptOutfitCard(hit.id); if (!card || outfitLocked.has(hit.id)) return;
+        if (hit.id === 'top' && (hit.layer || used.has('top'))) {
+          const layer = ptLayerEl(card);
+          layer.classList.remove('hidden'); card.classList.add('has-layer');
+          layer.querySelector('.outfit-layer-select').value = String(hit.idx);
+          if (hit.color !== null) ptSetOutfitColor(layer, hit.color);
+          return;
+        }
+        if (used.has(hit.id)) return;
+        used.add(hit.id);
+        ptPutOutfit(hit.id, hit.idx);
+        if (hit.color !== null && card.querySelector('.outfit-color-btn')) ptSetOutfitColor(card, hit.color);
+      });
+      if (ptOutfitRange === 'half' && results.some(hit => PT_HALF_HIDDEN.has(hit.id))) {
+        ptOutfitRange = 'full'; saveStorage('promptToolbox.outfitRange', 'full'); window.ptOutfitModePaint?.(); ptApplyOutfitRange();
+      }
+      ptRebuildOutfitOptions(); updateOutfitOutput();
+      const found = tokens.length - missing.length;
+      if (!quiet) setStatus(`${tokens.length}개 중 ${found}개를 찾아 세팅했어요.`);
+      return { found, total: tokens.length, missing };
+    }
+    function ptOutfitV7Init(){
+      // 붙여넣기 줄
+      const toggle = document.getElementById('outfitPasteToggle');
+      const row = document.getElementById('outfitPasteRow');
+      const input = document.getElementById('outfitPasteInput');
+      const note = document.getElementById('outfitPasteNote');
+      toggle?.addEventListener('click', () => {
+        const open = row.hidden; row.hidden = !open; toggle.setAttribute('aria-expanded', String(open));
+        toggle.classList.toggle('active', open);
+        if (open) input.focus();
+      });
+      const apply = () => {
+        const result = ptOutfitRestore(input.value);
+        if (!result.total) { note.textContent = '붙여넣은 태그가 없어요.'; return; }
+        note.textContent = result.missing.length
+          ? `${result.total}개 중 ${result.found}개 찾음 · 못 찾은 태그: ${result.missing.join(', ')}`
+          : `${result.total}개 모두 찾아서 세팅했어요.`;
+      };
+      document.getElementById('outfitPasteApply')?.addEventListener('click', apply);
+      input?.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); apply(); } });
+      // 뽑기 | 옷 목록
+      const drawView = document.getElementById('outfitDrawView');
+      const listView = document.getElementById('outfitListView');
+      const chips = document.getElementById('outfitListChips');
+      const search = document.getElementById('outfitListSearch');
+      const rows = document.getElementById('outfitListRows');
+      let current = 'top';
+      const renderList = () => {
+        chips.querySelectorAll('button').forEach(chip => chip.classList.toggle('active', chip.dataset.id === current));
+        rows.replaceChildren(ptOutfitListRows(current, { query: search.value, onPick: index => {
+          ptPutOutfit(current, index); updateOutfitOutput(); renderList();
+          setStatus(`${outfitData[current].label}에 넣었어요: ${outfitValues(current)[index][1]}`);
+        } }));
+      };
+      outfitCategoryOrder.forEach(id => {
+        const chip = document.createElement('button'); chip.type = 'button'; chip.className = 'ol-chip'; chip.dataset.id = id; chip.textContent = PT_OUTFIT_SHORT[id] || outfitData[id].label;
+        chip.addEventListener('click', () => { current = id; renderList(); });
+        chips.appendChild(chip);
+      });
+      search?.addEventListener('input', renderList);
+      document.querySelectorAll('[data-outfit-view]').forEach(button => button.addEventListener('click', () => {
+        const list = button.dataset.outfitView === 'list';
+        document.querySelectorAll('[data-outfit-view]').forEach(b => { const on = b === button; b.classList.toggle('active', on); b.setAttribute('aria-selected', String(on)); });
+        drawView.classList.toggle('hidden', list); listView.classList.toggle('hidden', !list);
+        if (list) renderList();
+      }));
+    }
+
+    // ===== 옷 세트 가져오기 (설정) =====
+    const PT_SET_TEMPLATE = `너는 이미지 생성 프롬프트용 의상 태그를 만드는 도우미야.
+인사말이나 설명 없이, 아래 형식만 코드 블록 하나에 담아서 답해.
+
+#P-TOOLBOX OUTFIT SET
+#name: (세트 이름)
+칸|영어 태그|한국어 이름|성별|분위기|한 줄 설명|묶음
+
+[규칙]
+- 한 줄에 아이템 하나. 칸 사이는 | 로 나누고, 각 칸 안에는 | 를 쓰지 마.
+- 칸: style, top, bottom, outerwear, fabric, palette, detail, headwear, accessory, legwear, footwear, bag, framing 중 하나
+- 영어 태그: 소문자 영어. 색 이름은 넣지 마(색은 앱에서 따로 고름). palette 칸만 색 이름을 써.
+- 한국어 이름: 짧게
+- 성별: f(여캐) / m(남캐) / u(둘 다)
+- 분위기: casual, street, minimal, classic, romantic, vintage, sporty, gothic, academia, formal, resort, fantasy, eastern, outdoor, uniform, traditional, home 중 1~3개를 쉼표로
+- 한 줄 설명: 어떤 모양인지 20자 안팎 (예: 꽈배기 무늬로 도톰하게 짠 목이 둥근 스웨터)
+- 묶음: top이면 티셔츠 / 셔츠·블라우스 / 니트·스웨터 / 후디·맨투맨 / 조끼 / 민소매·크롭 / 전통·동양풍 / 유니폼·직업 / 원피스·한 벌 중 하나,
+  bottom이면 청바지 / 슬랙스·면바지 / 와이드·카고 / 반바지 / 치마 / 운동복·편한 바지 중 하나, 다른 칸은 비워 둬.
+- 원피스·정장·교복처럼 위아래가 붙은 옷은 top 칸에 넣고 묶음은 원피스·한 벌.
+- 이미 흔한 기본 아이템보다 구체적인 모양이 드러나는 아이템 위주로.
+
+[예시]
+top|cable-knit crewneck sweater|꽈배기 크루넥 스웨터|u|casual,academia|꽈배기 무늬로 도톰하게 짠 목이 둥근 스웨터|니트·스웨터
+footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 옆에 고무 밴드가 든 기모 가죽 부츠|
+
+요청: (여기에 원하는 걸 적기. 예: 남캐 겨울 데일리룩 아이템 30개, 여러 칸 골고루)`;
+    const PT_SET_CAT_ALIASES = { '스타일': 'style', '장르': 'style', '상의': 'top', 'ensemble': 'top', '의상 구성': 'top', '원피스': 'top', '하의': 'bottom', '겉옷': 'outerwear', 'outer': 'outerwear', '소재': 'fabric', '색': 'palette', '색 조합': 'palette', '색상 조합': 'palette', 'color': 'palette', '디테일': 'detail', 'details': 'detail', '모자': 'headwear', 'hat': 'headwear', '액세서리': 'accessory', 'accessories': 'accessory', '양말': 'legwear', '레그웨어': 'legwear', '신발': 'footwear', 'shoes': 'footwear', '가방': 'bag', 'bags': 'bag', '구도': 'framing' };
+    const PT_SET_VIBES = ['casual','street','minimal','classic','romantic','vintage','sporty','gothic','academia','formal','resort','fantasy','eastern','outdoor','uniform','traditional','home'];
+    const PT_TOP_GROUPS = ['티셔츠','셔츠·블라우스','니트·스웨터','후디·맨투맨','조끼','민소매·크롭','전통·동양풍','유니폼·직업','원피스·한 벌'];
+    const PT_BOTTOM_GROUPS = ['청바지','슬랙스·면바지','와이드·카고','반바지','치마','운동복·편한 바지'];
+    function ptParseOutfitSet(text){
+      const lines = String(text || '').replace(/```[a-z]*\n?/gi, '').split(/\r?\n/);
+      let name = '';
+      const items = [], bad = [];
+      lines.forEach(raw => {
+        const line = raw.trim();
+        if (!line) return;
+        if (/^#\s*name\s*:/i.test(line)) { name = line.replace(/^#\s*name\s*:/i, '').trim(); return; }
+        if (line.startsWith('#') || /^칸\s*\|/.test(line) || /^\[.*\]$/.test(line) || /^[-*]\s/.test(line) || /^요청\s*:/.test(line)) return;
+        const cells = line.split('|').map(cell => cell.trim());
+        if (cells.length < 3) { bad.push(line); return; }
+        const rawCat = cells[0].toLowerCase();
+        const cat = outfitData[rawCat] ? rawCat : PT_SET_CAT_ALIASES[cells[0]] || PT_SET_CAT_ALIASES[rawCat];
+        const en = cells[1].replace(/\s+/g, ' ').replace(/,/g, '').trim();
+        const ko = cells[2] || en;
+        if (!cat || !outfitData[cat] || !en) { bad.push(line); return; }
+        const gRaw = (cells[3] || 'u').toLowerCase();
+        const g = /^(f|여|여캐|female)$/.test(gRaw) ? 'f' : /^(m|남|남캐|male)$/.test(gRaw) ? 'm' : 'u';
+        const vibes = (cells[4] || '').toLowerCase().split(/[,\s/]+/).filter(v => PT_SET_VIBES.includes(v)).slice(0, 4);
+        const desc = cells[5] || '';
+        let group = cells[6] || '';
+        if (cat === 'top' && !PT_TOP_GROUPS.includes(group)) group = /dress|gown|jumpsuit|suit|uniform|overalls|\bset\b|setup|tuxedo|hanbok|kimono|robe/.test(en.toLowerCase()) ? PT_ONE_PIECE : '가져온 상의';
+        if (cat === 'bottom' && !PT_BOTTOM_GROUPS.includes(group)) group = '가져온 하의';
+        if (cat !== 'top' && cat !== 'bottom') group = '';
+        items.push([cat, en, ko, g, vibes, desc, group]);
+      });
+      return { name, items, bad };
+    }
+    function ptOutfitHas(cat, en){ return outfitValues(cat).some(item => item[0].toLowerCase() === en.toLowerCase()); }
+    function ptApplyOutfitSet(set){
+      let added = 0;
+      (set.items || []).forEach(([cat, en, ko, g, vibes, desc, group]) => {
+        if (!outfitData[cat] || outfitData[cat].values.some(item => item[0].toLowerCase() === en.toLowerCase())) return;
+        outfitData[cat].values.push([en, ko]);
+        PT_OUTFIT_META[en] = [g || 'u', Array.isArray(vibes) ? vibes : []];
+        if (desc) PT_OUTFIT_DESC[en] = [ko, desc];
+        if (group) PT_OUTFIT_GROUPS[en] = group;
+        added++;
+      });
+      return added;
+    }
+    let ptOutfitSets = loadStorage('promptToolbox.outfitSets', []);
+    if (!Array.isArray(ptOutfitSets)) ptOutfitSets = [];
+    ptOutfitSets.forEach(ptApplyOutfitSet);
+    function ptOutfitSetsInit(){
+      const area = document.getElementById('outfitSetText');
+      const preview = document.getElementById('outfitSetPreview');
+      const file = document.getElementById('outfitSetFile');
+      const list = document.getElementById('outfitSetList');
+      if (!area) return;
+      const short = id => PT_OUTFIT_SHORT[id] || outfitData[id]?.label || id;
+      const showPreview = () => {
+        const parsed = ptParseOutfitSet(area.value);
+        if (!parsed.items.length && !parsed.bad.length) { preview.textContent = 'AI가 준 결과를 붙여 넣거나 파일을 올리면 여기서 미리 보여 줘요.'; return parsed; }
+        const counts = {}; let fresh = 0, dup = 0;
+        const seen = new Set();
+        parsed.items.forEach(([cat, en]) => {
+          const key = cat + '|' + en.toLowerCase();
+          if (ptOutfitHas(cat, en) || seen.has(key)) { dup++; return; }
+          seen.add(key); fresh++; counts[cat] = (counts[cat] || 0) + 1;
+        });
+        const parts = Object.entries(counts).map(([cat, n]) => `${short(cat)} ${n}`).join(' · ');
+        preview.textContent = `${parsed.name ? `「${parsed.name}」 ` : ''}${parts || '새 아이템 없음'} · 새로 ${fresh}개${dup ? ` · 이미 있음 ${dup}개 건너뜀` : ''}${parsed.bad.length ? ` · 못 읽은 줄 ${parsed.bad.length}개` : ''}`;
+        return parsed;
+      };
+      const renderList = () => {
+        list.replaceChildren();
+        if (!ptOutfitSets.length) { const empty = document.createElement('p'); empty.className = 'tiny-note'; empty.textContent = '아직 가져온 세트가 없어요.'; list.appendChild(empty); return; }
+        ptOutfitSets.forEach(set => {
+          const row = document.createElement('div'); row.className = 'outfit-set-row';
+          const label = document.createElement('span'); label.textContent = `${set.name} (${(set.items || []).length}) · ${set.date || ''}`;
+          const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'small'; remove.textContent = '지우기';
+          remove.addEventListener('click', () => {
+            if (remove.dataset.armed !== '1') { remove.dataset.armed = '1'; remove.textContent = '한 번 더 누르면 지워요'; setTimeout(() => { remove.dataset.armed = ''; remove.textContent = '지우기'; }, 3000); return; }
+            ptOutfitSets = ptOutfitSets.filter(other => other.id !== set.id);
+            saveStorage('promptToolbox.outfitSets', ptOutfitSets);
+            setStatus(`세트 「${set.name}」를 지웠어요. 화면을 새로 불러와요.`);
+            setTimeout(() => location.reload(), 600);
+          });
+          row.append(label, remove); list.appendChild(row);
+        });
+      };
+      area.addEventListener('input', showPreview);
+      document.getElementById('outfitSetTemplate').addEventListener('click', () => copyText(PT_SET_TEMPLATE, '템플릿을 복사했어요. AI에게 붙여 넣고 맨 아래 요청만 바꿔 쓰세요.'));
+      document.getElementById('outfitSetUpload').addEventListener('click', () => file.click());
+      file.addEventListener('change', () => {
+        const picked = file.files?.[0]; if (!picked) return;
+        const reader = new FileReader();
+        reader.onload = () => { area.value = String(reader.result || ''); showPreview(); setStatus(`${picked.name}을 불러왔어요. 미리보기를 확인하고 추가를 누르세요.`); };
+        reader.readAsText(picked, 'utf-8');
+        file.value = '';
+      });
+      document.getElementById('outfitSetClear').addEventListener('click', () => { area.value = ''; showPreview(); });
+      document.getElementById('outfitSetAdd').addEventListener('click', () => {
+        const parsed = ptParseOutfitSet(area.value);
+        const items = [];
+        const seen = new Set();
+        parsed.items.forEach(item => { const key = item[0] + '|' + item[1].toLowerCase(); if (ptOutfitHas(item[0], item[1]) || seen.has(key)) return; seen.add(key); items.push(item); });
+        if (!items.length) { setStatus(parsed.items.length ? '모두 이미 있는 아이템이라 추가할 게 없어요.' : '읽을 수 있는 줄이 없어요. 템플릿 형식인지 확인해 주세요.'); return; }
+        const today = new Date();
+        const date = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+        const set = { id: 'set-' + Date.now(), name: parsed.name || `세트 ${ptOutfitSets.length + 1}`, date, items };
+        ptOutfitSets.push(set); saveStorage('promptToolbox.outfitSets', ptOutfitSets);
+        const added = ptApplyOutfitSet(set);
+        ptRebuildOutfitOptions(); outfitCategoryOrder.forEach(renderOutfitExclusions);
+        area.value = ''; showPreview(); renderList();
+        setStatus(`세트 「${set.name}」에서 ${added}개를 옷 뽑기에 추가했어요.`);
+      });
+      showPreview(); renderList();
+    }
+
+    // ===== 버전 · 수정 내역 =====
+    const PT_APP_VERSION = 'v7';
+    const PT_CHANGELOG = [
+      { v: 'v7', date: '2026-12-19', items: [
+        '옷 뽑기: 의상 구성을 상의·하의로 나눔 (원피스·정장은 상의 칸, 고르면 하의는 비워 둠)',
+        '상의 위에 겹쳐 입기 추가 (니트 조끼·가디건 등, 랜덤으로도 가끔 겹침)',
+        '붙여넣기: 예전에 뽑은 태그를 넣으면 그 조합으로 칸을 되돌림 (즐겨찾기를 눌러도 되돌림)',
+        '옷 목록: 칸마다 목록 펼치기 + "뽑기 | 옷 목록" 화면에서 종류별로 보고 검색하기',
+        '설정 > 옷 세트 가져오기: 템플릿으로 AI에게 받은 세트를 파일·붙여넣기로 추가',
+        '남캐 옷 추가 (상의·하의·겉옷·신발·소품·스타일)',
+        '깃(칼라) 겹침 수정: 옷에 이미 깃이 있으면 깃 디테일을 안 붙임',
+        '색도 랜덤: 고른 색 조합 안에서만 색을 뽑고, "겉옷 없음" 같은 칸엔 색을 안 붙임',
+        '머리글에 버전 표시와 이 수정 내역'
+      ] },
+      { v: 'v6', date: '2026-12-19', items: ['옷 설명을 항목마다 어떤 모양인지 따로 씀', '흑백 패턴 믹스 코디 아이템과 스타일 추가'] },
+      { v: 'v5', date: '2026-12-19', items: ['옷 뽑기 설정을 접는 메뉴로', '동화·전래동화 AU 35개, 여행지 배경 60곳', '장면 규칙 강화 (장소 하나만, 구도 크기, 분위기, 2인 행동 짝맞춤, 소품은 어울릴 때만)', 'AU를 고르면 다른 테마가 표시되던 문제 수정'] },
+      { v: 'v4', date: '2026-12-19', items: ['장면 어울림 규칙 (시대·시간·계절·날씨·실내외)', '옷 여캐/남캐/합쳐서, 전신/반신', '스타일에 어울리는 옷만 뽑기, 옷 용어 설명', '보관함 대표 사진 지정'] },
+      { v: 'v3', date: '2026-12-19', items: ['글꼴·글자 크기 (웹폰트 추가)', '페어 구성 (남×남·여×여·남×여·여×남)과 페어 상황', '옷 색 목록 미리보기, 남캐 일상복·동양풍 의상', '조명·페어 자세 태그 보강'] },
+      { v: 'v2', date: '2026-12-19', items: ['테마 공용 색 편집기 (글자색·팔레트·채도·밝기)', '밝은 포인트 색 자동 대비, 슬림 UI', '옷 항목별 색 지정, 새 앱 아이콘'] },
+      { v: 'v1', date: '2026-12-19', items: ['로그인·페어 보드·로그 편집기 삭제, 종이 노트형 디자인', '태그 사전 · 내 조합, 태그 대폭 추가와 한국어 뜻 정리', '보관함 버전별 사진 수정'] }
+    ];
+    function ptVersionInit(){
+      const badge = document.getElementById('ptVersionBadge');
+      const card = document.getElementById('ptVersionCard');
+      if (!badge || !card) return;
+      badge.textContent = PT_APP_VERSION;
+      const now = PT_CHANGELOG[0];
+      document.getElementById('ptVersionTitle').textContent = `${now.v} · 이번에 바뀐 것`;
+      const list = items => { const ul = document.createElement('ul'); items.forEach(text => { const li = document.createElement('li'); li.textContent = text; ul.appendChild(li); }); return ul; };
+      document.getElementById('ptVersionNow').replaceChildren(list(now.items));
+      const old = document.getElementById('ptVersionOld');
+      old.replaceChildren(...PT_CHANGELOG.slice(1).map(entry => {
+        const block = document.createElement('div'); block.className = 'pt-version-entry';
+        const head = document.createElement('div'); head.className = 'pt-version-head'; head.textContent = `${entry.v} · ${entry.date}`;
+        block.append(head, list(entry.items));
+        return block;
+      }));
+      const seen = loadStorage('promptToolbox.versionSeen', '');
+      const savedOpen = loadStorage('promptToolbox.versionOpen', null);
+      card.open = seen !== PT_APP_VERSION ? true : savedOpen === true;
+      saveStorage('promptToolbox.versionSeen', PT_APP_VERSION);
+      card.addEventListener('toggle', () => saveStorage('promptToolbox.versionOpen', card.open));
+      badge.addEventListener('click', () => {
+        window.ptNavigate?.('home');
+        card.open = true;
+        setTimeout(() => card.scrollIntoView({ block: 'start', behavior: 'smooth' }), 30);
+      });
+    }
 
     const outfitCategoryOrder = Object.keys(outfitData);
     const outfitCategoryGrid = document.getElementById('outfitCategoryGrid');
@@ -6254,6 +6912,7 @@ function startPromptToolbox() {
     const outfitExcluded = Object.fromEntries(outfitCategoryOrder.map(id => [id, new Set()]));
     const savedOutfitCustomTags = loadStorage('promptToolbox.outfitCustomTags', {});
     const outfitCustomTags = savedOutfitCustomTags && typeof savedOutfitCustomTags === 'object' && !Array.isArray(savedOutfitCustomTags) ? savedOutfitCustomTags : {};
+    if (Array.isArray(outfitCustomTags.ensemble)) { outfitCustomTags.top = [...(Array.isArray(outfitCustomTags.top) ? outfitCustomTags.top : []), ...outfitCustomTags.ensemble]; delete outfitCustomTags.ensemble; }
     const savedOutfitFavorites = loadStorage('promptToolbox.outfitFavorites', []);
     const outfitFavorites = Array.isArray(savedOutfitFavorites) ? savedOutfitFavorites : [];
 
@@ -6275,37 +6934,61 @@ function startPromptToolbox() {
       const card = document.createElement('article');
       card.className = 'outfit-card';
       card.dataset.outfitCategory = id;
+      const name = escapeHtml(data.label);
+      const colorWrap = PT_OUTFIT_COLORLESS.has(id) ? '' : '<span class="outfit-color-wrap"><button type="button" class="outfit-color-btn" aria-expanded="false" aria-label="색 고르기"><span class="outfit-color-dot none"></span><span class="outfit-color-name">색 없음</span><span class="caret">▾</span></button></span>';
       card.innerHTML = `
         <div class="outfit-card-top">
-          <input type="checkbox" class="outfit-enabled" id="outfit-enable-${id}" checked aria-label="${escapeHtml(data.label)} 포함">
-          <label for="outfit-enable-${id}">${escapeHtml(data.label)} <span class="en-label">${escapeHtml(data.en)}</span></label>
-          <button type="button" class="small icon-button outfit-lock" title="일괄 랜덤에서 제외" aria-label="${escapeHtml(data.label)} 잠금">🔓</button>
+          <input type="checkbox" class="outfit-enabled" id="outfit-enable-${id}" checked aria-label="${name} 포함">
+          <label for="outfit-enable-${id}">${name} <span class="en-label">${escapeHtml(data.en)}</span></label>
+          ${id === 'top' ? '<button type="button" class="small or-layer-add">+ 겹쳐 입기</button>' : ''}
+          <button type="button" class="small outfit-list-btn" aria-expanded="false" aria-label="${name} 목록 보기">목록</button>
+          <button type="button" class="small icon-button outfit-lock" title="일괄 랜덤에서 제외" aria-label="${name} 잠금">🔓</button>
         </div>
         <div class="outfit-controls">
-          <select class="outfit-select" aria-label="${escapeHtml(data.label)} 선택"><option value="">— 랜덤 / 직접 선택 —</option></select>
-          ${PT_OUTFIT_COLORLESS.has(id) ? '' : '<span class="outfit-color-wrap"><button type="button" class="outfit-color-btn" aria-expanded="false" aria-label="색 고르기"><span class="outfit-color-dot none"></span><span class="outfit-color-name">색 없음</span><span class="caret">▾</span></button></span>'}<button type="button" class="small outfit-reroll">랜덤</button>
+          <select class="outfit-select" aria-label="${name} 선택"><option value="">— 랜덤 / 직접 선택 —</option></select>
+          ${colorWrap}<button type="button" class="small outfit-reroll">랜덤</button>
         </div>
+        ${id === 'top' ? `<div class="outfit-layer hidden"><span class="or-sub">겹쳐 입기</span><div class="outfit-controls"><select class="outfit-layer-select" aria-label="겹쳐 입기 선택"><option value="">— 직접 선택 —</option></select><span class="outfit-color-wrap"><button type="button" class="outfit-color-btn" aria-expanded="false" aria-label="겹쳐 입는 옷 색 고르기"><span class="outfit-color-dot none"></span><span class="outfit-color-name">색 없음</span><span class="caret">▾</span></button></span><button type="button" class="small or-layer-remove">빼기</button></div></div>` : ''}
         <div class="outfit-desc hidden"></div>
+        <div class="outfit-inline-list hidden" role="listbox" aria-label="${name} 목록"></div>
         <details class="outfit-exclude">
           <summary>랜덤 제외 목록 <span class="outfit-exclude-count">0개 제외</span></summary>
           <div class="outfit-exclude-list"></div>
         </details>`;
       const select = card.querySelector('.outfit-select');
-      select.innerHTML += outfitValues(id).map((item, index) => `<option value="${index}">${escapeHtml(item[1])}</option>`).join('');
+      select.innerHTML += ptOptionsHtml(id, ptOutfitGender);
       ptSetupOutfitColor(card);
       card.querySelector('.outfit-enabled').addEventListener('change', event => {
         card.classList.toggle('disabled', !event.target.checked);
         updateOutfitOutput();
       });
-      select.addEventListener('change', updateOutfitOutput);
+      select.addEventListener('change', () => { updateOutfitOutput(); if (!card.querySelector('.outfit-inline-list').classList.contains('hidden')) ptRenderInlineList(card); });
+      const layer = card.querySelector('.outfit-layer');
+      if (layer) {
+        layer.querySelector('.outfit-layer-select').innerHTML += ptOptionsHtml('top', ptOutfitGender, { layer: true });
+        ptSetupOutfitColor(layer);
+        card.querySelector('.or-layer-add').addEventListener('click', () => { layer.classList.remove('hidden'); card.classList.add('has-layer'); layer.querySelector('.outfit-layer-select').focus(); });
+        layer.querySelector('.or-layer-remove').addEventListener('click', () => { ptClearLayer(card); updateOutfitOutput(); setStatus('겹쳐 입기를 뺐어요.'); });
+        layer.querySelector('.outfit-layer-select').addEventListener('change', updateOutfitOutput);
+      }
+      const listBtn = card.querySelector('.outfit-list-btn');
+      listBtn.addEventListener('click', () => {
+        const box = card.querySelector('.outfit-inline-list');
+        const opening = box.classList.contains('hidden');
+        box.classList.toggle('hidden', !opening); listBtn.setAttribute('aria-expanded', String(opening));
+        card.classList.toggle('list-open', opening);
+        if (opening) { ptRenderInlineList(card); box.querySelector('.ol-row.on')?.scrollIntoView({ block: 'nearest' }); }
+      });
       card.querySelector('.outfit-reroll').addEventListener('click', () => {
+        if (id === 'bottom' && ptTopIsOnePiece()) { setStatus('원피스·한 벌을 골라서 하의는 비워 둬요.'); return; }
         const index = outfitRandomIndex(id);
         if (index < 0) { setStatus(`${data.label}: 제외되지 않은 후보가 없습니다.`); return; }
         select.value = String(index);
-        if (ptOutfitColorRandom) ptRandomOutfitColor(card);
+        if (ptOutfitColorRandom) ptColorizeCards([card]);
         card.querySelector('.outfit-enabled').checked = true;
         card.classList.remove('disabled');
         updateOutfitOutput();
+        if (!card.querySelector('.outfit-inline-list').classList.contains('hidden')) ptRenderInlineList(card);
         setStatus(`${data.label}: 개별 랜덤 완료`);
       });
       const lock = card.querySelector('.outfit-lock');
@@ -6342,16 +7025,27 @@ function startPromptToolbox() {
     }
     function updateOutfitOutput() {
       const english = [], korean = [];
+      const onePiece = ptTopIsOnePiece();
       outfitCategoryOrder.forEach(id => {
         const card = outfitCategoryGrid.querySelector(`[data-outfit-category="${id}"]`);
-        if (!card.querySelector('.outfit-enabled').checked) return;
         const select = card.querySelector('.outfit-select');
+        card.classList.toggle('is-empty', select.value === '');
+        if (id === 'bottom') card.classList.toggle('is-covered', onePiece);
+        if (!card.querySelector('.outfit-enabled').checked) return;
         if (select.value === '') return;
+        if (id === 'bottom' && onePiece) return;
         const item = outfitValues(id)[Number(select.value)];
         if (!item) return;
         if (!ptHalfOk(id, item)) return;
-        const colored = ptApplyOutfitColor(id === 'ensemble' && ptOutfitRange === 'half' ? ptUpperOnly(item) : item, ptOutfitColorOf(card));
+        const colored = ptApplyOutfitColor(item, ptOutfitColorOf(card));
         english.push(colored[0]); korean.push(colored[1]);
+        if (id === 'top') {
+          const layerItem = ptLayerItem(card);
+          if (layerItem) {
+            const layered = ptApplyOutfitColor(layerItem, ptOutfitColorOf(ptLayerEl(card)));
+            english.push(`${layered[0]} layered on top`); korean.push(`${layered[1]} 겹쳐 입기`);
+          }
+        }
       });
       document.getElementById('outfitOutput').value = [...new Set(english)].join(', ');
       document.getElementById('outfitKoreanOutput').value = [...new Set(korean)].join(', ');
@@ -6359,18 +7053,23 @@ function startPromptToolbox() {
     }
     function randomizeOutfit({onlyEmpty = false} = {}) {
       let count = 0;
+      const ptColorCards = [];
       outfitCategoryOrder.forEach(id => {
         if (outfitLocked.has(id)) return;
         const card = outfitCategoryGrid.querySelector(`[data-outfit-category="${id}"]`);
         if (!card.querySelector('.outfit-enabled').checked) return;
         const select = card.querySelector('.outfit-select');
         if (onlyEmpty && select.value !== '') return;
+        if (id === 'bottom' && ptTopIsOnePiece()) return;
         const index = outfitRandomIndex(id);
         if (index < 0) return;
         select.value = String(index); count++;
-        if (ptOutfitColorRandom) ptRandomOutfitColor(card);
+        if (ptOutfitColorRandom) ptColorCards.push(card);
+        if (id === 'top' && ptRandomLayer(card)) { count++; if (ptOutfitColorRandom) ptColorCards.push(ptLayerEl(card)); }
       });
+      if (ptColorCards.length) ptColorizeCards(ptColorCards);
       updateOutfitOutput();
+      outfitCategoryGrid.querySelectorAll('.outfit-inline-list:not(.hidden)').forEach(box => ptRenderInlineList(box.closest('.outfit-card')));
       setStatus(onlyEmpty ? `빈 의상 항목 ${count}개를 추첨했습니다.` : `의상 프롬프트 랜덤 완료 · ${count}개 항목`);
     }
     function resetOutfit() {
@@ -6381,7 +7080,7 @@ function startPromptToolbox() {
         card.querySelector('.outfit-enabled').checked = true;
         card.classList.remove('disabled');
         card.querySelector('.outfit-select').value = '';
-        ptSetOutfitColor(card, ''); ptCloseOutfitColorPanels();
+        ptSetOutfitColor(card, ''); ptCloseOutfitColorPanels(); ptClearLayer(card);
         const lock = card.querySelector('.outfit-lock'); lock.textContent = '🔓'; lock.classList.remove('locked');
         renderOutfitExclusions(id);
       });
@@ -6395,7 +7094,7 @@ function startPromptToolbox() {
       outfitFavorites.forEach((prompt, index) => {
         const row = document.createElement('div'); row.className = 'outfit-favorite';
         const text = document.createElement('div'); text.className = 'outfit-favorite-text'; text.textContent = prompt; text.title = '눌러서 출력창에 불러오기';
-        text.addEventListener('click', () => { document.getElementById('outfitOutput').value = prompt; document.getElementById('outfitKoreanOutput').value = ''; setStatus('의상 즐겨찾기를 불러왔습니다.'); });
+        text.addEventListener('click', () => { const result = ptOutfitRestore(prompt, { quiet: true }); if (result.missing.length) { document.getElementById('outfitOutput').value = prompt; } setStatus(result.missing.length ? `즐겨찾기를 불러왔어요 · ${result.total}개 중 ${result.found}개를 화면에 세팅` : '즐겨찾기 조합으로 화면을 세팅했어요.'); });
         const copy = document.createElement('button'); copy.type = 'button'; copy.className = 'small'; copy.textContent = 'COPY'; copy.addEventListener('click', () => copyText(prompt, '의상 즐겨찾기 복사 완료'));
         const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'small icon-button'; remove.textContent = '×'; remove.title = '즐겨찾기 삭제';
         remove.addEventListener('click', () => { outfitFavorites.splice(index, 1); saveStorage('promptToolbox.outfitFavorites', outfitFavorites); renderOutfitFavorites(); setStatus('의상 즐겨찾기를 삭제했습니다.'); });
@@ -6437,6 +7136,9 @@ function startPromptToolbox() {
       });
       document.getElementById('outfitCustomTagInput').addEventListener('keydown', event => { if (event.key === 'Enter') document.getElementById('outfitAddCustomTag').click(); });
       renderOutfitFavorites();
+      ptOutfitV7Init();
+      ptOutfitSetsInit();
+      ptVersionInit();
     }
     initOutfitDesigner();
 
