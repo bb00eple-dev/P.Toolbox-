@@ -1,0 +1,15 @@
+{
+  "name": "P. Toolbox",
+  "short_name": "P.Toolbox",
+  "description": "Personal prompt and archive toolbox",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff6f7",
+  "theme_color": "#fff6f7",
+  "icons": [
+    { "src": "./p-toolbox-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./p-toolbox-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "./p-toolbox-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
