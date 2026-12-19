@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<script>document.documentElement.classList.add('pt-loading');setTimeout(function(){document.documentElement.classList.remove('pt-loading')},2500);</script>
+<style>html.pt-loading body{visibility:hidden}</style>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
   <meta name="theme-color" content="#fff6f7">
@@ -522,6 +524,55 @@ label.field-label .pt-dd{margin-top:4px;font-weight:400}
 .theme-row{flex-wrap:nowrap}
 .theme-row label{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .theme-row .pt-dd{flex:0 0 150px;width:150px}
+/* v12 화면 전환: 새 화면이 살짝 페이드로 나타남 */
+@keyframes ptViewFade{from{opacity:0}to{opacity:1}}
+.tab-panel.active{animation:ptViewFade .18s ease-out}
+@media (prefers-reduced-motion: reduce){.tab-panel.active{animation:none}}
+
+/* v12 PAIR 탭 티켓 */
+.tk-add-row{display:flex;justify-content:flex-end;margin:0 0 10px}
+.tk-empty{font-size:calc(12px * var(--fs,1));color:var(--muted);text-align:center;padding:24px 0}
+.tk-item{margin:0 0 10px}
+.tk-hit{display:block;width:100%;padding:0;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer;height:auto}
+.pt-ticket{--stub:110px;position:relative;display:grid;grid-template-columns:1fr var(--stub);height:118px;border-radius:10px;overflow:hidden;
+-webkit-mask:radial-gradient(circle 7px at calc(100% - var(--stub)) 0,#0000 97%,#000),radial-gradient(circle 7px at calc(100% - var(--stub)) 100%,#0000 97%,#000);-webkit-mask-composite:source-in;
+mask:radial-gradient(circle 7px at calc(100% - var(--stub)) 0,#0000 97%,#000),radial-gradient(circle 7px at calc(100% - var(--stub)) 100%,#0000 97%,#000);mask-composite:intersect}
+.tk-ph{position:relative;background:#8f7479 center/cover no-repeat;display:flex;flex-direction:column;justify-content:flex-end;padding:12px 14px;color:#fff;min-width:0}
+.tk-pn{font-size:calc(15px * var(--fs,1));font-weight:700;letter-spacing:-.01em;text-shadow:0 1px 2px rgba(0,0,0,.22);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk-sub{font-size:calc(10.5px * var(--fs,1));opacity:.85;margin-top:2px;text-shadow:0 1px 2px rgba(0,0,0,.22);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk-line{position:absolute;top:12px;left:14px;right:14px;font-size:calc(9px * var(--fs,1));opacity:.88;text-shadow:0 1px 2px rgba(0,0,0,.22);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk-line.right{text-align:right}
+.pt-ticket.noimg .tk-ph{background:color-mix(in srgb,var(--tk-c) 20%,#fff);color:#2b2125}
+.pt-ticket.noimg .tk-pn,.pt-ticket.noimg .tk-sub,.pt-ticket.noimg .tk-line{text-shadow:none}
+.pt-ticket.noimg .tk-line{opacity:.6}
+.tk-stub{position:relative;background:var(--tk-c);color:var(--tk-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 8px}
+.tk-stub::before{content:"";position:absolute;left:0;top:9px;bottom:9px;border-left:1px dashed color-mix(in srgb,var(--tk-ink) 35%,transparent)}
+.tk-memo{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:center}
+.tk-mw{display:inline-flex;flex-direction:column;align-items:center;max-width:100%}
+.tk-memo.left .tk-mw{align-items:flex-start}
+.tk-sym{line-height:1;color:var(--tk-sub);margin-bottom:2px;letter-spacing:.05em}
+.tk-mt{font-size:calc(6px * var(--fs,1));color:var(--tk-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:90px}
+.tk-ctr{display:flex;flex-direction:column;align-items:center;margin-top:6px}
+.pt-ticket.nomemo .tk-ctr{margin-top:0}
+.tk-ctr .tk-sym{margin-bottom:3px}
+.tk-lb{font-size:calc(8.5px * var(--fs,1));letter-spacing:.14em;color:var(--tk-sub)}
+.tk-n{font-size:calc(26px * var(--fs,1));font-weight:700;line-height:1;margin:1px 0 5px;letter-spacing:-.01em;color:var(--tk-num)}
+.tk-dt{position:relative;width:51px;height:8px;font-size:calc(4.2px * var(--fs,1));line-height:1;color:var(--tk-sub);font-variant-numeric:tabular-nums}
+.tk-dt .d1{position:absolute;left:0;top:0}
+.tk-dt .d2{position:absolute;right:0;bottom:0}
+.tk-dt svg{position:absolute;left:23.9px;top:1px;width:3px;height:6px;overflow:visible}
+.tk-dt line{stroke:currentColor;stroke-width:.6;stroke-linecap:round;opacity:.7}
+.tk-editor{margin-top:8px}
+.tk-editor .theme-row input[type=text]{flex:0 0 160px;width:160px;font-family:inherit;font-size:calc(12px * var(--fs,1))}
+.tk-editor .theme-row input[type=date]{flex:0 0 160px;width:160px}
+.tk-editor .theme-row input[type=range]{flex:0 0 116px;width:116px}
+.tk-editor .theme-row .tk-hex{flex:0 0 84px;width:84px;font-family:ui-monospace,Menlo,monospace;font-size:calc(11px * var(--fs,1))}
+.tk-editor .theme-row input[type=color]{width:30px;height:calc(26px * var(--fs,1));padding:0;border:1px solid var(--line);border-radius:var(--radius-sm);background:none}
+.tk-seg{flex:0 0 160px;margin:0}
+.tk-swatches{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tk-swatches button{width:22px;height:calc(22px * var(--fs,1));padding:0;border:1px solid var(--line);border-radius:5px}
+.tk-swatches button.on{outline:2px solid var(--accent);outline-offset:1px}
+.tk-editor-foot{display:flex;justify-content:space-between;margin-top:10px}
 </style>
 </head>
 <body>
@@ -529,7 +580,7 @@ label.field-label .pt-dd{margin-top:4px;font-weight:400}
     <header class="pt-header">
       <div class="pt-brand-wrap">
         <button class="pt-brand" type="button" data-route="home" aria-label="P. Toolbox 홈">TOOLBOX</button>
-        <button class="pt-ver" type="button" id="ptVersionBadge" aria-label="버전과 수정 내역 보기">v11</button>
+        <button class="pt-ver" type="button" id="ptVersionBadge" aria-label="버전과 수정 내역 보기">v12</button>
       </div>
       <div class="pt-header-actions">
         <button class="pt-link" type="button" id="ptThemeOpen" data-settings-open="theme">테마</button>
@@ -539,6 +590,7 @@ label.field-label .pt-dd{margin-top:4px;font-weight:400}
 
     <nav class="pt-tabs" id="appRoutebar" aria-label="메뉴">
       <button type="button" data-route="home">HOME</button>
+      <button type="button" data-route="pair">PAIR</button>
       <button type="button" data-route="randomizer">RANDOM</button>
       <button type="button" data-route="outfit">OUTFIT</button>
       <button type="button" data-route="converter">EDITOR</button>
@@ -576,6 +628,14 @@ label.field-label .pt-dd{margin-top:4px;font-weight:400}
       </section>
 
       <!-- PROMPT RANDOM -->
+      <!-- PAIR -->
+      <section class="tab-panel" id="pairPanel">
+        <header class="archive-head"><h2 class="archive-title">PAIR ROOM</h2><span class="archive-count" id="ptTicketCount">0 PAIRS</span></header>
+        <div class="tk-add-row"><button type="button" class="primary small" id="ptTicketAdd">페어 추가</button></div>
+        <div id="ptTicketList"></div>
+        <input type="file" id="ptTicketFile" accept="image/*" hidden>
+      </section>
+
       <section class="tab-panel" id="randomizerPanel">
         <div class="pt-seg" role="tablist" aria-label="프롬프트 랜덤 화면">
           <button type="button" class="active" data-random-view="draw" role="tab" aria-selected="true">뽑기</button>
@@ -4744,7 +4804,6 @@ function startPromptToolbox() {
       koreanOutput.value = [...new Set(koTags)].join(', ');
       const pcRole = ptPairComboInfo();
       ptAuSyncCards();
-      { const comp = ptComposePrompt(); randomOutput.value = comp.en; koreanOutput.value = comp.ko; }
       document.getElementById('roleAOutput').value = [...new Set(roleATags)].join(', ');
       document.getElementById('roleAKorean').value = [...new Set(roleAKo)].join(', ');
       document.getElementById('roleBOutput').value = [...new Set(roleBTags)].join(', ');
@@ -6938,23 +6997,73 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
         const parsed = ptParseOutfitSet(area.value);
         const items = [];
         const seen = new Set();
-        parsed.items.forEach(item => { const key = item[0] + '|' + item[1].toLowerCase(); if (ptOutfitHas(item[0], item[1]) || seen.has(key)) return; seen.add(key); items.push(item); });
-        if (!items.length) { setStatus(parsed.items.length ? '모두 이미 있는 아이템이라 추가할 게 없어요.' : '읽을 수 있는 줄이 없어요. 템플릿 형식인지 확인해 주세요.'); return; }
+        parsed.items.forEach(item => { const key = item[0] + '|' + item[1].toLowerCase(); if (seen.has(key)) return; seen.add(key); items.push(item); });
+        if (!items.length) { setStatus('읽을 수 있는 줄이 없어요. 템플릿 형식인지 확인해 주세요.'); return; }
         const today = new Date();
         const date = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
         const set = { id: 'set-' + Date.now(), name: parsed.name || `세트 ${ptOutfitSets.length + 1}`, date, items };
         ptOutfitSets.push(set); saveStorage('promptToolbox.outfitSets', ptOutfitSets);
         const added = ptApplyOutfitSet(set);
-        ptRebuildOutfitOptions(); outfitCategoryOrder.forEach(renderOutfitExclusions);
+        ptSyncSetStyles(); ptRebuildOutfitOptions(); outfitCategoryOrder.forEach(renderOutfitExclusions);
         area.value = ''; showPreview(); renderList();
-        setStatus(`세트 「${set.name}」에서 ${added}개를 옷 뽑기에 추가했어요.`);
+        setStatus(`세트 「${set.name}」를 추가했어요 (새 아이템 ${added}개). 옷 뽑기의 스타일·장르에서 「세트 · ${set.name}」를 고르면 그 세트로만 뽑아요.`);
       });
       showPreview(); renderList();
     }
 
+    // ===== 가져온 세트를 스타일·장르에서 고르면 그 세트 아이템으로만 뽑기 =====
+    const PT_SET_KEY = 'set:';
+    function ptSyncSetStyles(){
+      if (!outfitData.style) return;
+      outfitData.style.values = outfitData.style.values.filter(item => !String(item[0]).startsWith(PT_SET_KEY));
+      ptOutfitSets.forEach(set => { outfitData.style.values.push([PT_SET_KEY + set.id, `세트 · ${set.name}`]); PT_OUTFIT_META[PT_SET_KEY + set.id] = ['u', []]; });
+    }
+    ptSyncSetStyles();
+    function ptActiveOutfitSet(){
+      const style = ptOutfitStyleItem();
+      if (!style || !String(style[0]).startsWith(PT_SET_KEY)) return null;
+      return ptOutfitSets.find(set => PT_SET_KEY + set.id === style[0]) || null;
+    }
+    function ptSetHasCategory(set, id){ return (set.items || []).some(item => item[0] === id); }
+    const ptOutfitFilterBase = ptOutfitFilter;
+    ptOutfitFilter = function(id, list){
+      if (id === 'style') return ptOutfitFilterBase(id, list.filter(item => !String(item[0]).startsWith(PT_SET_KEY)));
+      const set = ptActiveOutfitSet();
+      if (set) {
+        const names = new Set((set.items || []).filter(item => item[0] === id).map(item => item[1].toLowerCase()));
+        const only = list.filter(item => names.has(String(item[0]).toLowerCase()));
+        if (!only.length) return [];
+        const byGender = only.filter(item => ptGenderOk(item, ptEffectiveGender(id)));
+        return byGender.length ? byGender : only;
+      }
+      return ptOutfitFilterBase(id, list);
+    };
+    // 세트를 고른 채 뽑으면, 세트에 없는 칸은 비워 둠 (잠근 칸은 그대로)
+    const ptRandomizeOutfitBase = randomizeOutfit;
+    randomizeOutfit = function(opts = {}){
+      const set = ptActiveOutfitSet();
+      if (set && !opts.onlyEmpty) {
+        outfitCategoryOrder.forEach(id => {
+          if (id === 'style' || outfitLocked.has(id) || ptSetHasCategory(set, id)) return;
+          const card = outfitCategoryGrid.querySelector(`[data-outfit-category="${id}"]`);
+          const select = card?.querySelector('.outfit-select');
+          if (select) { select.value = ''; ptClearLayer(card); }
+        });
+      }
+      return ptRandomizeOutfitBase(opts);
+    };
+
     // ===== 버전 · 수정 내역 =====
-    const PT_APP_VERSION = 'v11';
+    const PT_APP_VERSION = 'v12';
     const PT_CHANGELOG = [
+      { v: 'v12', date: '2026-12-20', items: [
+        '새 PAIR 탭: 페어마다 디데이 티켓을 여러 장 만들기 (왼쪽 사진·페어명·아래 작은 글, 오른쪽 DAY 일수와 시작일/오늘 날짜)',
+        '티켓을 누르면 바로 아래에서 편집: 사진 위 문장(왼쪽·오른쪽 정렬), 디데이 위 글, 기호(크기·가운데·왼쪽 정렬), 티켓 색(팔레트·HEX)',
+        '보관함에서 버전 A·B 중 B를 지우면 A가 지워지던 문제 고침',
+        '프롬프트 출력을 다시 쉼표 태그로 (문장형 출력 뺌)',
+        '템플릿으로 만든 옷 세트를 스타일·장르에서 「세트 · 이름」으로 골라 그 세트 안에서만 뽑기 (다른 세트·기본 옷이 섞이지 않음)',
+        '화면 전환을 부드러운 페이드로, 처음 열 때 깜빡임 줄임'
+      ] },
       { v: 'v11', date: '2026-12-20', items: [
         '프롬프트를 PixAI 츠바키(Tsubaki)가 잘 알아듣는 문장형으로: 인원은 실제 태그(2boys·1boy, 1girl 등), 그 아래 세계관·인물·관계·장면·A/B 행동·장소·시간·화면·조명·효과를 항목별 문장으로',
         '관계성 17가지 (짝사랑 A→B·B→A, 쌍방, 연인, 라이벌, 원수→연인, 소꿉친구, 주종, 사제, 전 연인, 계약, 파트너, 보호자, 앙숙, 첫사랑 재회, 원수, 의형제·의자매) — 관계에 맞는 장면이 뽑히고, 짝사랑·쌍방이면 입맞춤·고백 장면은 빠짐',
@@ -7040,6 +7149,143 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
         card.open = true;
         setTimeout(() => card.scrollIntoView({ block: 'start', behavior: 'smooth' }), 30);
       });
+    }
+    // ===== PAIR 탭: 페어 디데이 티켓 =====
+    const PT_TICKET_KEY = 'promptToolbox.pairs';
+    const PT_TICKET_SWATCHES = ['#b0525f', '#f3e2e6', '#3b2a30', '#2f3550', '#6f7486', '#e6f1fb', '#e1f5ee', '#faeeda', '#ffffff', '#2c2c2c'];
+    let ptTickets = loadStorage(PT_TICKET_KEY, null);
+    if (!Array.isArray(ptTickets)) ptTickets = [];
+    let ptTicketOpen = null;
+
+    const ptTkEsc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const ptTkHex = v => /^#[0-9a-f]{6}$/i.test(v || '') ? v.toLowerCase() : '#b0525f';
+    function ptTkDays(date) {
+      if (!date) return null;
+      const start = new Date(date + 'T00:00:00');
+      if (isNaN(start)) return null;
+      const now = new Date(); now.setHours(0, 0, 0, 0);
+      return Math.floor((now - start) / 86400000) + 1; // 시작일이 1일
+    }
+    function ptTkToday() {
+      const d = new Date();
+      return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function ptTkInk(hex) {
+      const n = parseInt(hex.slice(1), 16);
+      const l = (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+      return l < 0.6 ? ['#ffffff', 'rgba(255,255,255,.72)', '#ffffff'] : ['#2b2125', 'rgba(43,33,37,.55)', ''];
+    }
+    function ptTkSave() {
+      try { localStorage.setItem(ROOM_STORAGE_PREFIX + PT_TICKET_KEY, JSON.stringify(ptTickets)); return true; }
+      catch (e) { setStatus('저장 공간이 부족해서 저장하지 못했어요. 사진을 지우거나 줄여 주세요.'); return false; }
+    }
+
+    function ptTkTicketHtml(t) {
+      const color = ptTkHex(t.color);
+      const [ink, sub, num] = ptTkInk(color);
+      const days = ptTkDays(t.date);
+      const dayText = days === null ? '—' : (days >= 1 ? String(days) : `-${1 - days}`);
+      const sym = t.sym ? `<span class="tk-sym" style="font-size:${Number(t.symSize) || 5.5}px">${ptTkEsc(t.sym)}</span>` : '';
+      const memo = t.memo ? `<div class="tk-memo${t.symAlign === 'left' ? ' left' : ''}"><div class="tk-mw">${sym}<span class="tk-mt">${ptTkEsc(t.memo)}</span></div></div>` : '';
+      const line = t.line ? `<div class="tk-line${t.lineAlign === 'right' ? ' right' : ''}">${ptTkEsc(t.line)}</div>` : '';
+      const start = t.date ? t.date.replace(/-/g, '.') : '';
+      return `<div class="pt-ticket${t.img ? '' : ' noimg'}${t.memo ? '' : ' nomemo'}" style="--tk-c:${color};--tk-ink:${ink};--tk-sub:${sub};--tk-num:${num || 'var(--accent)'}">
+        <div class="tk-ph"${t.img ? ` style="background-image:url('${t.img}')"` : ''}>${line}<div class="tk-pn">${ptTkEsc(t.name || '페어명')}</div>${t.sub ? `<div class="tk-sub">${ptTkEsc(t.sub)}</div>` : ''}</div>
+        <div class="tk-stub">${memo}<div class="tk-ctr">${t.memo ? '' : sym}<div class="tk-lb">DAY</div><div class="tk-n">${dayText}</div>${start ? `<div class="tk-dt"><span class="d1">${start}</span><svg viewBox="0 0 6 12" aria-hidden="true"><line x1="6" y1="0" x2="0" y2="12"/></svg><span class="d2">${ptTkToday()}</span></div>` : ''}</div></div>
+      </div>`;
+    }
+
+    function ptTkEditorHtml(t) {
+      const color = ptTkHex(t.color);
+      const seg = (key, val, items) => `<div class="pt-seg tk-seg" data-tk-seg="${key}">${items.map(([v, l]) => `<button type="button" data-v="${v}" class="${(val || items[0][0]) === v ? 'active' : ''}">${l}</button>`).join('')}</div>`;
+      return `<div class="tk-editor settings-card">
+        <div class="theme-row"><label>페어명</label><input type="text" class="tk-in" data-k="name" value="${ptTkEsc(t.name)}" placeholder="페어명"></div>
+        <div class="theme-row"><label>페어명 아래 작은 글</label><input type="text" class="tk-in" data-k="sub" value="${ptTkEsc(t.sub)}" placeholder="비워도 돼요"></div>
+        <div class="theme-row"><label>시작일</label><input type="date" class="tk-in" data-k="date" value="${ptTkEsc(t.date)}"></div>
+        <div class="theme-row"><label>사진</label><button type="button" class="small" data-tk-act="img">${t.img ? '바꾸기' : '올리기'}</button>${t.img ? '<button type="button" class="small" data-tk-act="imgdel">지우기</button>' : ''}</div>
+        <div class="theme-row"><label>사진 위 문장</label><input type="text" class="tk-in" data-k="line" value="${ptTkEsc(t.line)}" placeholder="비워도 돼요"></div>
+        <div class="theme-row"><label>문장 정렬</label>${seg('lineAlign', t.lineAlign, [['left', '왼쪽'], ['right', '오른쪽']])}</div>
+        <div class="theme-row"><label>디데이 위 글</label><input type="text" class="tk-in" data-k="memo" value="${ptTkEsc(t.memo)}" placeholder="비워도 돼요"></div>
+        <div class="theme-row"><label>기호</label><input type="text" class="tk-in" data-k="sym" value="${ptTkEsc(t.sym)}" placeholder="✦ ♡ ⋆ 등"></div>
+        <div class="theme-row"><label>기호 크기</label><input type="range" class="tk-in" data-k="symSize" min="4" max="12" step="0.5" value="${Number(t.symSize) || 5.5}"><output>${Number(t.symSize) || 5.5}px</output></div>
+        <div class="theme-row"><label>기호 정렬</label>${seg('symAlign', t.symAlign, [['center', '가운데'], ['left', '왼쪽']])}</div>
+        <div class="theme-row"><label>티켓 색</label><input type="color" class="tk-pick" value="${color}" aria-label="직접 색 고르기"><input type="text" class="tk-hex" value="${color}" aria-label="색 코드"></div>
+        <div class="tk-swatches">${PT_TICKET_SWATCHES.map(c => `<button type="button" data-c="${c}" style="background:${c}" class="${c === color ? 'on' : ''}" aria-label="${c}"></button>`).join('')}</div>
+        <div class="tk-editor-foot"><button type="button" class="small" data-tk-act="del">삭제</button><button type="button" class="small primary" data-tk-act="close">닫기</button></div>
+      </div>`;
+    }
+
+    function ptTicketRender() {
+      const list = document.getElementById('ptTicketList'); if (!list) return;
+      document.getElementById('ptTicketCount').textContent = `${ptTickets.length} ${ptTickets.length === 1 ? 'PAIR' : 'PAIRS'}`;
+      if (!ptTickets.length) { list.innerHTML = '<p class="tk-empty">페어 추가를 눌러 첫 티켓을 만들어 보세요.</p>'; return; }
+      list.innerHTML = ptTickets.map(t => `<div class="tk-item" data-id="${t.id}"><button type="button" class="tk-hit" aria-label="${ptTkEsc(t.name || '페어')} 편집">${ptTkTicketHtml(t)}</button>${ptTicketOpen === t.id ? ptTkEditorHtml(t) : ''}</div>`).join('');
+    }
+    function ptTkRefreshTicket(item, t) {
+      const hit = item.querySelector('.tk-hit'); if (hit) hit.innerHTML = ptTkTicketHtml(t);
+    }
+
+    function ptTicketInit() {
+      const panel = document.getElementById('pairPanel'); if (!panel) return;
+      const file = document.getElementById('ptTicketFile');
+      let imgTarget = null;
+      document.getElementById('ptTicketAdd').addEventListener('click', () => {
+        const t = { id: 'p' + Date.now().toString(36), name: '', sub: '', date: ptTkToday().replace(/\./g, '-'), color: '#b0525f', symSize: 5.5 };
+        ptTickets.unshift(t); ptTicketOpen = t.id; ptTkSave(); ptTicketRender();
+      });
+      const list = document.getElementById('ptTicketList');
+      list.addEventListener('click', e => {
+        const item = e.target.closest('.tk-item'); if (!item) return;
+        const t = ptTickets.find(x => x.id === item.dataset.id); if (!t) return;
+        if (e.target.closest('.tk-hit')) { ptTicketOpen = ptTicketOpen === t.id ? null : t.id; ptTicketRender(); return; }
+        const segBtn = e.target.closest('[data-tk-seg] button');
+        if (segBtn) { const seg = segBtn.parentElement; t[seg.dataset.tkSeg] = segBtn.dataset.v; seg.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === segBtn)); ptTkSave(); ptTkRefreshTicket(item, t); return; }
+        const sw = e.target.closest('.tk-swatches button');
+        if (sw) { t.color = sw.dataset.c; ptTkSave(); ptTicketRender(); return; }
+        const act = e.target.closest('[data-tk-act]')?.dataset.tkAct;
+        if (act === 'close') { ptTicketOpen = null; ptTicketRender(); }
+        else if (act === 'del') { if (confirm('이 티켓을 삭제할까요?')) { ptTickets = ptTickets.filter(x => x !== t); ptTicketOpen = null; ptTkSave(); ptTicketRender(); setStatus('티켓을 삭제했어요.'); } }
+        else if (act === 'img') { imgTarget = t; file.click(); }
+        else if (act === 'imgdel') { delete t.img; ptTkSave(); ptTicketRender(); }
+      });
+      list.addEventListener('input', e => {
+        const item = e.target.closest('.tk-item'); if (!item) return;
+        const t = ptTickets.find(x => x.id === item.dataset.id); if (!t) return;
+        if (e.target.classList.contains('tk-in')) {
+          const k = e.target.dataset.k;
+          t[k] = k === 'symSize' ? Number(e.target.value) : e.target.value;
+          if (k === 'symSize') e.target.nextElementSibling.textContent = e.target.value + 'px';
+        } else if (e.target.classList.contains('tk-pick')) {
+          t.color = e.target.value.toLowerCase(); item.querySelector('.tk-hex').value = t.color;
+          item.querySelectorAll('.tk-swatches button').forEach(b => b.classList.toggle('on', b.dataset.c === t.color));
+        } else return;
+        ptTkSave(); ptTkRefreshTicket(item, t);
+      });
+      list.addEventListener('change', e => {
+        if (!e.target.classList.contains('tk-hex')) return;
+        const item = e.target.closest('.tk-item'); const t = ptTickets.find(x => x.id === item.dataset.id); if (!t) return;
+        let v = e.target.value.trim(); if (!v.startsWith('#')) v = '#' + v;
+        if (/^#[0-9a-f]{6}$/i.test(v)) { t.color = v.toLowerCase(); ptTkSave(); ptTicketRender(); } else e.target.value = ptTkHex(t.color);
+      });
+      file.addEventListener('change', () => {
+        const f = file.files?.[0]; const t = imgTarget; file.value = ''; if (!f || !t) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const im = new Image();
+          im.onload = () => {
+            // 저장 공간을 아끼려고 긴 쪽 1000px로 줄여 저장
+            const scale = Math.min(1, 1000 / Math.max(im.width, im.height));
+            const cv = document.createElement('canvas'); cv.width = Math.round(im.width * scale); cv.height = Math.round(im.height * scale);
+            cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+            const prev = t.img; t.img = cv.toDataURL('image/jpeg', 0.84);
+            if (!ptTkSave()) { t.img = prev; return; }
+            ptTicketRender(); setStatus('사진을 올렸어요.');
+          };
+          im.src = String(reader.result);
+        };
+        reader.readAsDataURL(f);
+      });
+      ptTicketRender();
     }
 
     const outfitCategoryOrder = Object.keys(outfitData);
@@ -7171,7 +7417,7 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
         if (select.value === '') return;
         if (id === 'bottom' && onePiece) return;
         const item = outfitValues(id)[Number(select.value)];
-        if (!item) return;
+        if (!item || String(item[0]).startsWith('set:')) return;
         if (!ptHalfOk(id, item)) return;
         const colored = ptApplyOutfitColor(item, ptOutfitColorOf(card));
         english.push(colored[0]); korean.push(colored[1]);
@@ -7275,6 +7521,7 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
       ptOutfitV7Init();
       ptOutfitSetsInit();
       ptVersionInit();
+      ptTicketInit();
     }
     initOutfitDesigner();
 
@@ -7831,7 +8078,7 @@ function applyBackupTemplate(template) {
     }
     function backupSwitchVersion(id){backupSyncActiveVersion();const version=backupDraftVersions.find(item=>item.id===id);if(!version)return;backupActiveVersionId=id;backupDraftVersionImages=(version.images||[]).map(image=>({name:image.name,blob:image.blob,dataUrl:image.dataUrl,crop:getBackupImageCrop(image),ratio:getBackupImageRatio(image)}));backupDraftBlocks=(version.prompts||[]).map(prompt=>makeBackupBlock(prompt.label,prompt.text));if(!backupDraftBlocks.length)backupDraftBlocks=[makeBackupBlock('Prompt 1')];backupRenderVersionTabs();backupRenderVersionImagePreview();renderBackupDraftBlocks();}
     function backupAddVersion(){backupSyncActiveVersion();const version={id:`ver-${Date.now()}-${Math.random().toString(36).slice(2,6)}`,name:`버전 ${backupDraftVersions.length+1}`,prompts:[],images:[]};backupDraftVersions.push(version);backupSwitchVersion(version.id);document.getElementById('backupVersionName')?.focus();}
-    function backupDeleteActiveVersion(){if(backupDraftVersions.length<=1){setStatus('버전은 최소 1개가 필요합니다.');return;}const active=backupDraftVersions.find(item=>item.id===backupActiveVersionId);if(!active)return;if(!confirm(`“${active.name}” 버전을 삭제할까요? 이 버전의 프롬프트와 사진이 함께 삭제됩니다.`))return;backupDraftVersions=backupDraftVersions.filter(item=>item.id!==active.id);backupActiveVersionId=backupDraftVersions[0].id;backupSwitchVersion(backupActiveVersionId);setStatus('선택한 프롬프트 버전과 사진을 삭제했습니다.');}
+    function backupDeleteActiveVersion(){if(backupDraftVersions.length<=1){setStatus('버전은 최소 1개가 필요합니다.');return;}const active=backupDraftVersions.find(item=>item.id===backupActiveVersionId);if(!active)return;if(!confirm(`“${active.name}” 버전을 삭제할까요? 이 버전의 프롬프트와 사진이 함께 삭제됩니다.`))return;backupDraftVersions=backupDraftVersions.filter(item=>item.id!==active.id);backupActiveVersionId=null;backupSwitchVersion(backupDraftVersions[0].id);setStatus('선택한 프롬프트 버전과 사진을 삭제했습니다.');}
     function backupInitDraftVersions(entry=null){
       const source=Array.isArray(entry?.versions)&&entry.versions.length?entry.versions:[{id:`ver-default-${Date.now()}`,name:'기본 버전',prompts:entry?.prompts||[],images:[]}];
       backupDraftVersions=source.map((version,index)=>({id:String(version.id||`ver-${index}-${Date.now()}`),name:String(version.name||`버전 ${index+1}`),prompts:Array.isArray(version.prompts)?version.prompts.map(x=>({label:String(x.label||''),text:String(x.text||'')})):[],images:Array.isArray(version.images)?version.images.map(image=>({name:image.name,blob:image.blob,dataUrl:image.dataUrl,crop:getBackupImageCrop(image),ratio:getBackupImageRatio(image)})):[]}));
@@ -10243,97 +10490,6 @@ function backupGetEntryVersions(entry) {
       return ptFillCategoryRel(id);
     };
 
-    // ===== 츠바키(PixAI DiT)용 문장형 프롬프트: 뽑은 항목을 짜임새 있는 문장으로 =====
-    // 인원 태그는 실제 단부루 태그, 나머지는 항목별로 이름 붙인 짧은 문장
-    function ptComposeSelections(){
-      const sel = {};
-      categoryOrder.forEach(id => {
-        if (!ptCategoryActive(id)) return;
-        const card = categoryGrid.querySelector(`[data-category="${id}"]`);
-        if (!card) return;
-        const values = getValues(id);
-        card.querySelectorAll('.category-select').forEach(select => {
-          if (select.value === '') return;
-          const tag = values[Number(select.value)];
-          if (!tag) return;
-          (sel[id] = sel[id] || []).push([tag, promptTagKorean(tag)]);
-        });
-      });
-      return sel;
-    }
-    const ptCap = text => text ? text.charAt(0).toUpperCase() + text.slice(1) : text;
-    const ptEnd = text => text ? (/[.!?]$/.test(text) ? text : text + '.') : '';
-    function ptComposePrompt(){
-      const s = ptComposeSelections();
-      const en = (...ids) => ids.flatMap(id => (s[id] || []).map(x => x[0]));
-      const ko = (...ids) => ids.flatMap(id => (s[id] || []).map(x => x[1]));
-      const two = subjectCount.value === '2';
-      const action = sceneMode.value === 'action';
-      const E = [], K = [];
-      const pc = ptPairComboInfo();
-      const who = { boy: ['a young man', '남자'], girl: ['a young woman', '여자'] };
-      // 1) 인원
-      if (two) {
-        const head = { mm: '2boys', ff: '2girls', mf: '1boy, 1girl', fm: '1girl, 1boy' }[ptPairCombo];
-        E.push(head ? head + ', duo' : 'duo, two people'); K.push(head ? pc.baseKo.join(', ') : '2인');
-      } else { E.push('solo'); K.push('1인'); }
-      // 2) 세계관
-      const world = en('au', 'theme'), worldKo = ko('au', 'theme');
-      if (world.length) { E.push(`World: ${ptEnd(world.join('; '))}`); K.push(`세계관: ${worldKo.join(' / ')}`); }
-      // 3) 인물
-      if (two) {
-        const ga = pc.a[0] ? who[pc.a[0]] : null, gb = pc.b[0] ? who[pc.b[0]] : null;
-        const ca = en('castA')[0], cb = en('castB')[0], caK = ko('castA')[0], cbK = ko('castB')[0];
-        const aEn = ca ? `${ga ? ga[0] + ', ' : ''}${ca}` : (ga ? ga[0] : 'one person');
-        const bEn = cb ? `${gb ? gb[0] + ', ' : ''}${cb}` : (gb ? gb[0] : 'another person');
-        const aKo = ca ? `${ga ? ga[1] + ', ' : ''}${caK}` : (ga ? ga[1] : '한 사람');
-        const bKo = cb ? `${gb ? gb[1] + ', ' : ''}${cbK}` : (gb ? gb[1] : '다른 한 사람');
-        E.push(`Characters: A is ${aEn}. B is ${bEn}.`); K.push(`인물: A는 ${aKo}. B는 ${bKo}.`);
-        const rel = en('relation')[0];
-        if (rel) { E.push(`Relationship: ${ptEnd(rel)}`); K.push(`관계: ${ko('relation')[0]}`); }
-      } else {
-        const ca = en('castA')[0];
-        if (ca) { E.push(`Character: ${ptEnd(ca)}`); K.push(`인물: ${ko('castA')[0]}`); }
-      }
-      // 4) 장면과 행동
-      if (two) {
-        const scene = en('pairScene')[0];
-        if (scene) { E.push(`Scene: ${ptEnd(scene)}`); K.push(`장면: ${ko('pairScene')[0]}`); }
-        const aLine = [...en('roleA'), ...en('faceA')], bLine = [...en('roleB'), ...en('faceB')];
-        if (aLine.length) { E.push(ptEnd(ptCap(aLine.join(', ')))); K.push(ko('roleA', 'faceA').join(', ')); }
-        if (bLine.length) { E.push(ptEnd(ptCap(bLine.join(', ')))); K.push(ko('roleB', 'faceB').join(', ')); }
-        const together = en('interaction', 'pose', 'bodyLanguage', 'expression', 'gaze');
-        if (together.length) { E.push(`Together: ${ptEnd(together.join(', '))}`); K.push(`둘이 함께: ${ko('interaction', 'pose', 'bodyLanguage', 'expression', 'gaze').join(', ')}`); }
-      } else {
-        const body = en('pose', 'bodyLanguage', 'expression', 'gaze');
-        if (body.length) { E.push(`Pose and expression: ${ptEnd(body.join(', '))}`); K.push(`자세·표정: ${ko('pose', 'bodyLanguage', 'expression', 'gaze').join(', ')}`); }
-      }
-      if (action) {
-        const act = en('action');
-        const weapons = (s.weapons || []).map(([tag]) => /^(dual |twin |hook swords|deer horn knives|butterfly swords|throwing knives|brass knuckles)/i.test(tag) ? `holding ${tag}` : `holding a ${tag}`);
-        const weaponsKo = (s.weapons || []).map(([, k]) => `${k}을 손에 듦`);
-        if (act.length || weapons.length) { E.push(`Action: ${ptEnd([...act, ...weapons].join(', '))}${weapons.length ? ' The weapon is clearly visible in hand.' : ''}`); K.push(`액션: ${[...ko('action'), ...weaponsKo].join(', ')}`); }
-      }
-      // 5) 장소와 시간
-      const place = en('background', 'environment'), time = en('timeOfDay', 'weather');
-      if (place.length) { E.push(`Setting: ${ptEnd(place.join('; '))}`); K.push(`장소: ${ko('background', 'environment').join(' / ')}`); }
-      if (time.length) { E.push(`Time and weather: ${ptEnd(time.join(', '))}`); K.push(`시간·날씨: ${ko('timeOfDay', 'weather').join(', ')}`); }
-      // 6) 소품
-      if (!action && en('props').length) { E.push(`Props: ${ptEnd(en('props').join(', '))}`); K.push(`소품: ${ko('props').join(', ')}`); }
-      // 7) 화면
-      const cam = en('camera', 'framing', 'composition');
-      if (cam.length) { E.push(`Camera: ${ptEnd(cam.join(', '))}`); K.push(`화면: ${ko('camera', 'framing', 'composition').join(', ')}`); }
-      const look = en('lighting', 'mood');
-      if (look.length) { E.push(`Lighting and mood: ${ptEnd(look.join(', '))}`); K.push(`조명·분위기: ${ko('lighting', 'mood').join(', ')}`); }
-      const fx = en('effects', 'visualEffects');
-      if (fx.length) { E.push(`Effects: ${ptEnd(fx.join(', '))}`); K.push(`효과: ${ko('effects', 'visualEffects').join(', ')}`); }
-      // 그 밖에 직접 추가한 칸
-      const known = new Set(['au','theme','castA','castB','relation','pairScene','roleA','roleB','faceA','faceB','interaction','pose','bodyLanguage','expression','gaze','action','weapons','background','environment','timeOfDay','weather','props','camera','framing','composition','lighting','mood','effects','visualEffects']);
-      const rest = Object.keys(s).filter(id => !known.has(id));
-      if (rest.length) { E.push(ptEnd(rest.flatMap(id => s[id].map(x => x[0])).join(', '))); K.push(rest.flatMap(id => s[id].map(x => x[1])).join(', ')); }
-      return { en: E.join('\n'), ko: K.join('\n') };
-    }
-
     // ===== 대표 사진 (목록 표지) =====
     let backupDraftCover = null;
     const backupCoverUrls = [];
@@ -10564,7 +10720,7 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 <script>
 (() => {
-  const views = new Set(['home', 'randomizer', 'outfit', 'converter', 'backup', 'settings']);
+  const views = new Set(['home', 'pair', 'randomizer', 'outfit', 'converter', 'backup', 'settings']);
   const KEY = 'pToolbox.v1.lastView';
   let lastMainView = 'home';
   function navigate(view, persist = true) {
@@ -10599,6 +10755,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let initial = 'home';
   try { const saved = localStorage.getItem(KEY); if (views.has(saved) && saved !== 'settings') initial = saved; } catch (_) {}
   navigate(initial, false);
+  requestAnimationFrame(() => document.documentElement.classList.remove('pt-loading'));
 })();
 </script>
 <script>
