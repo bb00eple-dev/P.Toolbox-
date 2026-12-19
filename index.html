@@ -34,7 +34,7 @@
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100vh;font-family:var(--font);font-size:13px;line-height:1.5;color:var(--ink);background:var(--pt-wallpaper-color,#fff6f7);position:relative}
+body{margin:0;min-height:100vh;font-family:var(--font);font-size:calc(13px * var(--fs,1));line-height:1.5;color:var(--ink);background:var(--pt-wallpaper-color,#fff6f7);position:relative}
 body::before{content:"";position:fixed;inset:-24px;z-index:-1;background:var(--pt-wallpaper-pattern,none);background-size:var(--pt-wallpaper-pattern-size,auto);opacity:var(--pt-wallpaper-opacity,1);filter:blur(var(--pt-wallpaper-blur,0px));pointer-events:none}
 .hidden{display:none!important}
 [hidden]{display:none!important}
@@ -46,13 +46,13 @@ img{display:block}
 .pt-app{max-width:760px;margin:14px auto 28px;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 @media (max-width:520px){.pt-app{margin:8px;border-radius:8px}}
 .pt-header{display:flex;align-items:center;justify-content:space-between;padding:11px 14px 4px}
-.pt-brand{height:auto;border:0;background:none;padding:0;font-size:10.5px;font-weight:700;color:var(--accent-ink);letter-spacing:.24em}
+.pt-brand{height:auto;border:0;background:none;padding:0;font-size:calc(10.5px * var(--fs,1));font-weight:700;color:var(--accent-ink);letter-spacing:.24em}
 .pt-header-actions{display:flex;gap:14px}
-.pt-link{border:0;background:none;padding:2px 0;height:auto;color:var(--muted);font-size:11px}
+.pt-link{border:0;background:none;padding:2px 0;height:auto;color:var(--muted);font-size:calc(11px * var(--fs,1))}
 .pt-link:hover{color:var(--accent-ink)}
 .pt-tabs{display:flex;gap:16px;padding:0 14px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
 .pt-tabs::-webkit-scrollbar{display:none}
-.pt-tabs button{flex:none;border:0;border-radius:0;background:none;height:auto;padding:7px 0 6px;font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.pt-tabs button{flex:none;border:0;border-radius:0;background:none;height:auto;padding:7px 0 6px;font-size:calc(11px * var(--fs,1));font-weight:600;letter-spacing:.04em;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
 .pt-tabs button.active{color:var(--accent-ink);border-bottom-color:var(--accent-ink)}
 .pt-main{padding:12px 14px 14px}
 @media (max-width:520px){.pt-main{padding:10px}}
@@ -60,15 +60,15 @@ img{display:block}
 .tab-panel.active{display:block}
 
 /* basic controls */
-button{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:24px;border:1px solid var(--line);background:var(--field);border-radius:var(--radius-sm);padding:0 9px;font-size:11px;font-weight:500;line-height:1;white-space:nowrap}
+button{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:calc(24px * var(--fs,1));border:1px solid var(--line);background:var(--field);border-radius:var(--radius-sm);padding:0 9px;font-size:calc(11px * var(--fs,1));font-weight:500;line-height:1;white-space:nowrap}
 button:hover{border-color:var(--muted)}
 button.primary{background:var(--accent);border-color:var(--accent-edge);color:var(--on-accent)}
 button.primary:hover{filter:brightness(.95)}
-button.small{height:21px;padding:0 7px;font-size:10.5px}
+button.small{height:calc(21px * var(--fs,1));padding:0 7px;font-size:calc(10.5px * var(--fs,1))}
 button:disabled{opacity:.45;cursor:default}
 button.active{border-color:var(--accent-edge);color:var(--accent-ink)}
-input[type=text],input[type=search],input[type=number],input[type=url],input:not([type]),select{width:100%;min-width:0;height:26px;border:1px solid var(--line);background-color:var(--field);border-radius:var(--radius-sm);padding:0 7px;font-size:12px;outline:none}
-textarea{width:100%;min-width:0;border:1px solid var(--line);background:var(--field);border-radius:var(--radius-sm);padding:5px 7px;font-size:12px;outline:none}
+input[type=text],input[type=search],input[type=number],input[type=url],input:not([type]),select{width:100%;min-width:0;height:calc(26px * var(--fs,1));border:1px solid var(--line);background-color:var(--field);border-radius:var(--radius-sm);padding:0 7px;font-size:calc(12px * var(--fs,1));outline:none}
+textarea{width:100%;min-width:0;border:1px solid var(--line);background:var(--field);border-radius:var(--radius-sm);padding:5px 7px;font-size:calc(12px * var(--fs,1));outline:none}
 input:focus,select:focus,textarea:focus{border-color:var(--accent-edge)}
 select{appearance:none;-webkit-appearance:none;padding-right:22px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 12px) 52%,calc(100% - 8px) 52%;background-size:4px 4px;background-repeat:no-repeat}
 textarea{resize:vertical;min-height:64px;line-height:1.5}
@@ -78,29 +78,29 @@ input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent-
 input[type=checkbox]:checked::before{transform:scale(1)}
 input[type=radio]{accent-color:var(--accent-ink);width:13px;height:13px;margin:0}
 input[type=range]{accent-color:var(--accent-ink);width:100%;height:16px;margin:0}
-input[type=color]{width:26px;height:24px;padding:1px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--field);flex:none}
-.file-input{width:100%;font-size:11px;color:var(--muted);margin-top:5px}
-.file-input::file-selector-button{border:1px solid var(--line);background:var(--field);border-radius:var(--radius-sm);padding:3px 8px;margin-right:8px;font:inherit;font-size:11px;color:var(--ink)}
-code{font-family:ui-monospace,Menlo,monospace;font-size:11px;background:var(--soft);padding:1px 4px;border-radius:3px}
+input[type=color]{width:26px;height:calc(24px * var(--fs,1));padding:1px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--field);flex:none}
+.file-input{width:100%;font-size:calc(11px * var(--fs,1));color:var(--muted);margin-top:5px}
+.file-input::file-selector-button{border:1px solid var(--line);background:var(--field);border-radius:var(--radius-sm);padding:3px 8px;margin-right:8px;font:inherit;font-size:calc(11px * var(--fs,1));color:var(--ink)}
+code{font-family:ui-monospace,Menlo,monospace;font-size:calc(11px * var(--fs,1));background:var(--soft);padding:1px 4px;border-radius:3px}
 
-.field-label{display:block;font-size:10px;font-weight:600;letter-spacing:.04em;color:var(--muted);margin:10px 0 4px}
+.field-label{display:block;font-size:calc(10px * var(--fs,1));font-weight:600;letter-spacing:.04em;color:var(--muted);margin:10px 0 4px}
 label.field-label select,label.field-label input{margin-top:4px;color:var(--ink);font-weight:400;letter-spacing:0}
 .optional{font-weight:400;color:var(--faint)}
-.section-label{font-size:10px;font-weight:600;letter-spacing:.05em;color:var(--muted);margin:12px 0 6px}
-.hint,.tiny-note{font-size:10.5px;color:var(--muted);margin:5px 0 0}
+.section-label{font-size:calc(10px * var(--fs,1));font-weight:600;letter-spacing:.05em;color:var(--muted);margin:12px 0 6px}
+.hint,.tiny-note{font-size:calc(10.5px * var(--fs,1));color:var(--muted);margin:5px 0 0}
 .hint{margin:5px 0 8px}
-.hint-inline{font-size:11px;color:var(--muted)}
-.empty-note,.backup-empty,.prompt-items-empty,.exclude-empty,.prompt-replace-empty{display:block;font-size:12px;color:var(--muted);padding:14px 4px;text-align:center}
+.hint-inline{font-size:calc(11px * var(--fs,1));color:var(--muted)}
+.empty-note,.backup-empty,.prompt-items-empty,.exclude-empty,.prompt-replace-empty{display:block;font-size:calc(12px * var(--fs,1));color:var(--muted);padding:14px 4px;text-align:center}
 .backup-empty{grid-column:1/-1;border:1px solid var(--line);border-radius:var(--radius);background:var(--field);padding:22px 10px}
 
 .toolbar{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
 .output-actions{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;margin-top:6px}
 .pt-seg{display:flex;border:1px solid var(--accent-edge);border-radius:var(--radius-sm);overflow:hidden;margin-bottom:10px}
-.pt-seg button{flex:1;height:26px;border:0;border-radius:0;background:var(--field);color:var(--accent-ink);font-weight:600;padding:0 8px}
+.pt-seg button{flex:1;height:calc(26px * var(--fs,1));border:0;border-radius:0;background:var(--field);color:var(--accent-ink);font-weight:600;padding:0 8px}
 .pt-seg button+button{border-left:1px solid var(--accent-edge)}
 .pt-seg button.active{background:var(--accent);color:var(--on-accent)}
 .sub-toolbar{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px}
-.sub-toolbar strong{font-size:12px;font-weight:600}
+.sub-toolbar strong{font-size:calc(12px * var(--fs,1));font-weight:600}
 .sub-toolbar-actions{display:flex;gap:4px}
 .subsection{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
 .subsection .field-label{margin-top:0}
@@ -112,48 +112,48 @@ label.field-label select,label.field-label input{margin-top:4px;color:var(--ink)
 
 /* home */
 .home-head{padding:4px 2px 12px}
-.home-title{margin:0;font-size:20px;font-weight:700;color:var(--accent-ink);letter-spacing:-.01em}
+.home-title{margin:0;font-size:calc(20px * var(--fs,1));font-weight:700;color:var(--accent-ink);letter-spacing:-.01em}
 .home-sub{margin:2px 0 0;color:var(--muted)}
 .home-rooms{display:grid;gap:8px}
 @media (min-width:600px){.home-rooms{grid-template-columns:1fr 1fr}}
 .home-room{display:block;width:100%;text-align:left;padding:12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--field);white-space:normal;height:auto}
 .home-room:hover{border-color:var(--accent-edge)}
-.home-room-top{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.07em;color:var(--muted)}
-.home-room-title{display:block;margin:6px 0 2px;font-size:17px;font-weight:700;color:var(--accent-ink);letter-spacing:.02em}
+.home-room-top{display:flex;justify-content:space-between;font-size:calc(10px * var(--fs,1));letter-spacing:.07em;color:var(--muted)}
+.home-room-title{display:block;margin:6px 0 2px;font-size:calc(17px * var(--fs,1));font-weight:700;color:var(--accent-ink);letter-spacing:.02em}
 .home-room-desc{display:block;color:var(--muted);font-weight:400}
 
 /* randomizer */
 .settings-row{display:flex;gap:4px;margin-top:4px}
 .settings-row select:last-child{flex:0 0 84px}
-.check-row{display:flex;gap:16px;margin:8px 0 2px;font-size:11px}
+.check-row{display:flex;gap:16px;margin:8px 0 2px;font-size:calc(11px * var(--fs,1))}
 .check-row label{display:flex;align-items:center;gap:6px}
 .category-grid,.outfit-grid{display:grid;gap:6px}
 @media (min-width:640px){.category-grid,.outfit-grid{grid-template-columns:1fr 1fr}}
-.category-section-divider{grid-column:1/-1;display:flex;align-items:baseline;gap:8px;margin:8px 0 0;font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--muted)}
+.category-section-divider{grid-column:1/-1;display:flex;align-items:baseline;gap:8px;margin:8px 0 0;font-size:calc(11px * var(--fs,1));font-weight:600;letter-spacing:.05em;color:var(--muted)}
 .category-section-divider small{font-weight:400;letter-spacing:0}
 .category-card,.outfit-card{background:var(--field);border:1px solid var(--line);border-radius:var(--radius);padding:7px 8px;min-width:0}
 .category-card.disabled,.outfit-card.disabled{opacity:.55}
 .category-top,.outfit-card-top{display:flex;align-items:center;gap:6px;margin-bottom:5px}
-.category-top label,.outfit-card-top label{flex:1;font-size:12px;font-weight:600;min-width:0}
-.en-label{font-size:9.5px;font-weight:400;color:var(--faint);letter-spacing:.04em;margin-left:2px}
+.category-top label,.outfit-card-top label{flex:1;font-size:calc(12px * var(--fs,1));font-weight:600;min-width:0}
+.en-label{font-size:calc(9.5px * var(--fs,1));font-weight:400;color:var(--faint);letter-spacing:.04em;margin-left:2px}
 .category-controls,.outfit-controls,.category-extra-row{display:flex;gap:4px}
 .category-controls select,.outfit-controls select,.category-extra-row select{flex:1}
 .category-extra-selects{display:grid;gap:4px;margin-top:4px}
 .category-extra-selects:empty{display:none}
-.lock-button,.outfit-lock{flex:none;width:22px;height:20px;padding:0;font-size:0!important;border-color:transparent;background:transparent;position:relative}
+.lock-button,.outfit-lock{flex:none;width:22px;height:calc(20px * var(--fs,1));padding:0;font-size:0!important;border-color:transparent;background:transparent;position:relative}
 .lock-button::before,.outfit-lock::before{content:"";position:absolute;inset:0;margin:auto;width:13px;height:13px;background:var(--muted);-webkit-mask:var(--lock-open) center/contain no-repeat;mask:var(--lock-open) center/contain no-repeat}
 .lock-button.locked,.outfit-lock.locked{background:var(--accent);border-color:var(--accent-edge)}
 .lock-button.locked::before,.outfit-lock.locked::before{background:var(--on-accent);-webkit-mask-image:var(--lock-closed);mask-image:var(--lock-closed)}
 :root{--check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");--lock-open:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 7.5-2'/%3E%3C/svg%3E");--lock-closed:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E")}
 details.exclude-picker,details.outfit-exclude{margin-top:5px}
-details summary{list-style:none;cursor:pointer;font-size:10.5px;color:var(--muted)}
+details summary{list-style:none;cursor:pointer;font-size:calc(10.5px * var(--fs,1));color:var(--muted)}
 details summary::-webkit-details-marker{display:none}
 details summary::after{content:" ›"}
 details[open] summary::after{content:" ‹"}
 .exclude-picker-inner{margin-top:8px}
-.exclude-tools{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:11px;color:var(--muted);flex-wrap:wrap}
+.exclude-tools{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:calc(11px * var(--fs,1));color:var(--muted);flex-wrap:wrap}
 .excluded-list,.outfit-exclude-list{display:flex;flex-wrap:wrap;gap:4px;max-height:180px;overflow:auto;margin-top:6px}
-.exclude-option,.outfit-exclude-list label{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:var(--radius-sm);padding:2px 6px;font-size:10.5px;background:var(--field)}
+.exclude-option,.outfit-exclude-list label{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:var(--radius-sm);padding:2px 6px;font-size:calc(10.5px * var(--fs,1));background:var(--field)}
 .exclude-option input,.outfit-exclude-list input{width:11px;height:11px}
 .output-section{margin-top:14px}
 .output-section textarea{min-height:70px}
@@ -162,22 +162,22 @@ details[open] summary::after{content:" ‹"}
 .role-output button{margin-top:6px}
 .favorites-list,.outfit-favorites{display:grid;gap:4px}
 .favorite-item,.outfit-favorite{display:flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--field);padding:4px 6px}
-.favorite-text,.outfit-favorite-text{flex:1;min-width:0;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.favorite-text,.outfit-favorite-text{flex:1;min-width:0;font-size:calc(11px * var(--fs,1));overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
 .icon-button{padding:0 7px}
 
 /* combo bar on draw view */
 .dict-combo-bar{margin:12px 0 0;padding:10px;border:1px solid var(--line);border-radius:var(--radius);background:var(--soft)}
-.dict-combo-bar .bar-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);margin-bottom:6px}
+.dict-combo-bar .bar-head{display:flex;justify-content:space-between;align-items:center;font-size:calc(11px * var(--fs,1));color:var(--muted);margin-bottom:6px}
 
 /* tag dictionary */
 .chip-list{display:flex;flex-wrap:wrap;gap:4px}
-.chip{display:inline-flex;align-items:center;gap:4px;height:auto;min-height:22px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--field);padding:3px 7px;font-size:11px;font-weight:400;white-space:normal;text-align:left;line-height:1.3}
+.chip{display:inline-flex;align-items:center;gap:4px;height:auto;min-height:calc(22px * var(--fs,1));border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--field);padding:3px 7px;font-size:calc(11px * var(--fs,1));font-weight:400;white-space:normal;text-align:left;line-height:1.3}
 .chip.on{background:var(--accent);border-color:var(--accent-edge);color:var(--on-accent)}
-.chip .chip-x{font-size:13px;line-height:1;opacity:.85}
+.chip .chip-x{font-size:calc(13px * var(--fs,1));line-height:1;opacity:.85}
 .dict-combo{border:1px solid var(--line);border-radius:var(--radius);background:var(--soft);padding:8px;margin-bottom:10px}
 .dict-combo-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
-.dict-combo-head strong{font-size:12px;font-weight:600}
-.dict-combo-head span{font-size:11px;color:var(--muted)}
+.dict-combo-head strong{font-size:calc(12px * var(--fs,1));font-weight:600}
+.dict-combo-head span{font-size:calc(11px * var(--fs,1));color:var(--muted)}
 .dict-combo .empty-note{padding:6px 0;text-align:left}
 .dict-combo-actions{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
 .dict-category-bar{display:flex;gap:4px;overflow-x:auto;padding-bottom:4px;margin-bottom:6px;scrollbar-width:thin}
@@ -187,39 +187,39 @@ details[open] summary::after{content:" ‹"}
 .dict-tools input{flex:1}
 .dict-group{margin-bottom:12px}
 .dict-group-head{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 6px}
-.dict-group-head strong{font-size:12px;font-weight:600}
-.dict-group-head span{font-size:11px;color:var(--muted)}
-.dict-note{font-size:11px;color:var(--muted);margin:2px 0 10px}
+.dict-group-head strong{font-size:calc(12px * var(--fs,1));font-weight:600}
+.dict-group-head span{font-size:calc(11px * var(--fs,1));color:var(--muted)}
+.dict-note{font-size:calc(11px * var(--fs,1));color:var(--muted);margin:2px 0 10px}
 
 /* editor */
 .editor-toolbar{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:12px}
 .editor-toolbar-left{display:flex;align-items:center;gap:4px}
 .editor-toolbar select{width:auto;flex:0 1 210px}
-.editor-summary{font-size:11px;color:var(--muted)}
+.editor-summary{font-size:calc(11px * var(--fs,1));color:var(--muted)}
 .weight-group-mode{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:8px}
 .weight-group-mode .field-label{margin:0 4px 0 0}
-.weight-group-help{font-size:11px;color:var(--muted)}
+.weight-group-help{font-size:calc(11px * var(--fs,1));color:var(--muted)}
 .prompt-replace-panel{margin-top:10px;padding:8px;border:1px solid var(--line);border-radius:var(--radius);background:var(--field)}
 .prompt-replace-panel .field-label{margin-top:0}
 .prompt-replace-controls{display:flex;gap:4px}
 .prompt-replace-results{margin-top:8px;display:grid;gap:8px}
 .prompt-replace-rule{border:1px solid var(--line);border-radius:var(--radius-sm);padding:8px}
-.prompt-replace-rule-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;margin-bottom:6px}
+.prompt-replace-rule-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:calc(12px * var(--fs,1));margin-bottom:6px}
 .prompt-replace-rule-head strong{flex:1;font-weight:600}
-.prompt-replace-match{display:flex;align-items:flex-start;gap:6px;font-size:12px;padding:3px 0}
+.prompt-replace-match{display:flex;align-items:flex-start;gap:6px;font-size:calc(12px * var(--fs,1));padding:3px 0}
 .prompt-replace-context mark{background:var(--soft);color:var(--accent-ink);font-weight:600}
 .prompt-items-list{display:grid;gap:4px;margin:10px 0}
 .prompt-item-row{display:flex;align-items:flex-start;gap:6px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--field);padding:3px 6px}
 .prompt-item-row.disabled{opacity:.5}
 .prompt-item-check{padding-top:5px}
-.prompt-item-text{flex:1;min-height:24px!important;resize:none;border:0!important;padding:3px 0!important;background:transparent!important}
-.prompt-item-weight{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--muted)}
+.prompt-item-text{flex:1;min-height:calc(24px * var(--fs,1))!important;resize:none;border:0!important;padding:3px 0!important;background:transparent!important}
+.prompt-item-weight{display:flex;align-items:center;gap:4px;font-size:calc(10px * var(--fs,1));color:var(--muted)}
 .prompt-item-weight input{width:56px;padding:0 5px}
 
 /* backup */
 .archive-head{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 8px}
-.archive-title{margin:0;font-size:15px;font-weight:700;color:var(--accent-ink);letter-spacing:.02em}
-.archive-count{font-size:11px;color:var(--muted)}
+.archive-title{margin:0;font-size:calc(15px * var(--fs,1));font-weight:700;color:var(--accent-ink);letter-spacing:.02em}
+.archive-count{font-size:calc(11px * var(--fs,1));color:var(--muted)}
 .backup-toolbar{display:grid;gap:6px;margin-bottom:10px}
 .search-row{display:flex;gap:4px}
 .search-row select{flex:0 0 38%}
@@ -234,50 +234,50 @@ details[open] summary::after{content:" ‹"}
 @media (min-width:640px){.backup-gallery-grid,.photo-archive-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .backup-gallery-card,.photo-archive-card{background:var(--field);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:pointer}
 .backup-gallery-card.is-pinned{border-color:var(--accent-edge)}
-.backup-gallery-cover,.photo-archive-cover{display:block;position:relative;width:100%;aspect-ratio:3/4;height:auto;border:0;border-radius:0;padding:0;background:var(--soft);overflow:hidden;color:var(--muted);font-size:11px}
+.backup-gallery-cover,.photo-archive-cover{display:block;position:relative;width:100%;aspect-ratio:3/4;height:auto;border:0;border-radius:0;padding:0;background:var(--soft);overflow:hidden;color:var(--muted);font-size:calc(11px * var(--fs,1))}
 .backup-gallery-cover.no-image{display:flex;align-items:center;justify-content:center}
 .backup-gallery-cover img,.photo-archive-cover img{width:100%;height:100%;object-fit:cover}
 .backup-gallery-cover.ratio-original,.photo-archive-cover.ratio-original{aspect-ratio:auto}
-.backup-cover-index{position:absolute;left:6px;top:6px;background:var(--paper);color:var(--muted);font-size:10px;letter-spacing:.05em;padding:2px 6px;border-radius:3px}
+.backup-cover-index{position:absolute;left:6px;top:6px;background:var(--paper);color:var(--muted);font-size:calc(10px * var(--fs,1));letter-spacing:.05em;padding:2px 6px;border-radius:3px}
 .backup-gallery-caption,.photo-archive-card-caption{padding:7px 9px 9px}
 .backup-gallery-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
-.backup-gallery-title,.photo-archive-card-title{font-size:12px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.backup-pin-toggle{flex:none;height:auto;border:0;background:none;padding:0;font-size:10px;color:var(--faint)}
+.backup-gallery-title,.photo-archive-card-title{font-size:calc(12px * var(--fs,1));font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.backup-pin-toggle{flex:none;height:auto;border:0;background:none;padding:0;font-size:calc(10px * var(--fs,1));color:var(--faint)}
 .backup-pin-toggle.active{color:var(--accent-ink);font-weight:600}
-.backup-gallery-subline,.photo-archive-card-meta{display:flex;justify-content:space-between;gap:6px;margin-top:2px;font-size:10px;color:var(--muted)}
+.backup-gallery-subline,.photo-archive-card-meta{display:flex;justify-content:space-between;gap:6px;margin-top:2px;font-size:calc(10px * var(--fs,1));color:var(--muted)}
 .backup-gallery-tagline{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .backup-gallery-kind{flex:none}
 
 .backup-detail-frame{background:var(--field);border:1px solid var(--line);border-radius:var(--radius);padding:10px}
-.detail-kicker{font-size:10px;letter-spacing:.07em;color:var(--muted);margin-bottom:8px}
+.detail-kicker{font-size:calc(10px * var(--fs,1));letter-spacing:.07em;color:var(--muted);margin-bottom:8px}
 .backup-detail-version-tabs,.version-tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
 .backup-detail-version-tabs:empty{display:none}
 .backup-detail-version-tabs button.active,.version-tabs button.active{background:var(--accent);border-color:var(--accent-edge);color:var(--on-accent)}
 .photo-viewer{display:flex;align-items:center;gap:6px}
-.photo-arrow{flex:none;width:24px;height:40px;padding:0;font-size:18px;border-color:transparent;background:transparent;color:var(--muted)}
+.photo-arrow{flex:none;width:24px;height:40px;padding:0;font-size:calc(18px * var(--fs,1));border-color:transparent;background:transparent;color:var(--muted)}
 .photo-arrow:disabled{visibility:hidden}
 .backup-detail-photo{flex:1;min-width:0;position:relative;overflow:hidden;border-radius:var(--radius-sm);background:var(--soft);aspect-ratio:3/4;max-height:72vh;display:flex;align-items:center;justify-content:center}
 .backup-detail-photo img{width:100%;height:100%;object-fit:cover}
 .backup-detail-photo.ratio-original{aspect-ratio:auto}
 .backup-detail-photo.ratio-original img{height:auto;max-height:72vh;object-fit:contain}
-.backup-no-photo{color:var(--muted);font-size:11px;letter-spacing:.06em}
-.photo-footer{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px;font-size:11px;color:var(--muted)}
+.backup-no-photo{color:var(--muted);font-size:calc(11px * var(--fs,1));letter-spacing:.06em}
+.photo-footer{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px;font-size:calc(11px * var(--fs,1));color:var(--muted)}
 .backup-detail-info{margin-top:14px}
-.detail-category{font-size:10px;letter-spacing:.07em;color:var(--accent-ink);font-weight:600}
-.detail-title{margin:3px 0;font-size:15px;font-weight:700}
+.detail-category{font-size:calc(10px * var(--fs,1));letter-spacing:.07em;color:var(--accent-ink);font-weight:600}
+.detail-title{margin:3px 0;font-size:calc(15px * var(--fs,1));font-weight:700}
 .detail-desc{margin:4px 0;color:var(--muted);white-space:pre-wrap}
 .detail-tags,.photo-archive-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
-.backup-detail-tag,.detail-tags span{height:20px;border:1px solid var(--line);background:var(--field);border-radius:var(--radius-sm);padding:0 6px;font-size:10.5px;font-weight:400;color:var(--muted)}
+.backup-detail-tag,.detail-tags span{height:calc(20px * var(--fs,1));border:1px solid var(--line);background:var(--field);border-radius:var(--radius-sm);padding:0 6px;font-size:calc(10.5px * var(--fs,1));font-weight:400;color:var(--muted)}
 .backup-prompt-section{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
 .backup-prompt-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .backup-prompt-heading .field-label{margin:0}
 .backup-prompt-quick-copy{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
 .backup-detail-prompts{display:grid;gap:8px}
 .backup-detail-prompt{border:1px solid var(--line);border-radius:var(--radius-sm);padding:8px}
-.backup-detail-prompt-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:11px;font-weight:600;color:var(--muted)}
-.backup-detail-prompt-head button{height:20px;padding:0 7px;font-size:10.5px}
+.backup-detail-prompt-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:calc(11px * var(--fs,1));font-weight:600;color:var(--muted)}
+.backup-detail-prompt-head button{height:calc(20px * var(--fs,1));padding:0 7px;font-size:calc(10.5px * var(--fs,1))}
 .backup-detail-prompt textarea{border:0;padding:0;min-height:60px;resize:vertical;background:transparent}
-.post-pager{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+.post-pager{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:calc(11px * var(--fs,1));color:var(--muted)}
 .wardrobe-detail .detail-kicker,.wardrobe-detail .detail-category{color:var(--accent-ink)}
 
 .compose-card{background:var(--field);border:1px solid var(--line);border-radius:var(--radius);padding:10px}
@@ -291,8 +291,8 @@ details[open] summary::after{content:" ‹"}
 .version-box label.field-label{margin-top:10px}
 .upload-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .upload-head .field-label{margin:0}
-.ratio-pick{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
-.ratio-pick select{width:auto;height:22px;padding:0 20px 0 6px;font-size:11px}
+.ratio-pick{display:flex;align-items:center;gap:6px;font-size:calc(11px * var(--fs,1));color:var(--muted)}
+.ratio-pick select{width:auto;height:calc(22px * var(--fs,1));padding:0 20px 0 6px;font-size:calc(11px * var(--fs,1))}
 .block-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 6px}
 .block-head .field-label{margin:0}
 .version-box .block-head{margin-top:0}
@@ -304,14 +304,14 @@ details[open] summary::after{content:" ‹"}
 .backup-image-thumb img{width:100%;height:100%;object-fit:cover}
 .backup-image-thumb.ratio-original{aspect-ratio:auto}
 .backup-image-thumb-actions{position:absolute;left:4px;right:4px;bottom:4px;display:flex;gap:4px;justify-content:flex-end}
-.backup-image-thumb-actions button,.backup-image-thumb-actions select{height:20px;padding:0 5px;font-size:10px;background-color:var(--paper)}
+.backup-image-thumb-actions button,.backup-image-thumb-actions select{height:calc(20px * var(--fs,1));padding:0 5px;font-size:calc(10px * var(--fs,1));background-color:var(--paper)}
 .backup-image-thumb-actions select{width:auto;flex:1;padding:0 16px 0 5px;background-position:calc(100% - 9px) 52%,calc(100% - 5px) 52%;background-size:4px 4px}
 .photo-archive-draft-frame{aspect-ratio:3/4;overflow:hidden}
 .photo-archive-draft-frame img{width:100%;height:100%;object-fit:cover}
-.photo-archive-draft-name{font-size:10px;color:var(--muted);padding:4px 6px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.photo-archive-draft-name{font-size:calc(10px * var(--fs,1));color:var(--muted);padding:4px 6px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .photo-archive-draft-actions{display:flex;gap:4px;padding:4px 6px 6px;flex-wrap:wrap}
-.photo-archive-draft-actions select{flex:1 1 100%;height:22px;padding:0 18px 0 5px;font-size:10.5px}
-.photo-archive-draft-actions button{height:20px;padding:0 6px;font-size:10px}
+.photo-archive-draft-actions select{flex:1 1 100%;height:calc(22px * var(--fs,1));padding:0 18px 0 5px;font-size:calc(10.5px * var(--fs,1))}
+.photo-archive-draft-actions button{height:calc(20px * var(--fs,1));padding:0 6px;font-size:calc(10px * var(--fs,1))}
 .backup-draft-blocks{display:grid;gap:8px}
 .backup-draft-block{border:1px solid var(--line);border-radius:var(--radius-sm);padding:8px;background:var(--paper)}
 .backup-draft-top{display:flex;gap:4px;margin-bottom:4px}
@@ -319,35 +319,35 @@ details[open] summary::after{content:" ‹"}
 
 /* settings */
 .settings-card{background:var(--field);border:1px solid var(--line);border-radius:var(--radius);padding:10px;margin-bottom:8px}
-.settings-title{margin:0 0 6px;font-size:13px;font-weight:700}
+.settings-title{margin:0 0 6px;font-size:calc(13px * var(--fs,1));font-weight:700}
 .theme-row{display:flex;align-items:center;gap:6px;margin-top:6px}
-.theme-row label{flex:1;font-size:11px}
-.theme-row input[type=text]{flex:0 0 84px;width:84px;font-family:ui-monospace,Menlo,monospace;font-size:11px}
+.theme-row label{flex:1;font-size:calc(11px * var(--fs,1))}
+.theme-row input[type=text]{flex:0 0 84px;width:84px;font-family:ui-monospace,Menlo,monospace;font-size:calc(11px * var(--fs,1))}
 .theme-row select{flex:0 0 140px;width:140px}
 .theme-row input[type=range]{flex:0 0 140px;width:140px}
-.theme-row output{flex:0 0 40px;font-size:11px;color:var(--muted);text-align:right}
+.theme-row output{flex:0 0 40px;font-size:calc(11px * var(--fs,1));color:var(--muted);text-align:right}
 .pt-theme-presets{display:flex;flex-wrap:wrap;gap:6px}
-.pt-theme-swatch{display:inline-flex;align-items:center;gap:5px;height:21px;padding:0 7px;font-size:10.5px}
+.pt-theme-swatch{display:inline-flex;align-items:center;gap:5px;height:calc(21px * var(--fs,1));padding:0 7px;font-size:calc(10.5px * var(--fs,1))}
 .pt-theme-swatch i{width:11px;height:11px;border-radius:3px;border:1px solid var(--line);display:inline-block}
-.pt-theme-saved{display:flex;flex-wrap:wrap;gap:6px;min-height:24px}
-.pt-theme-saved:empty::before{content:"아직 저장한 색이 없어요.";font-size:11px;color:var(--muted)}
+.pt-theme-saved{display:flex;flex-wrap:wrap;gap:6px;min-height:calc(24px * var(--fs,1))}
+.pt-theme-saved:empty::before{content:"아직 저장한 색이 없어요.";font-size:calc(11px * var(--fs,1));color:var(--muted)}
 .pt-theme-color-chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:var(--radius-sm);padding:3px 4px 3px 3px;background:var(--field)}
-.pt-theme-color-chip .chip-swatch{width:18px;height:18px;border-radius:3px;border:1px solid var(--line);padding:0}
-.pt-theme-color-chip .chip-del{height:18px;border:0;background:none;padding:0 3px;font-size:12px;color:var(--muted)}
+.pt-theme-color-chip .chip-swatch{width:18px;height:calc(18px * var(--fs,1));border-radius:3px;border:1px solid var(--line);padding:0}
+.pt-theme-color-chip .chip-del{height:calc(18px * var(--fs,1));border:0;background:none;padding:0 3px;font-size:calc(12px * var(--fs,1));color:var(--muted)}
 
 /* overlays (light, not dimmed) */
 .pt-overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(254,253,251,.72)}
 .pt-dialog{width:min(420px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px}
 .pt-dialog-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.pt-dialog-title{font-size:12px;font-weight:700;color:var(--accent-ink)}
+.pt-dialog-title{font-size:calc(12px * var(--fs,1));font-weight:700;color:var(--accent-ink)}
 .pt-dialog textarea{min-height:140px;margin-top:8px}
 .backup-crop-stage{position:relative;overflow:hidden;border-radius:var(--radius-sm);background:var(--soft);aspect-ratio:3/4;max-height:52vh;margin:0 auto;touch-action:none;cursor:grab}
 .backup-crop-stage img{width:100%;height:100%;object-fit:cover;pointer-events:none}
 .crop-controls{display:grid;gap:8px;margin-top:10px}
-.crop-controls label{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+.crop-controls label{display:flex;align-items:center;gap:10px;font-size:calc(12px * var(--fs,1));color:var(--muted)}
 .crop-controls label>select,.crop-controls label>input{flex:1}
 
-.status{padding:6px 14px;border-top:1px solid var(--line);font-size:10.5px;color:var(--muted);min-height:26px}
+.status{padding:6px 14px;border-top:1px solid var(--line);font-size:calc(10.5px * var(--fs,1));color:var(--muted);min-height:calc(26px * var(--fs,1))}
 
 /* theme color editor (B) */
 .theme-targets{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 8px}
@@ -356,13 +356,13 @@ details[open] summary::after{content:" ‹"}
 .palette-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px}
 .palette-grid button{height:auto;aspect-ratio:1;padding:0;border:1px solid rgba(0,0,0,.08);border-radius:3px}
 .palette-grid button.on{box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--ink)}
-.slider-row{display:flex;align-items:center;gap:6px;margin-top:7px;font-size:11px}
+.slider-row{display:flex;align-items:center;gap:6px;margin-top:7px;font-size:calc(11px * var(--fs,1))}
 .slider-row span:first-child{flex:0 0 30px}
-.slider-row output{flex:0 0 30px;text-align:right;font-size:10.5px;color:var(--muted)}
+.slider-row output{flex:0 0 30px;text-align:right;font-size:calc(10.5px * var(--fs,1));color:var(--muted)}
 .pick-row{display:flex;align-items:center;gap:4px;margin-top:8px}
 .pick-row input[type=text]{flex:1;font-family:ui-monospace,Menlo,monospace}
 .theme-summary{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:8px}
-.theme-summary button{height:auto;border:0;background:none;padding:2px 0;font-size:10.5px;font-weight:400;color:var(--muted);gap:4px}
+.theme-summary button{height:auto;border:0;background:none;padding:2px 0;font-size:calc(10.5px * var(--fs,1));font-weight:400;color:var(--muted);gap:4px}
 .theme-summary button i{width:12px;height:12px;border-radius:3px;border:1px solid rgba(0,0,0,.12);display:inline-block}
 .theme-summary button.active{color:var(--ink);font-weight:600}
 /* outfit color */
@@ -370,10 +370,29 @@ details[open] summary::after{content:" ‹"}
 .outfit-color-wrap select{padding-left:20px}
 .outfit-color-dot{position:absolute;left:7px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:transparent;pointer-events:none}
 .outfit-color-dot.none{border-style:dashed}
-.toolbar .check-inline{display:inline-flex;align-items:center;gap:5px;margin-left:auto;font-size:11px;color:var(--muted)}
-.category-controls button,.outfit-controls button,.category-extra-row button,.custom-row button,.search-row button,.inline-add button,.inline-panel button,.prompt-replace-controls button,.pick-row button,.dict-tools button,.backup-draft-top button{height:26px}
+.toolbar .check-inline{display:inline-flex;align-items:center;gap:5px;margin-left:auto;font-size:calc(11px * var(--fs,1));color:var(--muted)}
+.category-controls button,.outfit-controls button,.category-extra-row button,.custom-row button,.search-row button,.inline-add button,.inline-panel button,.prompt-replace-controls button,.pick-row button,.dict-tools button,.backup-draft-top button{height:calc(26px * var(--fs,1))}
 .outfit-color-wrap{flex:0 0 108px}
-.outfit-color-wrap select{font-size:11.5px}
+.outfit-color-wrap select{font-size:calc(11.5px * var(--fs,1))}
+.outfit-color-btn{width:100%;justify-content:flex-start;height:calc(26px * var(--fs,1));padding:0 7px;font-weight:400;font-size:calc(11.5px * var(--fs,1))}
+.outfit-color-btn .outfit-color-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.outfit-color-btn .caret{color:var(--muted);font-size:calc(9px * var(--fs,1))}
+.outfit-color-btn .outfit-color-dot,.outfit-color-row .outfit-color-dot{position:static;margin:0;flex:none;width:10px;height:10px}
+.outfit-color-panel{margin-top:5px;max-height:184px;overflow-y:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);padding:3px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px}
+.outfit-color-row{height:calc(24px * var(--fs,1));justify-content:flex-start;gap:7px;border:0;background:transparent;padding:0 6px;font-weight:400;font-size:calc(11px * var(--fs,1))}
+.outfit-color-row:hover{background:var(--soft)}
+.outfit-color-row.on{background:var(--soft);font-weight:600}
+.outfit-color-dot.random{border:1px dashed var(--muted);background:transparent}
+.outfit-color-dot.random::after{content:"?";display:block;font-size:calc(7px * var(--fs,1));line-height:8px;text-align:center;color:var(--muted)}
+.pair-combo{margin-top:6px}
+.pair-combo .field-label{margin-top:4px}
+.pair-combo .pt-seg{margin-bottom:0}
+.pair-combo .pt-seg button{height:calc(24px * var(--fs,1));font-size:calc(10.5px * var(--fs,1));padding:0 4px}
+.font-row{display:flex;align-items:center;gap:6px;margin-top:6px}
+.font-row select{flex:1}
+.font-row input[type=range]{flex:1}
+.font-row output{flex:0 0 38px;text-align:right;font-size:calc(10.5px * var(--fs,1));color:var(--muted)}
+.font-preview{margin-top:8px;padding:7px 8px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--paper)}
 </style>
 </head>
 <body>
@@ -440,6 +459,16 @@ details[open] summary::after{content:" ‹"}
               <option value="1">1인</option>
               <option value="2">2인</option>
             </select>
+          </div>
+          <div id="pairComboRow" class="pair-combo hidden">
+            <div class="field-label">페어 구성 <span class="optional">왼쪽이 A, 오른쪽이 B</span></div>
+            <div class="pt-seg" role="group" aria-label="페어 구성">
+              <button type="button" data-pair="none">지정 안 함</button>
+              <button type="button" data-pair="mm">남×남</button>
+              <button type="button" data-pair="ff">여×여</button>
+              <button type="button" data-pair="mf">남×여</button>
+              <button type="button" data-pair="fm">여×남</button>
+            </div>
           </div>
           <div class="check-row">
             <label><input id="backgroundToggle" type="checkbox" checked> 배경 포함</label>
@@ -895,6 +924,18 @@ details[open] summary::after{content:" ‹"}
             <button type="button" id="ptThemeReset">기본값</button>
             <button type="button" class="primary" id="ptThemeSave">저장</button>
           </div>
+        </section>
+
+        <section class="settings-card" id="settingsFont">
+          <h2 class="settings-title">글꼴</h2>
+          <div class="field-label">글꼴</div>
+          <div class="font-row"><select id="ptFontSelect" aria-label="글꼴"></select></div>
+          <div class="field-label">글자 크기</div>
+          <div class="font-row"><span class="tiny-note" style="margin:0">가</span><input type="range" id="ptFontSize" min="85" max="130" step="5" value="100" aria-label="글자 크기"><span style="font-size:15px">가</span><output id="ptFontSizeOut">100%</output></div>
+          <div class="field-label">웹폰트 직접 추가</div>
+          <div class="font-row"><input type="text" id="ptFontCustom" placeholder="구글 폰트 이름 · 예: Hahmlet" aria-label="구글 폰트 이름"><button type="button" id="ptFontAdd">추가</button></div>
+          <p class="tiny-note">fonts.google.com에 있는 글꼴 이름을 그대로 적으면 불러와요.</p>
+          <div class="font-preview" id="ptFontPreview">비 오는 골목, 우산 하나를 같이 쓰는 두 사람 · Aa 123</div>
         </section>
 
         <section class="settings-card" id="settingsData">
@@ -1551,6 +1592,350 @@ function startPromptToolbox() {
         ["full-body seated pose, legs and shoes fully visible","앉은 전신 포즈, 다리와 신발 전체 노출"],
         ["full-body three-quarter turn, head-to-toe framing","3/4 돌아선 전신, 머리부터 발끝까지"],
         ["full-body back view, outfit and shoes visible from behind","전신 뒷모습, 뒤에서 본 의상과 신발"]
+      ]
+    };
+    // ===== 추가 태그 2차 (남캐 의상 · 페어 · 랜덤 확장) =====
+    const PT_TAG_ADDITIONS_2 = {
+      pairScene: [
+        ["first date at an aquarium","수족관 첫 데이트"],["sharing a dessert at a cafe","카페에서 디저트 나눠 먹기"],
+        ["late-night convenience store run together","함께 가는 늦은 밤 편의점"],["studying together in a library","도서관에서 함께 공부하기"],
+        ["waiting out the rain at a bus stop","버스 정류장에서 비 그치길 기다리기"],["watching fireworks together","함께 불꽃놀이 보기"],
+        ["summer festival in yukata","유카타 입고 여름 축제"],["picnic on a blanket","돗자리 소풍"],
+        ["road trip in a convertible","오픈카 드라이브 여행"],["train window seat side by side","기차 창가 자리에 나란히"],
+        ["cooking dinner in a small kitchen","좁은 부엌에서 저녁 만들기"],["lazy morning in bed","침대에서 뒹구는 느긋한 아침"],
+        ["moving into a new apartment","새 집으로 이사하는 날"],["grocery shopping together","함께 장보기"],
+        ["slow dance at a wedding reception","결혼식 피로연의 느린 춤"],["rooftop stargazing","옥상에서 별 보기"],
+        ["walking home after school","방과 후 함께 하교하기"],["confession under cherry blossoms","벚꽃 아래 고백"],
+        ["reunion at an airport arrival gate","공항 입국장에서의 재회"],["farewell at a train platform","기차 승강장에서의 이별"],
+        ["secret meeting in a garden at night","밤 정원에서의 비밀 만남"],["royal ballroom dance","궁정 무도회의 춤"],
+        ["knight sworn to protect a prince","왕자를 지키기로 맹세한 기사"],["rivals forced to cooperate","어쩔 수 없이 협력하는 라이벌"],
+        ["partners on a stakeout in a car","차 안에서 잠복 중인 파트너"],["bandaging the other's wound","상대 상처에 붕대 감아 주기"],
+        ["back-to-back in battle","전투 중 등을 맞댄 두 사람"],["one carrying the injured other","다친 상대를 업고 가기"],
+        ["office overtime late at night","늦은 밤 사무실 야근"],["band practice in a garage","차고에서의 밴드 연습"],
+        ["stage duet performance","무대 위 듀엣 공연"],["photo booth sticker session","포토부스 스티커 사진"],
+        ["arcade claw machine challenge","오락실 인형 뽑기 도전"],["snowball fight","눈싸움"],
+        ["sharing a scarf in winter","겨울에 목도리 같이 두르기"],["sitting on a seawall at sunset","노을 진 방파제에 걸터앉기"],
+        ["nursing the other through a fever","열난 상대를 간호하기"],["comforting the other after a nightmare","악몽 꾼 상대 달래기"],
+        ["arguing in the rain","빗속에서 말다툼"],["making up after a fight","다툰 뒤 화해하기"],
+        ["anniversary dinner by candlelight","촛불 켠 기념일 저녁"],["proposal with a ring box","반지 상자를 내민 청혼"],
+        ["wedding ceremony vows","결혼식 서약"],["matching couple outfits","커플룩"],
+        ["childhood friends reunited as adults","어른이 되어 다시 만난 소꿉친구"],["teacher and student after class","수업 후의 선생과 학생"],
+        ["master and butler in a manor","저택의 주인과 집사"],["vampire and human at midnight","자정의 뱀파이어와 인간"]
+      ],
+      interaction: [
+        ["princess carry","공주님 안기"],["holding hands while running","손잡고 달리기"],["hand on the other's cheek","상대 뺨에 손 대기"],
+        ["chin lift","턱 들어 올리기"],["wall pin","벽에 몰아붙이기"],["kabedon","카베동"],
+        ["hug from behind","백허그"],["head pat","머리 쓰다듬기"],["cheek kiss","볼 뽀뽀"],["forehead kiss","이마에 입맞춤"],
+        ["kiss on the hand","손등 입맞춤"],["almost kissing","입술이 닿기 직전"],["nose to nose","코끝 맞대기"],
+        ["lap pillow","무릎베개"],["sitting on the other's lap","상대 무릎에 앉기"],["leaning on the other's shoulder","상대 어깨에 기대기"],
+        ["arm around the shoulder","어깨동무"],["arm around the waist","허리에 팔 두르기"],["interlocked fingers","깍지 낀 손"],
+        ["holding the other's face with both hands","두 손으로 상대 얼굴 감싸기"],["tugging the other's sleeve","상대 소매 잡아당기기"],
+        ["pulling the other by the necktie","넥타이 잡아당기기"],["adjusting the other's collar","상대 옷깃 정리해 주기"],
+        ["putting a jacket over the other's shoulders","상대 어깨에 재킷 걸쳐 주기"],["holding an umbrella over the other","상대에게 우산 씌워 주기"],
+        ["height difference","키 차이"],["eye level kneeling","눈높이 맞춰 무릎 꿇기"],["dancing cheek to cheek","볼을 맞대고 춤추기"],
+        ["spinning the other in a dance","춤추며 상대 빙글 돌리기"],["lifting the other off the ground","상대를 번쩍 들어 올리기"],
+        ["playful headlock","장난스러운 헤드록"],["pinching the other's cheek","상대 볼 꼬집기"],["poking the other's forehead","상대 이마 콕 찌르기"],
+        ["sharing one blanket","담요 하나 같이 덮기"],["sleeping face to face","마주 보고 잠들기"],["tending to the other's hair","상대 머리 손질해 주기"],
+        ["painting the other's nails","상대 손톱 칠해 주기"],["holding hands across a table","탁자 너머로 손잡기"],["one shielding the other's eyes","상대 눈 가려 주기"],
+        ["glaring at each other","서로 노려보기"],["grabbing the other's collar","상대 멱살 잡기"],["one holding the other back","상대를 붙잡아 말리기"]
+      ],
+      roleA: [
+        ["A leans in close to whisper to B","A가 B에게 바짝 다가가 속삭임"],["A offers B a hand","A가 B에게 손을 내밂"],
+        ["A wraps a coat around B","A가 B에게 코트를 둘러 줌"],["A tilts B's chin up","A가 B의 턱을 들어 올림"],
+        ["A rests their forehead against B's","A가 B와 이마를 맞댐"],["A holds the umbrella over B","A가 B에게 우산을 씌워 줌"],
+        ["A carries B in their arms","A가 B를 품에 안아 듦"],["A hugs B from behind","A가 B를 뒤에서 안음"],
+        ["A pats B's head","A가 B의 머리를 쓰다듬음"],["A kisses B's hand","A가 B의 손등에 입맞춤"],
+        ["A pins B against the wall","A가 B를 벽에 몰아붙임"],["A wipes B's tears","A가 B의 눈물을 닦아 줌"],
+        ["A adjusts B's tie","A가 B의 넥타이를 고쳐 맴"],["A laughs at B's joke","A가 B의 농담에 웃음"],
+        ["A looks away, flustered","A가 당황해 시선을 피함"],["A glares at B","A가 B를 노려봄"],
+        ["A grabs B's wrist","A가 B의 손목을 붙잡음"],["A kneels in front of B","A가 B 앞에 무릎 꿇음"],
+        ["A feeds B a bite of food","A가 B에게 음식을 한 입 먹여 줌"],["A takes a photo of B","A가 B의 사진을 찍음"]
+      ],
+      roleB: [
+        ["B blushes and looks down","B가 얼굴을 붉히며 고개를 숙임"],["B takes A's offered hand","B가 A가 내민 손을 잡음"],
+        ["B clings to A's sleeve","B가 A의 소매를 꼭 붙잡음"],["B leans into A's embrace","B가 A의 품에 기댐"],
+        ["B wraps their arms around A's neck","B가 A의 목에 팔을 두름"],["B rests their head on A's shoulder","B가 A의 어깨에 머리를 기댐"],
+        ["B laughs with eyes closed","B가 눈을 감고 웃음"],["B pouts at A","B가 A에게 입을 삐죽임"],
+        ["B covers their face in embarrassment","B가 부끄러워 얼굴을 가림"],["B pushes A away playfully","B가 장난스럽게 A를 밀어냄"],
+        ["B looks up at A with wide eyes","B가 커다란 눈으로 A를 올려다봄"],["B tugs A's collar closer","B가 A의 옷깃을 끌어당김"],
+        ["B holds A's face with both hands","B가 두 손으로 A의 얼굴을 감쌈"],["B turns away to hide a smile","B가 미소를 숨기려 고개를 돌림"],
+        ["B grips A's hand tightly","B가 A의 손을 꽉 잡음"],["B falls asleep against A","B가 A에게 기대어 잠듦"],
+        ["B glares back at A","B가 A를 마주 노려봄"],["B returns the hug","B가 마주 안음"],
+        ["B whispers back to A","B가 A에게 속삭여 답함"],["B hands A a small gift","B가 A에게 작은 선물을 건넴"]
+      ],
+      camera: [
+        ["shot from below a glass floor","유리 바닥 아래에서 찍은 샷"],["view through a keyhole","열쇠 구멍으로 본 시점"],["shot through sheer curtains","얇은 커튼 너머 샷"],
+        ["reflection in sunglasses","선글라스에 비친 모습"],["shot from the back seat of a car","차 뒷좌석에서 찍은 샷"],["selfie angle","셀카 앵글"],
+        ["shot through a chain-link fence","철망 너머 샷"],["drone shot from above","드론으로 위에서 찍은 샷"],["close-up on intertwined hands","맞잡은 손 클로즈업"],
+        ["over-the-shoulder two-shot","어깨 너머 투샷"],["low angle looking up at two people","두 사람을 올려다보는 로우 앵글"]
+      ],
+      composition: [
+        ["two subjects mirrored symmetrically","대칭으로 마주한 두 인물"],["one subject in focus, one blurred","한 명은 선명하고 한 명은 흐림"],
+        ["silhouettes against a sunset","노을을 등진 실루엣"],["subjects framed by a doorway","문틀 안의 인물들"],
+        ["diagonal composition between two people","두 사람을 잇는 대각선 구도"],["foreground hands, background faces","앞쪽 손, 뒤쪽 얼굴"],
+        ["split by a window frame","창틀로 나뉜 구도"],["shadow of two figures on the wall","벽에 비친 두 사람의 그림자"]
+      ],
+      pose: [
+        ["sitting on a swing","그네에 앉기"],["lying on a bed looking up","침대에 누워 위를 보기"],["leaning over a balcony","발코니 난간에 몸 기울이기"],
+        ["sitting in a bathtub fully clothed","옷 입은 채 욕조에 앉기"],["lollipop in the mouth","막대사탕 물기"],["kneeling on a chair","의자 위에 무릎 꿇기"],
+        ["sitting on a rooftop ledge","옥상 난간에 앉기"],["leaning on a piano","피아노에 기대기"],["reaching for a high shelf","높은 선반에 손 뻗기"],
+        ["covering ears with both hands","두 손으로 귀 막기"],["wrapped in a blanket","담요를 두르고 있기"],["holding a book against the chest","가슴에 책 안기"]
+      ],
+      expression: [
+        ["flustered blush","당황해 붉어진 얼굴"],["smirking confidently","자신만만한 미소"],["eyes sparkling with excitement","설렘으로 반짝이는 눈"],
+        ["trying not to laugh","웃음 참는 얼굴"],["tired but happy","지쳤지만 행복한 얼굴"],["quietly furious","조용히 화난 얼굴"],
+        ["lovestruck gaze","반한 눈빛"],["shy grin","수줍은 웃음"],["tearful smile","눈물 어린 미소"],["stoic face","무덤덤한 얼굴"]
+      ],
+      props: [
+        ["couple rings","커플링"],["a shared umbrella","함께 쓰는 우산"],["love letter","연애편지"],["movie tickets","영화표"],
+        ["two coffee cups","커피 두 잔"],["a single red string","빨간 실"],["photo strip","네 컷 사진"],["handmade bracelet","손으로 만든 팔찌"],
+        ["bouquet hidden behind the back","등 뒤에 숨긴 꽃다발"],["matching keychains","커플 키링"],["game console","게임기"],["paper crane","종이학"]
+      ],
+      background: [
+        ["empty movie theater","텅 빈 영화관"],["museum gallery hall","미술관 전시실"],["glass elevator at night","밤의 유리 엘리베이터"],
+        ["riverside at night with city lights","도시 불빛이 비치는 밤 강변"],["old school gymnasium","오래된 학교 체육관"],["hospital rooftop","병원 옥상"],
+        ["hot spring inn","온천 여관"],["temple stairs in autumn","가을 사찰 계단"],["seaside cafe terrace","바닷가 카페 테라스"],
+        ["abandoned amusement park","버려진 놀이공원"],["cathedral aisle","성당 통로"],["winter train station","겨울 기차역"]
+      ],
+      mood: [
+        ["slow-burn romance","천천히 타오르는 로맨스"],["mutual pining","서로 몰래 그리워함"],["fake dating tension","가짜 연애의 긴장감"],
+        ["enemies to lovers tension","적에서 연인으로의 긴장감"],["domestic bliss","소소한 일상의 행복"],["unspoken feelings","말하지 못한 마음"],
+        ["protective devotion","지켜 주고 싶은 헌신"],["bittersweet farewell","씁쓸하고 달콤한 이별"]
+      ],
+      lighting: [
+        ["warm light from a shared lamp","함께 켠 스탠드의 따뜻한 빛"],["sunset light between two faces","두 얼굴 사이의 노을빛"],["streetlight halo in the rain","빗속 가로등 빛무리"],
+        ["projector light in a dark room","어두운 방의 영사기 빛"],["morning light across the bed","침대 위로 드는 아침 햇살"]
+      ],
+      effects: [
+        ["red string of fate between them","두 사람 사이의 운명의 붉은 실"],["heart-shaped bokeh","하트 모양 보케"],["shared breath in cold air","찬 공기 속 함께 내쉬는 입김"],
+        ["rose petals falling","떨어지는 장미 꽃잎"],["rain-soaked hair","비에 젖은 머리카락"]
+      ]
+    };
+
+    const PT_OUTFIT_ADDITIONS_2 = {
+      style: [
+        ["menswear tailoring","남성 테일러링"],["dandy gentleman","댄디 젠틀맨"],["ivy league prep","아이비리그 프레피"],["minimal menswear","미니멀 남성복"],
+        ["amekaji workwear","아메카지 워크웨어"],["streetwear oversized","오버핏 스트리트웨어"],["techwear utility","테크웨어 유틸리티"],["skater casual","스케이터 캐주얼"],
+        ["rocker leather","로커 레더"],["korean boyfriend look","한국 남친룩"],["japanese layered menswear","일본풍 레이어드 남성복"],["sportswear athleisure","애슬레저"],
+        ["vintage 1920s gentleman","1920년대 빈티지 신사"],["military officer style","군 장교풍"],["prince-like formal","왕자풍 포멀"],["butler formal","집사풍 포멀"]
+      ],
+      ensemble: [
+        ["slim-fit navy suit with a white dress shirt","화이트 셔츠와 슬림핏 네이비 수트"],
+        ["charcoal three-piece suit with a waistcoat","조끼까지 갖춘 차콜 쓰리피스 수트"],
+        ["black tuxedo with a bow tie","나비넥타이와 블랙 턱시도"],
+        ["white dress shirt with rolled sleeves and slacks","소매 걷은 화이트 셔츠와 슬랙스"],
+        ["open-collar shirt with pleated trousers","오픈 칼라 셔츠와 주름 바지"],
+        ["oxford button-down with chinos","옥스퍼드 셔츠와 치노 팬츠"],
+        ["knit polo with wide trousers","니트 폴로와 와이드 바지"],
+        ["turtleneck sweater with tailored trousers","터틀넥 스웨터와 테일러드 바지"],
+        ["crew-neck sweater over a collared shirt","카라 셔츠 위 크루넥 스웨터"],
+        ["oversized hoodie with cargo pants","오버사이즈 후디와 카고 팬츠"],
+        ["graphic tee with relaxed jeans","그래픽 티와 루즈핏 청바지"],
+        ["plain white tee with black slacks","흰 티와 블랙 슬랙스"],
+        ["henley shirt with work pants","헨리넥 셔츠와 워크 팬츠"],
+        ["flannel shirt over a tee with denim","티셔츠 위 플란넬 셔츠와 데님"],
+        ["sweatshirt with track pants","맨투맨과 트랙 팬츠"],
+        ["linen shirt with linen shorts","린넨 셔츠와 린넨 반바지"],
+        ["hawaiian shirt with shorts","하와이안 셔츠와 반바지"],
+        ["boys' school uniform with blazer and tie","블레이저와 넥타이를 맨 남학생 교복"],
+        ["gakuran school uniform","가쿠란 교복"],
+        ["military dress uniform with medals","훈장을 단 군 예복"],
+        ["police uniform","경찰 제복"],
+        ["doctor's white coat over scrubs","수술복 위 흰 가운"],
+        ["chef's whites","셰프 조리복"],
+        ["bartender vest and shirt","바텐더 조끼와 셔츠"],
+        ["butler tailcoat with white gloves","흰 장갑을 낀 집사 연미복"],
+        ["prince's military-style coat with epaulettes","견장 달린 왕자풍 군복 코트"],
+        ["knight's tunic over chainmail","사슬 갑옷 위 기사 튜닉"],
+        ["traditional hanbok for men","남성 한복"],
+        ["changshan-inspired tunic","창산풍 튜닉"],
+        ["kimono with hakama","하카마를 갖춘 기모노"],
+        ["priest cassock","사제복"],
+        ["basketball jersey with shorts","농구 유니폼"],
+        ["varsity sweater and pleated trousers","바시티 스웨터와 주름 바지"],
+        ["boxy shirt jacket with straight pants","박시 셔츠 재킷과 일자 바지"]
+      ],
+      outerwear: [
+        ["single-breasted overcoat","싱글 브레스트 오버코트"],["double-breasted peacoat","더블 브레스트 피코트"],["camel chesterfield coat","체스터필드 코트"],
+        ["harrington jacket","해링턴 재킷"],["coach jacket","코치 재킷"],["MA-1 bomber jacket","MA-1 봄버 재킷"],
+        ["leather rider jacket","가죽 라이더 재킷"],["suede trucker jacket","스웨이드 트러커 재킷"],["work jacket with patch pockets","패치 포켓 워크 재킷"],
+        ["sport coat","스포츠 코트"],["mac coat","맥 코트"],["anorak","아노락"]
+      ],
+      detail: [
+        ["rolled-up sleeves","걷어 올린 소매"],["top button undone","단추 하나 푼 칼라"],["loosened necktie","느슨하게 푼 넥타이"],
+        ["tucked-in shirt","바지 안에 넣어 입은 셔츠"],["untucked shirt","빼 입은 셔츠"],["pocket square","포켓치프"],
+        ["lapel pin","라펠 핀"],["cuffed trousers","밑단 접은 바지"],["contrast stitching","배색 스티치"],["double pleated trousers","투턱 주름 바지"]
+      ],
+      headwear: [
+        ["flat cap","플랫캡"],["snapback cap","스냅백"],["trucker hat","트러커 햇"],["wool watch cap","울 워치캡"],
+        ["boater hat","보터햇"],["top hat","실크햇"],["officer's peaked cap","장교 정모"],["headphones around the neck","목에 건 헤드폰"]
+      ],
+      accessory: [
+        ["silver signet ring on the pinky","새끼손가락의 실버 인장 반지"],["dog tag necklace","군번줄 목걸이"],["leather bracelet","가죽 팔찌"],["chronograph watch","크로노그래프 시계"],
+        ["dress watch with a leather strap","가죽 스트랩 드레스 워치"],["cufflinks","커프스 단추"],["tie bar","타이 바"],["wallet chain","지갑 체인"],
+        ["black square-frame glasses","블랙 사각테 안경"],["aviator sunglasses","보잉 선글라스"],["single earring stud","한쪽 귀 스터드 귀걸이"],["leather suspenders","가죽 멜빵"]
+      ],
+      footwear: [
+        ["oxford dress shoes","옥스퍼드 구두"],["monk strap shoes","몽크 스트랩 슈즈"],["tassel loafers","태슬 로퍼"],["wingtip brogues","윙팁 브로그"],
+        ["desert boots","데저트 부츠"],["work boots","워크 부츠"],["engineer boots","엔지니어 부츠"],["skate shoes","스케이트화"],
+        ["basketball sneakers","농구화"],["minimal leather sneakers","미니멀 가죽 스니커즈"],["slip-on canvas shoes","캔버스 슬립온"]
+      ],
+      bag: [
+        ["leather briefcase","가죽 서류 가방"],["sling bag","슬링백"],["canvas rucksack","캔버스 백팩"],["leather portfolio","가죽 포트폴리오"],
+        ["gym bag","운동 가방"],["laptop sleeve","노트북 파우치"]
+      ],
+      legwear: [
+        ["dress socks","정장 양말"],["athletic crew socks","스포츠 크루 삭스"],["no-show socks","덧신 양말"]
+      ]
+    };
+    // ===== 추가 태그 3차 (페어 자세·구도, 조명 보완, 남캐 일상복) =====
+    const PT_TAG_ADDITIONS_3 = {
+      interaction: [
+        ["one lying on top of the other on a sofa, cuddling","소파에서 한 명이 다른 한 명 위에 엎드려 안겨 있기"],
+        ["one resting their head on the other's chest","상대 가슴에 머리 얹고 눕기"],
+        ["lying side by side on the floor","바닥에 나란히 눕기"],
+        ["lying head to head in opposite directions","반대 방향으로 머리 맞대고 눕기"],
+        ["one leaning over the other lying down","누운 상대 위로 몸을 숙이기"],
+        ["one straddling a chair facing the other","의자에 거꾸로 앉아 상대 마주 보기"],
+        ["sitting between the other's legs","상대 다리 사이에 앉기"],
+        ["back hug while sitting on the floor","바닥에 앉아 뒤에서 안기"],
+        ["one kneeling, the other standing","한 명은 무릎 꿇고 한 명은 서 있기"],
+        ["one sitting on a counter, the other standing between","조리대에 앉은 상대 앞에 서기"],
+        ["one perched on a desk, the other leaning in","책상에 걸터앉은 상대에게 몸 기울이기"],
+        ["one on the stairs above, the other below","계단 위아래에 선 두 사람"],
+        ["one looking down from a balcony, the other looking up","발코니 위와 아래에서 마주 보기"],
+        ["piggyback on the beach","해변에서 업어 주기"],
+        ["carried over the shoulder playfully","장난스럽게 어깨에 들쳐 메기"],
+        ["one hand on the wall above the other's head","상대 머리 위 벽에 손 짚기"],
+        ["face cupped between both hands","두 손으로 얼굴 감싸 쥐기"],
+        ["foreheads together with eyes closed","눈 감고 이마 맞대기"],
+        ["one tying the other's shoelace","상대 신발 끈 묶어 주기"],
+        ["one drying the other's hair with a towel","수건으로 상대 머리 말려 주기"],
+        ["one fixing the other's earring","상대 귀걸이 달아 주기"],
+        ["one kissing the top of the other's head","상대 정수리에 입맞추기"],
+        ["hands overlapping on a piano","피아노 위에 겹친 손"],
+        ["sharing one pair of headphones","헤드폰 하나 같이 쓰기"],
+        ["linking arms while walking","팔짱 끼고 걷기"],
+        ["tug-of-war over a pillow","베개 쟁탈전"],
+        ["tickling each other","서로 간지럽히기"],
+        ["fist bump","주먹 인사"],["high five","하이파이브"],
+        ["arm wrestling","팔씨름"],["playing a video game side by side","나란히 게임하기"],
+        ["one asleep on the other's back","상대 등에 업혀 잠들기"]
+      ],
+      pairScene: [
+        ["sharing an apartment, morning routine","함께 사는 집의 아침 준비"],["doing laundry together","함께 빨래하기"],
+        ["assembling furniture together","함께 가구 조립하기"],["hanging out at a laundromat","빨래방에서 시간 보내기"],
+        ["walking a dog together","함께 강아지 산책"],["sharing tteokbokki at a street stall","포장마차에서 떡볶이 나눠 먹기"],
+        ["convenience store ramen at night","밤 편의점 라면"],["cafe study date","카페 공부 데이트"],
+        ["thrift shopping together","빈티지 쇼핑"],["trying on clothes in a fitting room","피팅룸에서 옷 입어 보기"],
+        ["han river picnic at night","밤 한강 피크닉"],["riding a bicycle together","자전거 함께 타기"],
+        ["karaoke night","노래방 가는 밤"],["playing claw machines","인형 뽑기"],
+        ["rainy day indoors with movies","비 오는 날 집에서 영화 보기"],["sleepover with snacks","간식 쌓아 둔 밤샘"],
+        ["helping the other study for exams","시험공부 도와주기"],["waiting outside the other's workplace","상대 회사 앞에서 기다리기"],
+        ["first snow walk","첫눈 오는 날 산책"],["hot pot dinner","훠궈·전골 저녁"]
+      ],
+      composition: [
+        ["two people overlapping in the frame","프레임 안에서 겹쳐 보이는 두 사람"],["one in the foreground, one in the background","앞뒤로 배치된 두 사람"],
+        ["top-down view of two people lying down","누운 두 사람을 위에서 본 구도"],["tight two-shot of faces","두 얼굴을 꽉 채운 투샷"],
+        ["side profile facing each other","서로 마주 본 옆모습"],["two people framed by a car window","차창 안의 두 사람"],
+        ["distance between two people emphasized","두 사람 사이의 거리를 강조"],["intertwined silhouettes","얽힌 두 실루엣"]
+      ],
+      camera: [
+        ["overhead shot of a couple on a bed","침대 위 두 사람을 내려다본 샷"],["low angle from the floor between two people","두 사람 사이 바닥에서 올려다본 샷"],
+        ["candid shot from across the street","길 건너편에서 몰래 찍은 듯한 샷"],["close-up on two hands almost touching","닿을 듯한 두 손 클로즈업"]
+      ],
+      lighting: [
+        ["soft key light with gentle fill","부드러운 키라이트와 은은한 보조광"],["cool rim light with warm key light","따뜻한 키라이트와 차가운 림라이트"],
+        ["butterfly lighting","버터플라이 조명"],["loop lighting","루프 조명"],["clamshell beauty lighting","클램셸 뷰티 조명"],
+        ["top light from a single bulb","전구 하나에서 떨어지는 톱라이트"],["practical lamps in the scene","장면 안 스탠드 조명"],
+        ["window light with sheer curtain diffusion","얇은 커튼으로 퍼진 창빛"],["hard sunlight with crisp shadows","선명한 그림자의 강한 햇빛"],
+        ["bounce light from a white wall","흰 벽에 반사된 빛"],["low sun flare from behind","뒤에서 비치는 낮은 해의 플레어"],
+        ["overcast soft light","흐린 날의 부드러운 빛"],["dappled light through leaves","나뭇잎 사이 얼룩진 빛"],
+        ["moonlight through a window","창으로 드는 달빛"],["blue hour city glow","블루아워의 도시 불빛"],
+        ["neon sign reflected on faces","얼굴에 비친 네온 간판 빛"],["car headlights at night","밤의 자동차 헤드라이트"],
+        ["vending machine glow","자판기 불빛"],["laptop screen glow on the face","얼굴에 비친 노트북 화면 빛"],
+        ["candlelight close to the face","얼굴 가까이의 촛불"],["warm string lights overhead","머리 위 따뜻한 줄 조명"],
+        ["rim light separating subject from background","배경과 인물을 분리하는 림라이트"],["high contrast film noir lighting","고대비 필름 누아르 조명"],
+        ["low-key lighting with a single source","광원 하나의 로우키 조명"],["soft high-key daylight","밝고 부드러운 하이키 자연광"]
+      ],
+      pose: [
+        ["squatting while looking at a phone","쭈그려 앉아 휴대폰 보기"],["sitting on a curb","연석에 앉기"],["hands in hoodie pocket","후디 주머니에 손 넣기"],
+        ["leaning on a bicycle","자전거에 기대기"],["holding a coffee cup with both hands","두 손으로 커피잔 쥐기"],["walking with headphones on","헤드폰 끼고 걷기"],
+        ["sitting on a bed edge putting on socks","침대 끝에 앉아 양말 신기"],["adjusting a cap","모자 매만지기"]
+      ],
+      expression: [
+        ["sleepy morning face","잠 덜 깬 아침 얼굴"],["mildly annoyed","살짝 짜증 난 얼굴"],["fond exasperation","못 말린다는 듯한 애정 어린 표정"],
+        ["playful wink","장난스러운 윙크"],["soft laugh","작게 터진 웃음"]
+      ],
+      props: [
+        ["iced americano","아이스 아메리카노"],["convenience store bag","편의점 봉지"],["earbuds case","이어폰 케이스"],
+        ["film camera strap","필름 카메라 스트랩"],["takeout box","포장 음식 상자"],["car keys","차 키"]
+      ],
+      background: [
+        ["small studio apartment","작은 원룸"],["apartment hallway at night","밤의 아파트 복도"],["neighborhood alley with parked scooters","스쿠터가 서 있는 동네 골목"],
+        ["subway exit stairs","지하철 출구 계단"],["bus stop at night","밤의 버스 정류장"],["late-night pojangmacha tent","밤의 포장마차"],
+        ["han river bank at night","밤의 한강 둔치"],["university campus lawn","대학 캠퍼스 잔디밭"]
+      ],
+      mood: [
+        ["comfortable everyday intimacy","편안한 일상의 친밀함"],["teasing banter","티격태격하는 분위기"],["quiet late-night talk","조용한 새벽 대화"]
+      ]
+    };
+
+    const PT_OUTFIT_ADDITIONS_3 = {
+      style: [
+        ["pinterest menswear daily look","핀터레스트풍 남자 데일리룩"],["soft boy casual","소프트보이 캐주얼"],["clean fit menswear","클린핏 남성 캐주얼"],
+        ["city boy relaxed","시티보이 릴랙스드"],["normcore","놈코어"],["modern oriental menswear","모던 오리엔탈 남성복"],
+        ["modern hanbok casual","생활한복 캐주얼"],["chinese-style modern casual","중국풍 모던 캐주얼"],["japanese workwear casual","일본 워크웨어 캐주얼"],
+        ["layered knit casual","니트 레이어드 캐주얼"],["campus casual","캠퍼스 캐주얼"],["cozy homewear","편안한 홈웨어"]
+      ],
+      ensemble: [
+        ["oversized cardigan over a white tee with wide jeans","흰 티 위 오버사이즈 가디건과 와이드 진"],
+        ["half-zip knit with straight slacks","하프집 니트와 일자 슬랙스"],
+        ["striped long-sleeve tee with cream chinos","스트라이프 긴팔 티와 크림 치노"],
+        ["oversized shirt over a tank top with wide slacks","나시 위 오버셔츠와 와이드 슬랙스"],
+        ["knit vest over a white shirt with jeans","흰 셔츠 위 니트 조끼와 청바지"],
+        ["boxy t-shirt with nylon track pants","박시 티셔츠와 나일론 트랙 팬츠"],
+        ["zip-up hoodie with sweatpants","후드 집업과 트레이닝 바지"],
+        ["fleece pullover with cargo shorts","플리스 풀오버와 카고 반바지"],
+        ["rugby shirt with loose jeans","럭비 셔츠와 루즈핏 청바지"],
+        ["denim shirt with black slacks","데님 셔츠와 블랙 슬랙스"],
+        ["mock-neck tee with pleated wide pants","모크넥 티와 핀턱 와이드 팬츠"],
+        ["cable knit sweater with corduroy pants","꽈배기 니트와 코듀로이 바지"],
+        ["short-sleeve open collar shirt with shorts","반팔 오픈카라 셔츠와 반바지"],
+        ["layered tee and long-sleeve with baggy jeans","티셔츠 레이어드와 배기 진"],
+        ["pajama shirt and pants set","파자마 셔츠·바지 세트"],
+        ["mandarin collar shirt with wide trousers","차이나 칼라 셔츠와 와이드 바지"],
+        ["modern tang jacket with straight pants","모던 당장 재킷과 일자 바지"],
+        ["linen wrap top with drawstring pants","린넨 여밈 상의와 끈 바지"],
+        ["hanbok-inspired jeogori jacket with slacks","저고리풍 재킷과 슬랙스"],
+        ["samue workwear set","사무에 작업복 세트"],
+        ["haori over a hoodie and jeans","후디 위 하오리와 청바지"],
+        ["chinese knot button jacket with jeans","매듭 단추 재킷과 청바지"],
+        ["dark academia knit and slacks for men","다크 아카데미아풍 니트와 슬랙스"]
+      ],
+      outerwear: [
+        ["oversized knit cardigan","오버사이즈 니트 가디건"],["quilted liner jacket","퀼팅 라이너 재킷"],["corduroy jacket","코듀로이 재킷"],
+        ["denim jacket with sherpa collar","보아 칼라 데님 재킷"],["light windbreaker","가벼운 바람막이"],["balmacaan coat","발마칸 코트"],
+        ["short padding jacket","숏 패딩"],["haori jacket","하오리"],["chinese mandarin collar jacket","차이나 칼라 재킷"]
+      ],
+      detail: [
+        ["mandarin collar","차이나 칼라"],["chinese knot buttons","매듭 단추"],["wrap closure","여밈 디테일"],
+        ["layered hem","레이어드 밑단"],["drawstring waist","끈 조임 허리"],["side vents","옆 트임"]
+      ],
+      headwear: [
+        ["ball cap worn backwards","거꾸로 쓴 볼캡"],["washed cotton cap","워싱 코튼 캡"],["short beanie","숏 비니"],["hair tied in a small ponytail","짧게 묶은 꽁지머리"]
+      ],
+      accessory: [
+        ["thin silver necklace","얇은 실버 목걸이"],["beaded bracelet","비즈 팔찌"],["jade bead bracelet","옥 구슬 팔찌"],
+        ["red string bracelet","붉은 실 팔찌"],["round wire-frame glasses","얇은 원형 안경"],["canvas watch strap","캔버스 시계줄"],
+        ["wired earphones","유선 이어폰"],["over-ear headphones","오버이어 헤드폰"]
+      ],
+      footwear: [
+        ["new balance style dad sneakers","대디 스니커즈"],["canvas low-tops","캔버스 로우탑"],["suede sneakers","스웨이드 스니커즈"],
+        ["leather slides","가죽 슬라이드"],["tabi shoes","타비 슈즈"],["kung fu shoes","쿵후 슈즈"],["clean white leather sneakers","깨끗한 흰 가죽 스니커즈"]
+      ],
+      bag: [
+        ["eco bag over the shoulder","어깨에 멘 에코백"],["nylon crossbody bag","나일론 크로스백"],["drawstring backpack","짐색"],["mini shoulder bag","미니 숄더백"]
       ]
     };
     const PT_KO_FIX = {"tilted close-up": "기울어진 클로즈업", "overhead close-up": "위에서 본 클로즈업", "rear three-quarter view": "뒤쪽 3/4 시점", "side profile close-up": "옆얼굴 클로즈업", "wide establishing view": "넓은 전경 시점", "intimate eye-level close-up": "눈높이의 친밀한 클로즈업", "camera behind foreground subject": "전경 인물 뒤에 둔 카메라", "camera at waist height": "허리 높이 카메라", "camera near floor level": "바닥 가까이 둔 카메라", "extreme close-up portrait": "초근접 인물 사진", "tight headshot": "얼굴을 꽉 채운 헤드샷", "head and shoulders portrait": "머리와 어깨 인물 사진", "chest-up portrait": "가슴 위 인물 사진", "waist-up portrait": "허리 위 인물 사진", "thigh-up shot": "허벅지 위 샷", "knees-up shot": "무릎 위 샷", "full-length portrait": "전신 인물 사진", "wide environmental portrait": "배경이 넓게 담긴 인물 사진", "three-quarter body framing": "몸의 3/4 구도", "subject at the edge of the frame": "프레임 가장자리의 인물", "cropped composition": "잘라 낸 구도", "partial face framing": "얼굴 일부만 담은 구도", "face partially obscured": "얼굴이 일부 가려짐", "overhead framing": "위에서 잡은 구도", "low camera framing": "낮은 카메라 구도", "cinematic establishing shot": "영화 같은 설정 샷", "intimate close framing": "가까이 붙은 친밀한 구도", "distant long shot": "멀리서 잡은 롱샷", "negative-space portrait": "여백이 큰 인물 사진", "off-center framing": "중심을 비낀 구도", "overlapping foreground elements": "겹쳐진 전경 요소", "strong foreground blur": "강한 전경 흐림", "looking back while seated": "앉은 채 뒤돌아보기", "standing with weight on one leg": "한쪽 다리에 체중 싣고 서기", "turning the head toward the light": "빛 쪽으로 고개 돌리기", "one hand resting on a railing": "한 손을 난간에 얹기", "walking toward the camera": "카메라 쪽으로 걸어오기", "walking away from the camera": "카메라에서 멀어지며 걷기", "sitting at the edge of a bed": "침대 끝에 걸터앉기", "looking through a doorway": "문틈으로 바라보기", "head resting against a surface": "어딘가에 머리 기대기", "fingers loosely intertwined": "느슨하게 깍지 낀 손가락", "hands clasped together": "맞잡은 두 손", "one hand covering the mouth": "한 손으로 입 가리기", "fingertips touching": "맞닿은 손끝", "hand resting against the cheek": "뺨에 손 대기", "fingers brushing the hair": "손가락으로 머리 쓸기", "hand resting on the windowsill": "창틀에 손 얹기", "one hand in a pocket": "한 손은 주머니에", "hands resting on the knees": "무릎에 손 얹기", "shoulders slightly hunched": "살짝 움츠린 어깨", "relaxed shoulders": "힘 뺀 어깨", "tense shoulders": "긴장한 어깨", "head turned slightly": "살짝 돌린 고개", "chin tilted upward": "치켜든 턱", "chin lowered": "숙인 턱", "subtle weight shift": "살짝 옮긴 무게중심", "leaning forward": "앞으로 기울인 몸", "leaning backward": "뒤로 젖힌 몸", "kneeling posture": "무릎 꿇은 자세", "crouching posture": "웅크린 자세", "reaching with one hand": "한 손을 뻗기", "arms loosely folded": "느슨하게 팔짱 끼기", "hands behind the head": "머리 뒤로 깍지 끼기", "one hand gripping the wrist": "한 손으로 손목 쥐기", "fidgeting with fingers": "손가락 꼼지락거리기", "still and motionless": "미동 없이 가만히", "faint smile": "옅은 미소", "wry smile": "쓴웃음", "strained smile": "애써 짓는 미소", "quiet determination": "조용한 결의", "sleepy half-smile": "졸린 듯한 반쪽 미소", "bittersweet smile": "씁쓸하고 달콤한 미소", "direct eye contact": "정면으로 마주친 눈", "looking at the viewer": "보는 사람을 바라보기", "averted gaze": "피하는 시선", "looking over the shoulder": "어깨 너머로 보기", "looking down through the lashes": "속눈썹 아래로 내리깐 시선", "looking up from beneath the brows": "눈썹 아래로 치켜뜬 시선", "sideways glance": "곁눈질", "eyes half-lidded": "반쯤 감은 눈", "eyes closed": "감은 눈", "eyes wide open": "크게 뜬 눈", "distant gaze": "먼 곳을 보는 시선", "unfocused gaze": "초점 없는 시선", "gazing into the distance": "먼 곳을 응시하기", "looking at their own hands": "자기 손을 바라보기", "looking at the other person": "상대를 바라보기", "watching something off-screen": "화면 밖 무언가를 보기", "glancing back": "뒤돌아 흘끗 보기", "upward gaze": "위를 보는 시선", "downward gaze": "아래를 보는 시선", "eyes following movement": "움직임을 좇는 눈", "subtle eye contact": "은근한 눈 맞춤", "avoiding eye contact": "눈 맞춤 피하기", "staring into the camera": "카메라를 응시하기", "looking past the viewer": "보는 사람 너머를 보기", "one brushing rain from the other’s shoulder": "한 명이 상대 어깨의 빗물 털어 주기", "one holding the other’s hand behind their back": "등 뒤로 상대 손잡기", "one shielding the other from rain": "한 명이 상대를 비에서 막아 주기", "one holding the door open for the other": "한 명이 상대를 위해 문 잡아 주기", "one sharing a book between them": "둘 사이에 책 함께 펴 보기", "one holding the other’s wrist to check a watch": "상대 손목을 잡고 시계 보기", "one resting a hand over the other’s hand": "상대 손 위에 손 얹기", "one leaning over to read the other’s book": "몸을 기울여 상대 책 보기", "one reaching up to remove something from the other’s hair": "손을 뻗어 상대 머리의 무언가 떼어 주기", "one standing on tiptoe to reach the other": "까치발 들고 상대에게 닿기", "one sitting close with their shoulders touching": "어깨가 닿게 붙어 앉기", "both looking at the same photograph": "둘이 같은 사진 보기", "both holding opposite ends of the same umbrella": "우산 하나를 양쪽에서 잡기", "one offering their hand to help the other stand": "일어나도록 손 내밀기", "one turning the other toward the camera": "상대를 카메라 쪽으로 돌려세우기", "one holding the other’s hand while crossing the street": "길 건너며 상대 손잡기", "A gently tucks B’s hair behind their ear": "A가 B의 머리카락을 귀 뒤로 넘겨 줌", "A checks B’s sleeve for rain": "A가 B의 소매가 젖었는지 살핌", "A points out a distant landmark to B": "A가 B에게 먼 곳의 랜드마크를 가리킴", "A takes B’s hand while stepping down": "A가 내려가며 B의 손을 잡음", "A brushes dust from B’s shoulder": "A가 B 어깨의 먼지를 털어 줌", "A catches B’s sleeve before they walk away": "A가 떠나려는 B의 소매를 붙잡음", "A covers B’s hand with their own": "A가 자기 손으로 B의 손을 감쌈", "B looks up at A while holding the cup": "B가 컵을 든 채 A를 올려다봄", "B reaches for A’s hand": "B가 A의 손을 향해 손을 뻗음", "B turns toward A with a small smile": "B가 작게 웃으며 A 쪽으로 돌아봄", "B looks down at the note A handed over": "B가 A가 건넨 쪽지를 내려다봄", "B closes their eyes as A fixes their collar": "A가 옷깃을 고쳐 줄 때 B가 눈을 감음", "B catches A’s hand before they leave": "B가 떠나려는 A의 손을 붙잡음", "B nods back to reassure A": "B가 A를 안심시키듯 고개를 끄덕임", "B rests their hand over A’s": "B가 A의 손 위에 손을 얹음", "sunlit empty room": "햇살 드는 빈방", "narrow corridor": "좁은 복도", "stairwell landing": "계단참", "quiet library interior": "조용한 도서관 안", "abandoned station platform": "버려진 역 승강장", "rain-streaked window": "빗물 흐르는 창", "open doorway": "열린 문간", "dimly lit hallway": "어둑한 복도", "rooftop at dusk": "해질녘 옥상", "glass greenhouse": "유리 온실", "old hotel lobby": "오래된 호텔 로비", "subway carriage": "지하철 객차", "underground passage": "지하 통로", "hotel room at night": "밤의 호텔 방", "overgrown courtyard": "풀이 무성한 안뜰", "seaside promenade": "해변 산책로", "foggy bridge": "안개 낀 다리", "sunlit classroom": "햇살 드는 교실", "archive room with shelves": "서가가 늘어선 기록실", "ornate ballroom": "화려한 무도회장", "empty swimming pool": "물 빠진 수영장", "industrial stairway": "공장식 철제 계단", "train compartment": "기차 객실", "flooded street reflections": "물에 잠긴 거리의 반사", "city skyline through glass": "유리 너머 도시 스카이라인", "early morning": "이른 아침", "sunrise": "해돋이", "late morning": "늦은 아침", "high noon": "한낮", "afternoon": "오후", "late afternoon": "늦은 오후", "golden hour": "골든아워", "sunset": "해질녘", "blue hour": "블루아워", "twilight": "황혼", "early evening": "초저녁", "midnight": "자정", "late night": "늦은 밤", "pre-dawn darkness": "동트기 전 어둠", "first light of dawn": "새벽의 첫 빛", "overcast afternoon": "흐린 오후", "rainy evening": "비 오는 저녁", "quiet winter morning": "고요한 겨울 아침", "gentle snowfall": "조용히 내리는 눈", "heavy snowfall": "함박눈", "drizzling rain": "보슬비", "pouring rain": "쏟아지는 비", "rain-soaked street": "비에 젖은 거리", "misty morning": "안개 낀 아침", "dense fog": "짙은 안개", "sea mist": "바다 안개", "windy day": "바람 부는 날", "strong gusts of wind": "거센 돌풍", "clear winter sky": "맑은 겨울 하늘", "summer haze": "여름 아지랑이", "humid rainy evening": "습한 비 오는 저녁", "thunderstorm in the distance": "멀리서 치는 뇌우", "lightning in the sky": "하늘의 번개", "after the rain": "비 갠 뒤", "sun shower": "여우비", "autumn breeze": "가을바람", "frost-covered surroundings": "서리 내린 풍경", "heat haze": "열기 아지랑이", "falling autumn leaves": "떨어지는 가을 낙엽", "floating dust in sunlight": "햇빛 속 떠다니는 먼지", "soft spring rain": "부드러운 봄비", "soft natural window light": "부드러운 창가 자연광", "dramatic side lighting": "극적인 측면 조명", "neon lighting": "네온 조명", "candlelit interior": "촛불 켠 실내", "fluorescent lighting": "형광등 조명", "studio softbox lighting": "스튜디오 소프트박스 조명", "chiaroscuro lighting": "키아로스쿠로 명암 조명", "soft ambient glow": "은은한 주변광", "light through blinds": "블라인드 사이로 드는 빛", "colored gel lighting": "컬러 젤 조명", "long exposure light trails": "장노출 빛의 궤적", "anamorphic lens flare": "아나모픽 렌즈 플레어", "halation": "할레이션 번짐", "chromatic aberration": "색수차", "double exposure": "이중 노출", "refraction through glass": "유리를 통한 굴절", "prism light dispersion": "프리즘 빛 분산", "backlit particles": "역광 속 입자", "bokeh highlights": "보케 하이라이트", "deep focus": "딥 포커스", "selective focus": "선택 초점", "reflection in glass": "유리에 비친 모습", "mirror reflection": "거울 반사", "water reflections": "물에 비친 반사", "vignette": "비네팅", "foreground blur": "전경 흐림", "ghosting effect": "잔상 효과", "cinematic color grading": "영화 같은 색 보정", "muted color palette": "차분한 색감", "desaturated colors": "채도를 낮춘 색", "soft pastel color grading": "부드러운 파스텔 색 보정", "quiet contemplative mood": "조용히 사색하는 분위기", "melancholic mood": "우울한 분위기", "bittersweet atmosphere": "씁쓸하고 달콤한 분위기", "eerie silence": "섬뜩한 정적", "unsettling atmosphere": "불안한 분위기", "warm nostalgic mood": "따뜻한 향수의 분위기", "subdued atmosphere": "가라앉은 분위기", "peaceful stillness": "평화로운 고요", "charged atmosphere": "팽팽한 분위기", "cinematic tension": "영화 같은 긴장감", "fleeting moment": "찰나의 순간", "poignant atmosphere": "애틋한 분위기", "soft dreamy mood": "부드럽고 몽환적인 분위기"};
@@ -3361,7 +3746,7 @@ function startPromptToolbox() {
 
     categoryData.roleA.values.push("A gently tucks B’s hair behind their ear", "A places a warm cup into B’s hands", "A holds an umbrella above B", "A checks B’s sleeve for rain", "A offers B their coat", "A steadies B by the elbow", "A points out a distant landmark to B", "A shares one side of their headphones with B", "A takes B’s hand while stepping down", "A brushes dust from B’s shoulder", "A ties B’s scarf loosely", "A rests their chin on B’s shoulder", "A nudges B playfully with an elbow", "A waits beside B at a station platform", "A holds the elevator door for B", "A turns a page for B", "A fixes B’s collar before a photograph", "A offers B the last piece of food", "A catches B’s sleeve before they walk away", "A gives B a reassuring nod", "A covers B’s hand with their own", "A carries the heavier bag for B", "A leans closer to hear B speak");
     categoryData.roleB.values.push("B accepts A’s offered coat", "B leans closer under A’s umbrella", "B looks up at A while holding the cup", "B reaches for A’s hand", "B turns toward A with a small smile", "B rests their head against A’s shoulder", "B points toward something outside the frame", "B shares an earbud with A", "B steadies themself with A’s arm", "B brushes a loose strand from A’s face", "B adjusts A’s scarf in return", "B looks down at the note A handed over", "B waits beside A with their hands in their pockets", "B holds the door for A", "B turns the page while A reads", "B closes their eyes as A fixes their collar", "B offers A the last piece in return", "B catches A’s hand before they leave", "B nods back to reassure A", "B rests their hand over A’s", "B reaches for the lighter bag", "B leans in to hear A better", "B glances at A from the corner of their eye");
-    const categoryOrder = ['theme', 'au', 'camera', 'framing', 'composition', 'pose', 'bodyLanguage', 'expression', 'gaze', 'interaction', 'roleA', 'roleB', 'action', 'weapons', 'props', 'background', 'environment', 'timeOfDay', 'weather', 'mood', 'lighting', 'effects', 'visualEffects'];
+    const categoryOrder = ['theme', 'au', 'camera', 'framing', 'composition', 'pose', 'bodyLanguage', 'expression', 'gaze', 'interaction', 'pairScene', 'roleA', 'roleB', 'action', 'weapons', 'props', 'background', 'environment', 'timeOfDay', 'weather', 'mood', 'lighting', 'effects', 'visualEffects'];
     const categoryGrid = document.getElementById('categoryGrid');
     const status = document.getElementById('status');
     const randomOutput = document.getElementById('randomOutput');
@@ -3511,6 +3896,16 @@ function startPromptToolbox() {
       effects: categoryData.effects.values.slice(-13),
       props: []
     };
+    let ptPairCombo = loadStorage('promptToolbox.pairCombo', 'none');
+    if (!['none','mm','ff','mf','fm'].includes(ptPairCombo)) ptPairCombo = 'none';
+    function ptPairComboInfo(){
+      const g = { m: ['boy', '남자'], f: ['girl', '여자'] };
+      if (ptPairCombo === 'mm') return { base: ['2boys'], baseKo: ['남자 둘'], a: [g.m[0]], aKo: [g.m[1]], b: [g.m[0]], bKo: [g.m[1]] };
+      if (ptPairCombo === 'ff') return { base: ['2girls'], baseKo: ['여자 둘'], a: [g.f[0]], aKo: [g.f[1]], b: [g.f[0]], bKo: [g.f[1]] };
+      if (ptPairCombo === 'mf') return { base: ['1boy', '1girl'], baseKo: ['남자 1명', '여자 1명'], a: [g.m[0]], aKo: [g.m[1]], b: [g.f[0]], bKo: [g.f[1]] };
+      if (ptPairCombo === 'fm') return { base: ['1girl', '1boy'], baseKo: ['여자 1명', '남자 1명'], a: [g.f[0]], aKo: [g.f[1]], b: [g.m[0]], bKo: [g.m[1]] };
+      return { base: ['2people'], baseKo: ['2인'], a: [], aKo: [], b: [], bKo: [] };
+    }
     (function ptExtendTags(){
       const ex = categoryData.expression.values;
       const jp = ex.indexOf('冷静な表情'); if (jp >= 0) ex.splice(jp, 1);
@@ -3519,7 +3914,9 @@ function startPromptToolbox() {
         delete categoryData.atmosphere;
       }
       Object.entries(PT_KO_FIX).forEach(([en, koText]) => { PROMPT_TAG_KO_EXTRA[en] = koText; });
-      Object.entries(PT_TAG_ADDITIONS).forEach(([id, list]) => {
+      categoryData.pairScene = { label: '페어 상황', en: 'PAIR SCENE', enabled: true, values: [] };
+      excludedValues.pairScene = new Set(); categoryEnabled.pairScene = true;
+      [...Object.entries(PT_TAG_ADDITIONS), ...Object.entries(PT_TAG_ADDITIONS_2), ...Object.entries(PT_TAG_ADDITIONS_3)].forEach(([id, list]) => {
         const data = categoryData[id]; if (!data) return;
         list.forEach(([en, koText]) => {
           if (!PROMPT_TAG_KO_EXTRA[en] && !ko[en]) PROMPT_TAG_KO_EXTRA[en] = koText;
@@ -3830,6 +4227,7 @@ function startPromptToolbox() {
       const isTwo = subjectCount.value === '2';
       const isAction = sceneMode.value === 'action';
       document.getElementById('roleOutputs').classList.toggle('hidden', !isTwo);
+      document.getElementById('pairComboRow').classList.toggle('hidden', !isTwo);
       const actionCard = categoryGrid.querySelector('[data-category="action"]');
       const weaponCard = categoryGrid.querySelector('[data-category="weapons"]');
       const propsCard = categoryGrid.querySelector('[data-category="props"]');
@@ -3840,7 +4238,7 @@ function startPromptToolbox() {
       if (isAction) actionCard.querySelector('.category-enabled').checked = true;
       categoryEnabled.action = isAction && actionCard.querySelector('.category-enabled').checked;
       interactionCard.classList.toggle('hidden', !isTwo);
-      ['roleA','roleB'].forEach(id => {
+      ['pairScene','roleA','roleB'].forEach(id => {
         const card = categoryGrid.querySelector(`[data-category="${id}"]`);
         card.classList.toggle('hidden', !isTwo);
       });
@@ -3907,7 +4305,7 @@ function startPromptToolbox() {
 
     function randomizeCategory(id, force = false) {
       if (!categoryEnabled[id] && !force) return;
-      if ((id === 'interaction' || id === 'roleA' || id === 'roleB') && subjectCount.value !== '2') return;
+      if ((id === 'interaction' || id === 'pairScene' || id === 'roleA' || id === 'roleB') && subjectCount.value !== '2') return;
       if ((id === 'action' || id === 'weapons') && sceneMode.value !== 'action') return;
       if (id === 'background' && !backgroundToggle.checked) return;
       if (id === 'lighting' && !lightingToggle.checked) return;
@@ -3925,7 +4323,7 @@ function startPromptToolbox() {
       let picked = 0;
       categoryOrder.forEach(id => {
         if (!categoryEnabled[id] || lockedCategories.has(id)) return;
-        if ((id === 'interaction' || id === 'roleA' || id === 'roleB') && subjectCount.value !== '2') return;
+        if ((id === 'interaction' || id === 'pairScene' || id === 'roleA' || id === 'roleB') && subjectCount.value !== '2') return;
         if ((id === 'action' || id === 'weapons') && sceneMode.value !== 'action') return;
         if (id === 'props' && sceneMode.value === 'action') return;
         if (id === 'background' && !backgroundToggle.checked) return;
@@ -3957,11 +4355,11 @@ function startPromptToolbox() {
       const roleBTags = [];
       const roleBKo = [];
       if (subjectCount.value === '1') { tags.push('1person'); koTags.push('1인'); }
-      else { tags.push('2people'); koTags.push('2인'); }
+      else { const pc = ptPairComboInfo(); tags.push(...pc.base); koTags.push(...pc.baseKo); }
 
       categoryOrder.forEach(id => {
         if (!categoryEnabled[id]) return;
-        if ((id === 'interaction' || id === 'roleA' || id === 'roleB') && subjectCount.value !== '2') return;
+        if ((id === 'interaction' || id === 'pairScene' || id === 'roleA' || id === 'roleB') && subjectCount.value !== '2') return;
         if ((id === 'action' || id === 'weapons') && sceneMode.value !== 'action') return;
         if (id === 'props' && sceneMode.value === 'action') return;
         if (id === 'background' && !backgroundToggle.checked) return;
@@ -3987,17 +4385,18 @@ function startPromptToolbox() {
       });
       randomOutput.value = [...new Set(tags)].join(', ');
       koreanOutput.value = [...new Set(koTags)].join(', ');
-      document.getElementById('roleAOutput').value = [...new Set(roleATags)].join(', ');
-      document.getElementById('roleAKorean').value = [...new Set(roleAKo)].join(', ');
-      document.getElementById('roleBOutput').value = [...new Set(roleBTags)].join(', ');
-      document.getElementById('roleBKorean').value = [...new Set(roleBKo)].join(', ');
+      const pcRole = ptPairComboInfo();
+      document.getElementById('roleAOutput').value = [...new Set([...pcRole.a, ...roleATags])].join(', ');
+      document.getElementById('roleAKorean').value = [...new Set([...pcRole.aKo, ...roleAKo])].join(', ');
+      document.getElementById('roleBOutput').value = [...new Set([...pcRole.b, ...roleBTags])].join(', ');
+      document.getElementById('roleBKorean').value = [...new Set([...pcRole.bKo, ...roleBKo])].join(', ');
     }
 
     function randomizeSelected() {
       let picked = 0;
       categoryOrder.forEach(id => {
         if (!categoryEnabled[id] || lockedCategories.has(id)) return;
-        if ((id === 'interaction' || id === 'roleA' || id === 'roleB') && subjectCount.value !== '2') return;
+        if ((id === 'interaction' || id === 'pairScene' || id === 'roleA' || id === 'roleB') && subjectCount.value !== '2') return;
         if ((id === 'action' || id === 'weapons') && sceneMode.value !== 'action') return;
         if (id === 'props' && sceneMode.value === 'action') return;
         if (id === 'background' && !backgroundToggle.checked) return;
@@ -4879,12 +5278,12 @@ function startPromptToolbox() {
       ]}
     };
 
-    Object.entries(PT_OUTFIT_ADDITIONS).forEach(([id, list]) => {
+    [...Object.entries(PT_OUTFIT_ADDITIONS), ...Object.entries(PT_OUTFIT_ADDITIONS_2), ...Object.entries(PT_OUTFIT_ADDITIONS_3)].forEach(([id, list]) => {
       const data = outfitData[id]; if (!data) return;
       const seen = new Set(data.values.map(item => String(item[0]).toLowerCase()));
       list.forEach(pair => { const k = pair[0].toLowerCase(); if (!seen.has(k)) { data.values.push(pair); seen.add(k); } });
     });
-        // ===== 옷 색 지정 =====
+        // ===== 옷 색 지정 (색 이름 목록) =====
     const PT_OUTFIT_COLORS = [
       ['black','블랙','#1f1c1c'],['white','화이트','#ffffff'],['ivory','아이보리','#f3ecdc'],['cream','크림','#efe4cc'],
       ['beige','베이지','#d9c4a5'],['camel','카멜','#b98552'],['chocolate brown','초콜릿 브라운','#5a3a29'],['taupe','토프','#8b7d70'],
@@ -4902,28 +5301,64 @@ function startPromptToolbox() {
     const PT_COLOR_WORDS_KO = /(?:(?:블랙|화이트|오프화이트|아이보리|크림|베이지|카멜|브라운|토프|차콜|그레이|회색|실버|골드|금빛|레드|빨간|버건디|와인|체리|스칼렛|코랄|핑크|분홍|라벤더|라일락|플럼|퍼플|보라|네이비|코발트|블루|파란|스카이|파우더|틸|민트|세이지|올리브|그린|초록|에메랄드|머스터드|옐로|노란|버터|레몬|오렌지|러스트|테라코타|검은|검정|흰|하얀|탄|누드|카키)(?:\s*·\s*|\s*와\s*|\s*과\s*|\s+)?)+/g;
     let ptOutfitColorRandom = !!loadStorage('promptToolbox.outfitColorRandom', false);
     function ptOutfitColorOf(card){
-      const select = card?.querySelector('.outfit-color');
-      if (!select || select.value === '' || select.value === '__random') return null;
-      return PT_OUTFIT_COLORS[Number(select.value)] || null;
+      const value = card?.dataset.color;
+      if (value === undefined || value === '') return null;
+      return PT_OUTFIT_COLORS[Number(value)] || null;
     }
     function ptPaintOutfitColorDot(card){
-      const dot = card.querySelector('.outfit-color-dot'); if (!dot) return;
+      const button = card.querySelector('.outfit-color-btn'); if (!button) return;
       const color = ptOutfitColorOf(card);
+      const dot = button.querySelector('.outfit-color-dot');
       dot.style.background = color ? color[2] : 'transparent';
       dot.classList.toggle('none', !color);
+      button.querySelector('.outfit-color-name').textContent = color ? color[1] : '색 없음';
+      card.querySelectorAll('.outfit-color-row').forEach(row => row.classList.toggle('on', row.dataset.value === (card.dataset.color || '')));
     }
-    function ptRandomOutfitColor(card){
-      const select = card.querySelector('.outfit-color'); if (!select) return;
-      select.value = String(Math.floor(Math.random() * PT_OUTFIT_COLORS.length));
+    function ptSetOutfitColor(card, value){
+      card.dataset.color = value === '' || value === undefined ? '' : String(value);
       ptPaintOutfitColorDot(card);
     }
+    function ptRandomOutfitColor(card){
+      if (!card.querySelector('.outfit-color-btn')) return;
+      ptSetOutfitColor(card, Math.floor(Math.random() * PT_OUTFIT_COLORS.length));
+    }
+    function ptCloseOutfitColorPanels(except = null){
+      document.querySelectorAll('.outfit-color-panel').forEach(panel => {
+        if (panel === except) return;
+        panel.classList.add('hidden');
+        panel.closest('.outfit-card')?.querySelector('.outfit-color-btn')?.setAttribute('aria-expanded', 'false');
+      });
+    }
     function ptSetupOutfitColor(card){
-      const select = card.querySelector('.outfit-color'); if (!select) return;
-      select.innerHTML = '<option value="">색 없음</option><option value="__random">랜덤으로 뽑기</option>' + PT_OUTFIT_COLORS.map((color, index) => `<option value="${index}">${color[1]}</option>`).join('');
-      select.addEventListener('change', () => {
-        if (select.value === '__random') ptRandomOutfitColor(card);
-        ptPaintOutfitColorDot(card);
-        updateOutfitOutput();
+      const button = card.querySelector('.outfit-color-btn'); if (!button) return;
+      card.dataset.color = '';
+      const panel = document.createElement('div');
+      panel.className = 'outfit-color-panel hidden';
+      panel.setAttribute('role', 'listbox');
+      const addRow = (value, label, swatch, kind = '') => {
+        const row = document.createElement('button');
+        row.type = 'button'; row.className = 'outfit-color-row'; row.dataset.value = value;
+        row.setAttribute('role', 'option');
+        const dot = document.createElement('span'); dot.className = 'outfit-color-dot' + (kind ? ' ' + kind : '');
+        if (swatch) dot.style.background = swatch;
+        const text = document.createElement('span'); text.textContent = label;
+        row.append(dot, text);
+        row.addEventListener('click', () => {
+          if (value === '__random') ptRandomOutfitColor(card); else ptSetOutfitColor(card, value);
+          ptCloseOutfitColorPanels(); updateOutfitOutput();
+        });
+        panel.appendChild(row);
+      };
+      addRow('', '색 없음', '', 'none');
+      addRow('__random', '랜덤으로 뽑기', '', 'random');
+      PT_OUTFIT_COLORS.forEach((color, index) => addRow(String(index), color[1], color[2]));
+      card.querySelector('.outfit-controls').after(panel);
+      button.addEventListener('click', () => {
+        const opening = panel.classList.contains('hidden');
+        ptCloseOutfitColorPanels(panel);
+        panel.classList.toggle('hidden', !opening);
+        button.setAttribute('aria-expanded', String(opening));
+        if (opening) panel.querySelector('.outfit-color-row.on')?.scrollIntoView({ block: 'nearest' });
       });
       ptPaintOutfitColorDot(card);
     }
@@ -4970,7 +5405,7 @@ function startPromptToolbox() {
         </div>
         <div class="outfit-controls">
           <select class="outfit-select" aria-label="${escapeHtml(data.label)} 선택"><option value="">— 랜덤 / 직접 선택 —</option></select>
-          ${PT_OUTFIT_COLORLESS.has(id) ? '' : '<span class="outfit-color-wrap"><span class="outfit-color-dot none"></span><select class="outfit-color" aria-label="색"></select></span>'}<button type="button" class="small outfit-reroll">랜덤</button>
+          ${PT_OUTFIT_COLORLESS.has(id) ? '' : '<span class="outfit-color-wrap"><button type="button" class="outfit-color-btn" aria-expanded="false" aria-label="색 고르기"><span class="outfit-color-dot none"></span><span class="outfit-color-name">색 없음</span><span class="caret">▾</span></button></span>'}<button type="button" class="small outfit-reroll">랜덤</button>
         </div>
         <details class="outfit-exclude">
           <summary>랜덤 제외 목록 <span class="outfit-exclude-count">0개 제외</span></summary>
@@ -5065,7 +5500,7 @@ function startPromptToolbox() {
         card.querySelector('.outfit-enabled').checked = true;
         card.classList.remove('disabled');
         card.querySelector('.outfit-select').value = '';
-        const colorSelect = card.querySelector('.outfit-color'); if (colorSelect) { colorSelect.value = ''; ptPaintOutfitColorDot(card); }
+        ptSetOutfitColor(card, ''); ptCloseOutfitColorPanels();
         const lock = card.querySelector('.outfit-lock'); lock.textContent = '🔓'; lock.classList.remove('locked');
         renderOutfitExclusions(id);
       });
@@ -7027,7 +7462,7 @@ function backupGetEntryVersions(entry) {
       }
       const tags = dictAllTags(dictActiveCategory);
       const group = dictMakeGroup(dictActiveCategory, tags, tags.length);
-      const note = { roleA:'2인일 때 A의 행동으로 들어가요.', roleB:'2인일 때 B의 행동으로 들어가요.', interaction:'뽑기로 보내면 2인으로 바뀌어요.', action:'뽑기로 보내면 액션 장면으로 바뀌어요.', weapons:'뽑기로 보내면 액션 장면으로 바뀌어요.' }[dictActiveCategory];
+      const note = { roleA:'2인일 때 A의 행동으로 들어가요.', roleB:'2인일 때 B의 행동으로 들어가요.', interaction:'뽑기로 보내면 2인으로 바뀌어요.', pairScene:'뽑기로 보내면 2인으로 바뀌어요.', action:'뽑기로 보내면 액션 장면으로 바뀌어요.', weapons:'뽑기로 보내면 액션 장면으로 바뀌어요.' }[dictActiveCategory];
       if (note){ const p = document.createElement('p'); p.className = 'dict-note'; p.textContent = note; group.insertBefore(p, group.children[1]); }
       host.appendChild(group);
     }
@@ -7054,7 +7489,7 @@ function backupGetEntryVersions(entry) {
       if (!dictCombo.length){ setStatus('내 조합에 태그를 먼저 담아주세요.'); return; }
       const byCat = {};
       dictCombo.forEach(item => { (byCat[item.id] = byCat[item.id] || []).push(item.tag); });
-      if ((byCat.interaction || byCat.roleA || byCat.roleB) && subjectCount.value !== '2'){ subjectCount.value = '2'; subjectCount.dispatchEvent(new Event('change')); }
+      if ((byCat.interaction || byCat.pairScene || byCat.roleA || byCat.roleB) && subjectCount.value !== '2'){ subjectCount.value = '2'; subjectCount.dispatchEvent(new Event('change')); }
       if ((byCat.action || byCat.weapons) && sceneMode.value !== 'action'){ sceneMode.value = 'action'; sceneMode.dispatchEvent(new Event('change')); }
       if (byCat.background && !backgroundToggle.checked){ backgroundToggle.checked = true; backgroundToggle.dispatchEvent(new Event('change')); }
       if (byCat.lighting && !lightingToggle.checked){ lightingToggle.checked = true; lightingToggle.dispatchEvent(new Event('change')); }
@@ -7102,6 +7537,80 @@ function backupGetEntryVersions(entry) {
       });
     }
 
+    // ===== 글꼴 · 글자 크기 =====
+    const PT_FONTS = [
+      ['noto','본고딕 (Noto Sans KR)',"'Noto Sans KR'",''],
+      ['pretendard','프리텐다드',"'Pretendard'",'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css'],
+      ['nanumgothic','나눔고딕',"'Nanum Gothic'",'Nanum+Gothic:wght@400;700;800'],
+      ['gothica1','고딕 A1',"'Gothic A1'",'Gothic+A1:wght@400;500;600;700'],
+      ['ibmplex','IBM Plex Sans KR',"'IBM Plex Sans KR'",'IBM+Plex+Sans+KR:wght@400;500;600;700'],
+      ['gowundodum','고운돋움',"'Gowun Dodum'",'Gowun+Dodum'],
+      ['nanummyeongjo','나눔명조',"'Nanum Myeongjo'",'Nanum+Myeongjo:wght@400;700;800'],
+      ['notoserif','본명조 (Noto Serif KR)',"'Noto Serif KR'",'Noto+Serif+KR:wght@400;500;600;700'],
+      ['gowunbatang','고운바탕',"'Gowun Batang'",'Gowun+Batang:wght@400;700'],
+      ['hahmlet','함렛',"'Hahmlet'",'Hahmlet:wght@400;500;600;700'],
+      ['system','기기 기본 글꼴','system-ui','']
+    ];
+    let ptFontState = loadStorage('promptToolbox.fontSettings', null);
+    if (!ptFontState || typeof ptFontState !== 'object') ptFontState = {};
+    ptFontState = { family: ptFontState.family || 'noto', size: Number(ptFontState.size) || 100, custom: Array.isArray(ptFontState.custom) ? ptFontState.custom.filter(name => typeof name === 'string' && name.trim()) : [] };
+    const ptLoadedFontSheets = new Set();
+    function ptFontList(){
+      return [...PT_FONTS, ...ptFontState.custom.map(name => [`custom:${name}`, `${name} (추가한 웹폰트)`, `'${name.replace(/'/g, '')}'`, name.trim().replace(/\s+/g, '+')])];
+    }
+    function ptLoadFontSheet(source){
+      if (!source || ptLoadedFontSheets.has(source)) return;
+      ptLoadedFontSheets.add(source);
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = source.startsWith('https://') ? source : `https://fonts.googleapis.com/css2?family=${source}&display=swap`;
+      link.onerror = () => setStatus('웹폰트를 불러오지 못했어요. 이름을 확인해 주세요.');
+      document.head.appendChild(link);
+    }
+    function ptFontApply(){
+      const font = ptFontList().find(item => item[0] === ptFontState.family) || PT_FONTS[0];
+      ptLoadFontSheet(font[3]);
+      const root = document.documentElement.style;
+      root.setProperty('--font', `${font[2]}, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif`);
+      root.setProperty('--fs', String(Math.max(0.85, Math.min(1.3, ptFontState.size / 100))));
+    }
+    function ptFontRenderSelect(){
+      const select = document.getElementById('ptFontSelect');
+      select.replaceChildren();
+      ptFontList().forEach(([id, label]) => { const option = document.createElement('option'); option.value = id; option.textContent = label; select.appendChild(option); });
+      select.value = ptFontState.family;
+    }
+    function ptFontSave(){ saveStorage('promptToolbox.fontSettings', ptFontState); }
+    function ptFontInit(){
+      ptFontApply(); ptFontRenderSelect();
+      const size = document.getElementById('ptFontSize'), out = document.getElementById('ptFontSizeOut');
+      size.value = ptFontState.size; out.textContent = ptFontState.size + '%';
+      document.getElementById('ptFontSelect').addEventListener('change', event => { ptFontState.family = event.target.value; ptFontApply(); ptFontSave(); });
+      size.addEventListener('input', () => { ptFontState.size = Number(size.value); out.textContent = size.value + '%'; ptFontApply(); ptFontSave(); });
+      const add = () => {
+        const input = document.getElementById('ptFontCustom');
+        const name = input.value.trim().replace(/['"<>]/g, '');
+        if (!name) { setStatus('추가할 구글 폰트 이름을 적어 주세요.'); input.focus(); return; }
+        if (!ptFontState.custom.some(item => item.toLowerCase() === name.toLowerCase())) ptFontState.custom.push(name);
+        ptFontState.family = `custom:${ptFontState.custom.find(item => item.toLowerCase() === name.toLowerCase())}`;
+        ptFontRenderSelect(); ptFontApply(); ptFontSave(); input.value = '';
+        setStatus(`${name} 글꼴을 추가했어요.`);
+      };
+      document.getElementById('ptFontAdd').addEventListener('click', add);
+      document.getElementById('ptFontCustom').addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); add(); } });
+    }
+
+    // ===== 페어 구성 =====
+    function ptPairInit(){
+      const buttons = document.querySelectorAll('#pairComboRow [data-pair]');
+      const paint = () => buttons.forEach(button => button.classList.toggle('active', button.dataset.pair === ptPairCombo));
+      buttons.forEach(button => button.addEventListener('click', () => {
+        ptPairCombo = button.dataset.pair; saveStorage('promptToolbox.pairCombo', ptPairCombo); paint(); updateOutputFromSelections();
+        setStatus(`페어 구성: ${button.textContent}`);
+      }));
+      paint();
+    }
+
     // ===== 시작 =====
     try { initPromptBackup(); } catch (error) { console.error('Prompt backup initialization failed:', error); setStatus('보관함을 준비하지 못했어요. 새로고침해 주세요.'); }
     try { populateCustomCategories(); } catch (error) { console.error(error); }
@@ -7109,6 +7618,9 @@ function backupGetEntryVersions(entry) {
     try { syncSpecialToggle(); } catch (error) { console.error(error); }
     try { ptThemeInit(); } catch (error) { console.error('Theme initialization failed:', error); }
     try { ptInitCategoryRatio(); } catch (error) { console.error(error); }
+    try { ptFontInit(); } catch (error) { console.error('Font initialization failed:', error); }
+    try { ptPairInit(); } catch (error) { console.error('Pair initialization failed:', error); }
+    document.addEventListener('click', event => { if (!event.target.closest('.outfit-color-wrap, .outfit-color-panel')) ptCloseOutfitColorPanels(); });
     try { initTagDictionary(); } catch (error) { console.error('Tag dictionary initialization failed:', error); }
     document.getElementById('ptBoardCreate').addEventListener('click', ptCreateBackupBoard);
     document.getElementById('ptBoardCancel').addEventListener('click', () => document.getElementById('ptBoardModal').classList.add('hidden'));
