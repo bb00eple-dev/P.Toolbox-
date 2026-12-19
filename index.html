@@ -573,6 +573,36 @@ mask:radial-gradient(circle 7px at calc(100% - var(--stub)) 0,#0000 97%,#000),ra
 .tk-swatches button{width:22px;height:calc(22px * var(--fs,1));padding:0;border:1px solid var(--line);border-radius:5px}
 .tk-swatches button.on{outline:2px solid var(--accent);outline-offset:1px}
 .tk-editor-foot{display:flex;justify-content:space-between;margin-top:10px}
+.tk-ph{overflow:hidden}
+.tk-ph>*:not(.tk-img){position:relative;z-index:1}
+.tk-ph>.tk-line{position:absolute}
+.tk-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
+.tk-detail-top{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px}
+.tk-detail-top .tk-hit{cursor:default}
+.tk-sec{font-size:calc(11px * var(--fs,1));font-weight:700;color:var(--accent-ink);margin:14px 0 6px}
+.tk-sec span{font-weight:400;color:var(--muted);margin-left:4px}
+.tk-intro{font-size:calc(12px * var(--fs,1));line-height:1.65;margin:0;white-space:pre-wrap;word-break:keep-all}
+.tk-intro.empty{color:var(--muted)}
+.tk-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.tk-gal button{display:block;padding:0;border:0;aspect-ratio:1;border-radius:4px;overflow:hidden;background:var(--soft);height:auto}
+.tk-gal button.on{outline:2px solid var(--accent);outline-offset:1px}
+.tk-gal img{width:100%;height:100%;object-fit:cover;display:block}
+.tk-gal-foot{display:flex;justify-content:flex-end;margin-top:10px}
+.tk-big{margin:0 0 8px}
+.tk-big img{display:block;width:100%;max-height:70vh;object-fit:contain;border-radius:6px;background:var(--soft)}
+.tk-big-foot{display:flex;justify-content:flex-end;gap:6px;margin-top:6px}
+.tk-adj{margin-top:8px}
+.tk-frame{position:relative;height:118px;border-radius:10px;overflow:hidden;background:var(--soft);touch-action:none;cursor:grab;outline:1px solid var(--line)}
+.tk-frame-hint{position:absolute;left:0;right:110px;top:50%;transform:translateY(-50%);text-align:center;font-size:calc(11px * var(--fs,1));color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35);pointer-events:none}
+.tk-frame-stub{position:absolute;top:0;right:0;bottom:0;width:110px;background:rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;font-size:calc(10px * var(--fs,1));color:#5a4a4f;pointer-events:none}
+.tk-crow{display:flex;align-items:center;gap:6px;margin-top:6px}
+.tk-crow label{flex:1;font-size:calc(11px * var(--fs,1));min-width:0}
+.tk-mini{display:flex;gap:3px}
+.tk-mini button{width:15px;height:15px;padding:0;border:1px solid var(--line);border-radius:3px}
+.tk-mini button.on{outline:2px solid var(--accent);outline-offset:1px}
+.tk-crow .tk-cpick{width:24px;height:calc(22px * var(--fs,1));padding:0;border:1px solid var(--line);border-radius:var(--radius-sm);background:none}
+.tk-crow .tk-chex{flex:0 0 70px;width:70px;font-family:ui-monospace,Menlo,monospace;font-size:calc(11px * var(--fs,1))}
+.tk-intro-in{width:100%;font-size:calc(12px * var(--fs,1))}
 </style>
 </head>
 <body>
@@ -630,8 +660,10 @@ mask:radial-gradient(circle 7px at calc(100% - var(--stub)) 0,#0000 97%,#000),ra
       <!-- PROMPT RANDOM -->
       <!-- PAIR -->
       <section class="tab-panel" id="pairPanel">
-        <header class="archive-head"><h2 class="archive-title">PAIR ROOM</h2><span class="archive-count" id="ptTicketCount">0 PAIRS</span></header>
-        <div class="tk-add-row"><button type="button" class="primary small" id="ptTicketAdd">페어 추가</button></div>
+        <div id="ptTicketHead">
+          <header class="archive-head"><h2 class="archive-title">PAIR ROOM</h2><span class="archive-count" id="ptTicketCount">0 PAIRS</span></header>
+          <div class="tk-add-row"><button type="button" class="primary small" id="ptTicketAdd">페어 추가</button></div>
+        </div>
         <div id="ptTicketList"></div>
         <input type="file" id="ptTicketFile" accept="image/*" hidden>
       </section>
@@ -7058,7 +7090,9 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
     const PT_CHANGELOG = [
       { v: 'v12', date: '2026-12-20', items: [
         '새 PAIR 탭: 페어마다 디데이 티켓을 여러 장 만들기 (왼쪽 사진·페어명·아래 작은 글, 오른쪽 DAY 일수와 시작일/오늘 날짜)',
-        '티켓을 누르면 바로 아래에서 편집: 사진 위 문장(왼쪽·오른쪽 정렬), 디데이 위 글, 기호(크기·가운데·왼쪽 정렬), 티켓 색(팔레트·HEX)',
+        '티켓을 누르면 페어 페이지: 소개와 사진 갤러리(여러 장 추가, 크게 보기, 지우기, 티켓 사진으로 정하기)',
+        '편집: 사진 위 문장(왼쪽·오른쪽 정렬), 디데이 위 글, 기호(크기·가운데·왼쪽 정렬), 티켓 색, 글자 색 8곳 따로(팔레트·HEX)',
+        '티켓 사진은 끌어서 위치 맞추기와 확대, 사진은 큰 저장소(IndexedDB)에 따로 저장해서 큰 사진도 올라감',
         '보관함에서 버전 A·B 중 B를 지우면 A가 지워지던 문제 고침',
         '프롬프트 출력을 다시 쉼표 태그로 (문장형 출력 뺌)',
         '템플릿으로 만든 옷 세트를 스타일·장르에서 「세트 · 이름」으로 골라 그 세트 안에서만 뽑기 (다른 세트·기본 옷이 섞이지 않음)',
@@ -7153,12 +7187,69 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
     // ===== PAIR 탭: 페어 디데이 티켓 =====
     const PT_TICKET_KEY = 'promptToolbox.pairs';
     const PT_TICKET_SWATCHES = ['#b0525f', '#f3e2e6', '#3b2a30', '#2f3550', '#6f7486', '#e6f1fb', '#e1f5ee', '#faeeda', '#ffffff', '#2c2c2c'];
+    const PT_TEXT_SWATCHES = ['#ffffff', '#2b2125', '#b0525f', '#f2b8c3', '#8f7f83', '#d9c9a3'];
+    const PT_TEXT_COLORS = [['cName', '페어명'], ['cSub', '페어명 아래 작은 글'], ['cLine', '사진 위 문장'], ['cMemo', '디데이 위 글'], ['cSym', '기호'], ['cDay', 'DAY'], ['cNum', '일수'], ['cDate', '날짜']];
     let ptTickets = loadStorage(PT_TICKET_KEY, null);
     if (!Array.isArray(ptTickets)) ptTickets = [];
-    let ptTicketOpen = null;
+    let ptTicketView = null;   // 열어 둔 페어 페이지
+    let ptTicketEdit = false;  // 페어 페이지에서 편집 중인지
+    let ptTicketPhoto = null;  // 크게 보는 갤러리 사진
+
+    // --- 사진 저장소 (IndexedDB, 글자 설정과 따로) ---
+    let ptTkDBP = null;
+    function ptTkDB() {
+      if (ptTkDBP) return ptTkDBP;
+      ptTkDBP = new Promise((resolve, reject) => {
+        const req = indexedDB.open('PToolboxPairs_v1', 1);
+        req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains('imgs')) req.result.createObjectStore('imgs'); };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => { ptTkDBP = null; reject(req.error); };
+      });
+      return ptTkDBP;
+    }
+    async function ptTkImg(mode, action, key, value) {
+      const db = await ptTkDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction('imgs', mode); const st = tx.objectStore('imgs');
+        const r = action === 'put' ? st.put(value, key) : action === 'delete' ? st.delete(key) : st.get(key);
+        r.onsuccess = () => resolve(r.result); r.onerror = () => reject(r.error);
+      });
+    }
+    const ptTkUrls = new Map();
+    async function ptTkUrl(id) {
+      if (!id) return '';
+      if (id.startsWith('data:')) return id;
+      if (ptTkUrls.has(id)) return ptTkUrls.get(id);
+      try { const blob = await ptTkImg('readonly', 'get', id); if (!blob) return ''; const u = URL.createObjectURL(blob); ptTkUrls.set(id, u); return u; }
+      catch (e) { return ''; }
+    }
+    function ptTkFillImgs(root) {
+      root.querySelectorAll('img[data-img]').forEach(async im => { const u = await ptTkUrl(im.dataset.img); if (u) im.src = u; else im.remove(); });
+    }
+    function ptTkShrink(file) {
+      return new Promise(resolve => {
+        const url = URL.createObjectURL(file); const im = new Image();
+        im.onload = () => {
+          const scale = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight));
+          const cv = document.createElement('canvas'); cv.width = Math.round(im.naturalWidth * scale); cv.height = Math.round(im.naturalHeight * scale);
+          cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); URL.revokeObjectURL(url);
+          cv.toBlob(b => resolve(b || file), 'image/jpeg', 0.88);
+        };
+        im.onerror = () => { URL.revokeObjectURL(url); resolve(file); }; // 줄이지 못하는 형식은 원본 그대로
+        im.src = url;
+      });
+    }
+    async function ptTkStore(file) {
+      const blob = await ptTkShrink(file);
+      const id = 'img-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      await ptTkImg('readwrite', 'put', id, blob);
+      return id;
+    }
+    function ptTkDrop(id) { if (id && !id.startsWith('data:')) { ptTkImg('readwrite', 'delete', id).catch(() => {}); const u = ptTkUrls.get(id); if (u) URL.revokeObjectURL(u); ptTkUrls.delete(id); } }
 
     const ptTkEsc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const ptTkHex = v => /^#[0-9a-f]{6}$/i.test(v || '') ? v.toLowerCase() : '#b0525f';
+    const ptTkHex = (v, d = '#b0525f') => /^#[0-9a-f]{6}$/i.test(v || '') ? v.toLowerCase() : d;
+    const ptTkCol = v => /^#[0-9a-f]{6}$/i.test(v || '') ? v : '';
     function ptTkDays(date) {
       if (!date) return null;
       const start = new Date(date + 'T00:00:00');
@@ -7177,7 +7268,12 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
     }
     function ptTkSave() {
       try { localStorage.setItem(ROOM_STORAGE_PREFIX + PT_TICKET_KEY, JSON.stringify(ptTickets)); return true; }
-      catch (e) { setStatus('저장 공간이 부족해서 저장하지 못했어요. 사진을 지우거나 줄여 주세요.'); return false; }
+      catch (e) { setStatus('저장하지 못했어요. 저장 공간을 확인해 주세요.'); return false; }
+    }
+    function ptTkImgTag(t, cls) {
+      if (!t.img) return '';
+      const x = t.px ?? 50, y = t.py ?? 50, z = (t.zoom || 100) / 100;
+      return `<img class="${cls}" data-img="${ptTkEsc(t.img)}" alt="" draggable="false" style="object-position:${x}% ${y}%;transform-origin:${x}% ${y}%;transform:scale(${z})">`;
     }
 
     function ptTkTicketHtml(t) {
@@ -7185,24 +7281,34 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
       const [ink, sub, num] = ptTkInk(color);
       const days = ptTkDays(t.date);
       const dayText = days === null ? '—' : (days >= 1 ? String(days) : `-${1 - days}`);
-      const sym = t.sym ? `<span class="tk-sym" style="font-size:${Number(t.symSize) || 5.5}px">${ptTkEsc(t.sym)}</span>` : '';
-      const memo = t.memo ? `<div class="tk-memo${t.symAlign === 'left' ? ' left' : ''}"><div class="tk-mw">${sym}<span class="tk-mt">${ptTkEsc(t.memo)}</span></div></div>` : '';
-      const line = t.line ? `<div class="tk-line${t.lineAlign === 'right' ? ' right' : ''}">${ptTkEsc(t.line)}</div>` : '';
+      const c = k => ptTkCol(t[k]) ? ` style="color:${t[k]}"` : '';
+      const sym = t.sym ? `<span class="tk-sym" style="font-size:${Number(t.symSize) || 5.5}px${ptTkCol(t.cSym) ? ';color:' + t.cSym : ''}">${ptTkEsc(t.sym)}</span>` : '';
+      const memo = t.memo ? `<div class="tk-memo${t.symAlign === 'left' ? ' left' : ''}"><div class="tk-mw">${sym}<span class="tk-mt"${c('cMemo')}>${ptTkEsc(t.memo)}</span></div></div>` : '';
+      const line = t.line ? `<div class="tk-line${t.lineAlign === 'right' ? ' right' : ''}"${c('cLine')}>${ptTkEsc(t.line)}</div>` : '';
       const start = t.date ? t.date.replace(/-/g, '.') : '';
       return `<div class="pt-ticket${t.img ? '' : ' noimg'}${t.memo ? '' : ' nomemo'}" style="--tk-c:${color};--tk-ink:${ink};--tk-sub:${sub};--tk-num:${num || 'var(--accent)'}">
-        <div class="tk-ph"${t.img ? ` style="background-image:url('${t.img}')"` : ''}>${line}<div class="tk-pn">${ptTkEsc(t.name || '페어명')}</div>${t.sub ? `<div class="tk-sub">${ptTkEsc(t.sub)}</div>` : ''}</div>
-        <div class="tk-stub">${memo}<div class="tk-ctr">${t.memo ? '' : sym}<div class="tk-lb">DAY</div><div class="tk-n">${dayText}</div>${start ? `<div class="tk-dt"><span class="d1">${start}</span><svg viewBox="0 0 6 12" aria-hidden="true"><line x1="6" y1="0" x2="0" y2="12"/></svg><span class="d2">${ptTkToday()}</span></div>` : ''}</div></div>
+        <div class="tk-ph">${ptTkImgTag(t, 'tk-img')}${line}<div class="tk-pn"${c('cName')}>${ptTkEsc(t.name || '페어명')}</div>${t.sub ? `<div class="tk-sub"${c('cSub')}>${ptTkEsc(t.sub)}</div>` : ''}</div>
+        <div class="tk-stub">${memo}<div class="tk-ctr">${t.memo ? '' : sym}<div class="tk-lb"${c('cDay')}>DAY</div><div class="tk-n"${c('cNum')}>${dayText}</div>${start ? `<div class="tk-dt"${c('cDate')}><span class="d1">${start}</span><svg viewBox="0 0 6 12" aria-hidden="true"><line x1="6" y1="0" x2="0" y2="12"/></svg><span class="d2">${ptTkToday()}</span></div>` : ''}</div></div>
       </div>`;
+    }
+
+    function ptTkColorRow(key, label, val, swatches) {
+      const v = ptTkCol(val);
+      return `<div class="tk-crow"><label>${label}</label><div class="tk-mini">${swatches.map(s => `<button type="button" data-ck="${key}" data-c="${s}" style="background:${s}" class="${v === s ? 'on' : ''}" aria-label="${s}"></button>`).join('')}</div><input type="color" class="tk-cpick" data-ck="${key}" value="${v || '#ffffff'}" aria-label="${label} 색 고르기"><input type="text" class="tk-chex" data-ck="${key}" value="${v}" placeholder="자동" aria-label="${label} 색 코드"></div>`;
     }
 
     function ptTkEditorHtml(t) {
       const color = ptTkHex(t.color);
       const seg = (key, val, items) => `<div class="pt-seg tk-seg" data-tk-seg="${key}">${items.map(([v, l]) => `<button type="button" data-v="${v}" class="${(val || items[0][0]) === v ? 'active' : ''}">${l}</button>`).join('')}</div>`;
+      const adj = t.img ? `<div class="tk-adj"><div class="tk-frame" data-tk-frame>${ptTkImgTag(t, 'tk-img')}<span class="tk-frame-hint">사진을 끌어서 위치 맞추기</span><span class="tk-frame-stub">날짜칸</span></div>
+        <div class="theme-row"><label>확대</label><input type="range" class="tk-in" data-k="zoom" min="100" max="300" step="5" value="${t.zoom || 100}"><output>${t.zoom || 100}%</output></div>
+        <div class="theme-row"><label></label><button type="button" class="small" data-tk-act="reset">처음 위치로</button></div></div>` : '';
       return `<div class="tk-editor settings-card">
         <div class="theme-row"><label>페어명</label><input type="text" class="tk-in" data-k="name" value="${ptTkEsc(t.name)}" placeholder="페어명"></div>
         <div class="theme-row"><label>페어명 아래 작은 글</label><input type="text" class="tk-in" data-k="sub" value="${ptTkEsc(t.sub)}" placeholder="비워도 돼요"></div>
         <div class="theme-row"><label>시작일</label><input type="date" class="tk-in" data-k="date" value="${ptTkEsc(t.date)}"></div>
-        <div class="theme-row"><label>사진</label><button type="button" class="small" data-tk-act="img">${t.img ? '바꾸기' : '올리기'}</button>${t.img ? '<button type="button" class="small" data-tk-act="imgdel">지우기</button>' : ''}</div>
+        <div class="theme-row"><label>티켓 사진</label><button type="button" class="small" data-tk-act="img">${t.img ? '바꾸기' : '올리기'}</button>${t.img ? '<button type="button" class="small" data-tk-act="imgdel">지우기</button>' : ''}</div>
+        ${adj}
         <div class="theme-row"><label>사진 위 문장</label><input type="text" class="tk-in" data-k="line" value="${ptTkEsc(t.line)}" placeholder="비워도 돼요"></div>
         <div class="theme-row"><label>문장 정렬</label>${seg('lineAlign', t.lineAlign, [['left', '왼쪽'], ['right', '오른쪽']])}</div>
         <div class="theme-row"><label>디데이 위 글</label><input type="text" class="tk-in" data-k="memo" value="${ptTkEsc(t.memo)}" placeholder="비워도 돼요"></div>
@@ -7211,79 +7317,147 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
         <div class="theme-row"><label>기호 정렬</label>${seg('symAlign', t.symAlign, [['center', '가운데'], ['left', '왼쪽']])}</div>
         <div class="theme-row"><label>티켓 색</label><input type="color" class="tk-pick" value="${color}" aria-label="직접 색 고르기"><input type="text" class="tk-hex" value="${color}" aria-label="색 코드"></div>
         <div class="tk-swatches">${PT_TICKET_SWATCHES.map(c => `<button type="button" data-c="${c}" style="background:${c}" class="${c === color ? 'on' : ''}" aria-label="${c}"></button>`).join('')}</div>
-        <div class="tk-editor-foot"><button type="button" class="small" data-tk-act="del">삭제</button><button type="button" class="small primary" data-tk-act="close">닫기</button></div>
+        <div class="tk-sec">글자 색 <span>비우면 자동</span></div>
+        ${PT_TEXT_COLORS.map(([k, l]) => ptTkColorRow(k, l, t[k], PT_TEXT_SWATCHES)).join('')}
+        <div class="tk-sec">소개</div>
+        <textarea class="tk-in tk-intro-in" data-k="intro" rows="4" placeholder="페어 소개를 적어요">${ptTkEsc(t.intro)}</textarea>
+        <div class="tk-editor-foot"><button type="button" class="small" data-tk-act="del">페어 삭제</button><button type="button" class="small primary" data-tk-act="close">완료</button></div>
       </div>`;
+    }
+
+    function ptTkDetailHtml(t) {
+      const gal = Array.isArray(t.gallery) ? t.gallery : [];
+      const big = ptTicketPhoto && gal.includes(ptTicketPhoto) ? `<div class="tk-big"><img data-img="${ptTkEsc(ptTicketPhoto)}" alt=""><div class="tk-big-foot"><button type="button" class="small" data-tk-act="gdel">지우기</button><button type="button" class="small" data-tk-act="gcover">티켓 사진으로</button><button type="button" class="small" data-tk-act="gclose">닫기</button></div></div>` : '';
+      return `<div class="tk-detail-top"><button type="button" class="small" data-tk-act="back">← 목록</button>${ptTicketEdit ? '' : '<button type="button" class="small primary" data-tk-act="edit">편집</button>'}</div>
+        <div class="tk-item" data-id="${t.id}"><div class="tk-hit">${ptTkTicketHtml(t)}</div>${ptTicketEdit ? ptTkEditorHtml(t) : ''}</div>
+        ${ptTicketEdit ? '' : `<div class="tk-sec">소개</div>${t.intro ? `<p class="tk-intro">${ptTkEsc(t.intro)}</p>` : '<p class="tk-intro empty">소개가 없어요. 편집에서 적을 수 있어요.</p>'}
+        <div class="tk-sec">사진 ${gal.length}</div>${big}
+        ${gal.length ? `<div class="tk-gal">${gal.map(id => `<button type="button" data-tk-photo="${ptTkEsc(id)}" class="${id === ptTicketPhoto ? 'on' : ''}"><img data-img="${ptTkEsc(id)}" alt=""></button>`).join('')}</div>` : '<p class="tk-intro empty">아직 사진이 없어요.</p>'}
+        <div class="tk-gal-foot"><button type="button" class="small" data-tk-act="gadd">사진 추가</button></div>`}`;
     }
 
     function ptTicketRender() {
       const list = document.getElementById('ptTicketList'); if (!list) return;
+      const head = document.getElementById('ptTicketHead');
+      const t = ptTicketView && ptTickets.find(x => x.id === ptTicketView);
+      if (!t) { ptTicketView = null; ptTicketEdit = false; }
+      head.classList.toggle('hidden', !!t);
+      if (t) { list.innerHTML = ptTkDetailHtml(t); ptTkFillImgs(list); return; }
       document.getElementById('ptTicketCount').textContent = `${ptTickets.length} ${ptTickets.length === 1 ? 'PAIR' : 'PAIRS'}`;
       if (!ptTickets.length) { list.innerHTML = '<p class="tk-empty">페어 추가를 눌러 첫 티켓을 만들어 보세요.</p>'; return; }
-      list.innerHTML = ptTickets.map(t => `<div class="tk-item" data-id="${t.id}"><button type="button" class="tk-hit" aria-label="${ptTkEsc(t.name || '페어')} 편집">${ptTkTicketHtml(t)}</button>${ptTicketOpen === t.id ? ptTkEditorHtml(t) : ''}</div>`).join('');
+      list.innerHTML = ptTickets.map(x => `<div class="tk-item" data-id="${x.id}"><button type="button" class="tk-hit" data-tk-open aria-label="${ptTkEsc(x.name || '페어')} 열기">${ptTkTicketHtml(x)}</button></div>`).join('');
+      ptTkFillImgs(list);
     }
-    function ptTkRefreshTicket(item, t) {
-      const hit = item.querySelector('.tk-hit'); if (hit) hit.innerHTML = ptTkTicketHtml(t);
+    function ptTkRefreshTicket(t) {
+      const hit = document.querySelector(`#ptTicketList .tk-item[data-id="${t.id}"] .tk-hit`);
+      if (hit) { hit.innerHTML = ptTkTicketHtml(t); ptTkFillImgs(hit); }
+      const fr = document.querySelector('#ptTicketList [data-tk-frame] .tk-img');
+      if (fr) { const x = t.px ?? 50, y = t.py ?? 50; fr.style.objectPosition = `${x}% ${y}%`; fr.style.transformOrigin = `${x}% ${y}%`; fr.style.transform = `scale(${(t.zoom || 100) / 100})`; }
     }
 
     function ptTicketInit() {
       const panel = document.getElementById('pairPanel'); if (!panel) return;
       const file = document.getElementById('ptTicketFile');
-      let imgTarget = null;
+      let fileMode = null;
+      const cur = () => ptTickets.find(x => x.id === ptTicketView);
       document.getElementById('ptTicketAdd').addEventListener('click', () => {
-        const t = { id: 'p' + Date.now().toString(36), name: '', sub: '', date: ptTkToday().replace(/\./g, '-'), color: '#b0525f', symSize: 5.5 };
-        ptTickets.unshift(t); ptTicketOpen = t.id; ptTkSave(); ptTicketRender();
+        const t = { id: 'p' + Date.now().toString(36), name: '', sub: '', date: ptTkToday().replace(/\./g, '-'), color: '#b0525f', symSize: 5.5, gallery: [] };
+        ptTickets.unshift(t); ptTicketView = t.id; ptTicketEdit = true; ptTkSave(); ptTicketRender(); window.scrollTo(0, 0);
       });
       const list = document.getElementById('ptTicketList');
       list.addEventListener('click', e => {
-        const item = e.target.closest('.tk-item'); if (!item) return;
-        const t = ptTickets.find(x => x.id === item.dataset.id); if (!t) return;
-        if (e.target.closest('.tk-hit')) { ptTicketOpen = ptTicketOpen === t.id ? null : t.id; ptTicketRender(); return; }
+        const open = e.target.closest('[data-tk-open]');
+        if (open) { ptTicketView = open.closest('.tk-item').dataset.id; ptTicketEdit = false; ptTicketPhoto = null; ptTicketRender(); window.scrollTo(0, 0); return; }
+        const t = cur(); if (!t) return;
+        const ph = e.target.closest('[data-tk-photo]');
+        if (ph) { ptTicketPhoto = ptTicketPhoto === ph.dataset.tkPhoto ? null : ph.dataset.tkPhoto; ptTicketRender(); return; }
         const segBtn = e.target.closest('[data-tk-seg] button');
-        if (segBtn) { const seg = segBtn.parentElement; t[seg.dataset.tkSeg] = segBtn.dataset.v; seg.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === segBtn)); ptTkSave(); ptTkRefreshTicket(item, t); return; }
+        if (segBtn) { const seg = segBtn.parentElement; t[seg.dataset.tkSeg] = segBtn.dataset.v; seg.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === segBtn)); ptTkSave(); ptTkRefreshTicket(t); return; }
+        const mini = e.target.closest('.tk-mini button');
+        if (mini) { const k = mini.dataset.ck; t[k] = t[k] === mini.dataset.c ? '' : mini.dataset.c; ptTkSave(); const row = mini.closest('.tk-crow'); row.querySelectorAll('.tk-mini button').forEach(b => b.classList.toggle('on', b.dataset.c === t[k])); row.querySelector('.tk-chex').value = t[k]; if (t[k]) row.querySelector('.tk-cpick').value = t[k]; ptTkRefreshTicket(t); return; }
         const sw = e.target.closest('.tk-swatches button');
-        if (sw) { t.color = sw.dataset.c; ptTkSave(); ptTicketRender(); return; }
-        const act = e.target.closest('[data-tk-act]')?.dataset.tkAct;
-        if (act === 'close') { ptTicketOpen = null; ptTicketRender(); }
-        else if (act === 'del') { if (confirm('이 티켓을 삭제할까요?')) { ptTickets = ptTickets.filter(x => x !== t); ptTicketOpen = null; ptTkSave(); ptTicketRender(); setStatus('티켓을 삭제했어요.'); } }
-        else if (act === 'img') { imgTarget = t; file.click(); }
-        else if (act === 'imgdel') { delete t.img; ptTkSave(); ptTicketRender(); }
+        if (sw) { t.color = sw.dataset.c; ptTkSave(); const ed = list.querySelector('.tk-editor'); ed.querySelectorAll('.tk-swatches button').forEach(b => b.classList.toggle('on', b === sw)); ed.querySelector('.tk-hex').value = t.color; ed.querySelector('.tk-pick').value = t.color; ptTkRefreshTicket(t); return; }
+        const act = e.target.closest('[data-tk-act]')?.dataset.tkAct; if (!act) return;
+        if (act === 'back') { ptTicketView = null; ptTicketEdit = false; ptTicketPhoto = null; ptTicketRender(); }
+        else if (act === 'edit') { ptTicketEdit = true; ptTicketRender(); }
+        else if (act === 'close') { ptTicketEdit = false; ptTicketRender(); }
+        else if (act === 'del') {
+          if (!confirm('이 페어를 삭제할까요? 티켓 사진과 갤러리 사진도 함께 지워져요.')) return;
+          ptTkDrop(t.img); (t.gallery || []).forEach(ptTkDrop);
+          ptTickets = ptTickets.filter(x => x !== t); ptTicketView = null; ptTicketEdit = false; ptTkSave(); ptTicketRender(); setStatus('페어를 삭제했어요.');
+        }
+        else if (act === 'img') { fileMode = 'cover'; file.multiple = false; file.click(); }
+        else if (act === 'imgdel') { if (!(t.gallery || []).includes(t.img)) ptTkDrop(t.img); delete t.img; ptTkSave(); ptTicketRender(); }
+        else if (act === 'reset') { t.px = 50; t.py = 50; t.zoom = 100; ptTkSave(); ptTicketRender(); }
+        else if (act === 'gadd') { fileMode = 'gallery'; file.multiple = true; file.click(); }
+        else if (act === 'gclose') { ptTicketPhoto = null; ptTicketRender(); }
+        else if (act === 'gcover') { if (t.img && !(t.gallery || []).includes(t.img)) ptTkDrop(t.img); t.img = ptTicketPhoto; t.px = 50; t.py = 50; t.zoom = 100; ptTkSave(); ptTicketRender(); setStatus('티켓 사진으로 정했어요.'); }
+        else if (act === 'gdel') {
+          if (!confirm('이 사진을 지울까요?')) return;
+          const id = ptTicketPhoto; t.gallery = (t.gallery || []).filter(x => x !== id); if (t.img !== id) ptTkDrop(id);
+          ptTicketPhoto = null; ptTkSave(); ptTicketRender();
+        }
       });
       list.addEventListener('input', e => {
-        const item = e.target.closest('.tk-item'); if (!item) return;
-        const t = ptTickets.find(x => x.id === item.dataset.id); if (!t) return;
+        const t = cur(); if (!t) return;
         if (e.target.classList.contains('tk-in')) {
           const k = e.target.dataset.k;
-          t[k] = k === 'symSize' ? Number(e.target.value) : e.target.value;
+          t[k] = (k === 'symSize' || k === 'zoom') ? Number(e.target.value) : e.target.value;
           if (k === 'symSize') e.target.nextElementSibling.textContent = e.target.value + 'px';
+          if (k === 'zoom') e.target.nextElementSibling.textContent = e.target.value + '%';
         } else if (e.target.classList.contains('tk-pick')) {
-          t.color = e.target.value.toLowerCase(); item.querySelector('.tk-hex').value = t.color;
-          item.querySelectorAll('.tk-swatches button').forEach(b => b.classList.toggle('on', b.dataset.c === t.color));
+          t.color = e.target.value.toLowerCase(); const ed = e.target.closest('.tk-editor'); ed.querySelector('.tk-hex').value = t.color;
+          ed.querySelectorAll('.tk-swatches button').forEach(b => b.classList.toggle('on', b.dataset.c === t.color));
+        } else if (e.target.classList.contains('tk-cpick')) {
+          const k = e.target.dataset.ck; t[k] = e.target.value.toLowerCase(); const row = e.target.closest('.tk-crow');
+          row.querySelector('.tk-chex').value = t[k]; row.querySelectorAll('.tk-mini button').forEach(b => b.classList.toggle('on', b.dataset.c === t[k]));
         } else return;
-        ptTkSave(); ptTkRefreshTicket(item, t);
+        ptTkSave(); ptTkRefreshTicket(t);
       });
       list.addEventListener('change', e => {
-        if (!e.target.classList.contains('tk-hex')) return;
-        const item = e.target.closest('.tk-item'); const t = ptTickets.find(x => x.id === item.dataset.id); if (!t) return;
-        let v = e.target.value.trim(); if (!v.startsWith('#')) v = '#' + v;
-        if (/^#[0-9a-f]{6}$/i.test(v)) { t.color = v.toLowerCase(); ptTkSave(); ptTicketRender(); } else e.target.value = ptTkHex(t.color);
+        const t = cur(); if (!t) return;
+        if (e.target.classList.contains('tk-hex')) {
+          let v = e.target.value.trim(); if (!v.startsWith('#')) v = '#' + v;
+          if (/^#[0-9a-f]{6}$/i.test(v)) { t.color = v.toLowerCase(); ptTkSave(); ptTicketRender(); } else e.target.value = ptTkHex(t.color);
+        } else if (e.target.classList.contains('tk-chex')) {
+          const k = e.target.dataset.ck; let v = e.target.value.trim();
+          if (!v) t[k] = ''; else { if (!v.startsWith('#')) v = '#' + v; if (/^#[0-9a-f]{6}$/i.test(v)) t[k] = v.toLowerCase(); }
+          e.target.value = t[k] || ''; ptTkSave(); ptTicketRender();
+        }
       });
-      file.addEventListener('change', () => {
-        const f = file.files?.[0]; const t = imgTarget; file.value = ''; if (!f || !t) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          const im = new Image();
-          im.onload = () => {
-            // 저장 공간을 아끼려고 긴 쪽 1000px로 줄여 저장
-            const scale = Math.min(1, 1000 / Math.max(im.width, im.height));
-            const cv = document.createElement('canvas'); cv.width = Math.round(im.width * scale); cv.height = Math.round(im.height * scale);
-            cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
-            const prev = t.img; t.img = cv.toDataURL('image/jpeg', 0.84);
-            if (!ptTkSave()) { t.img = prev; return; }
-            ptTicketRender(); setStatus('사진을 올렸어요.');
-          };
-          im.src = String(reader.result);
-        };
-        reader.readAsDataURL(f);
+      // 사진 위치: 틀 안에서 끌기
+      let drag = null;
+      list.addEventListener('pointerdown', e => {
+        const fr = e.target.closest('[data-tk-frame]'); const t = cur(); if (!fr || !t || !t.img) return;
+        drag = { id: e.pointerId, x: e.clientX, y: e.clientY, px: t.px ?? 50, py: t.py ?? 50, w: fr.clientWidth, h: fr.clientHeight };
+        fr.setPointerCapture(e.pointerId); e.preventDefault();
+      });
+      list.addEventListener('pointermove', e => {
+        if (!drag || e.pointerId !== drag.id) return; const t = cur(); if (!t) return;
+        const z = (t.zoom || 100) / 100;
+        t.px = Math.max(0, Math.min(100, drag.px - (e.clientX - drag.x) / drag.w * 100 / z));
+        t.py = Math.max(0, Math.min(100, drag.py - (e.clientY - drag.y) / drag.h * 100 / z));
+        ptTkRefreshTicket(t);
+      });
+      const end = e => { if (drag && e.pointerId === drag.id) { drag = null; ptTkSave(); } };
+      list.addEventListener('pointerup', end); list.addEventListener('pointercancel', end);
+
+      file.addEventListener('change', async () => {
+        const files = [...(file.files || [])]; const t = cur(); const mode = fileMode; file.value = ''; if (!files.length || !t) return;
+        try {
+          setStatus('사진을 저장하는 중이에요…');
+          if (mode === 'cover') {
+            const id = await ptTkStore(files[0]);
+            if (t.img && !(t.gallery || []).includes(t.img)) ptTkDrop(t.img);
+            t.img = id; t.px = 50; t.py = 50; t.zoom = 100;
+          } else {
+            t.gallery = Array.isArray(t.gallery) ? t.gallery : [];
+            for (const f of files) t.gallery.push(await ptTkStore(f));
+          }
+          ptTkSave(); ptTicketRender(); setStatus(mode === 'cover' ? '티켓 사진을 올렸어요.' : `사진 ${files.length}장을 추가했어요.`);
+        } catch (err) {
+          console.error(err); setStatus('사진을 저장하지 못했어요. 다른 P. Toolbox 탭을 닫고 다시 해 보세요.');
+        }
       });
       ptTicketRender();
     }
