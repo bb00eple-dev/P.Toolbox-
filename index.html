@@ -407,6 +407,16 @@ details[open] summary::after{content:" ‹"}
 .outfit-mode .pt-seg button{height:calc(24px * var(--fs,1));font-size:calc(10.5px * var(--fs,1))}
 .outfit-desc{margin-top:5px;font-size:calc(10.5px * var(--fs,1));line-height:1.45;color:var(--muted)}
 .outfit-desc b{font-weight:600;color:var(--ink)}
+
+.outfit-mode-head{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-left:auto;flex:1 1 0;min-width:0}
+#outfitPanel > .toolbar{flex-wrap:nowrap}
+.outfit-mode-toggle{flex:none}
+.outfit-mode-sum{font-size:calc(11px * var(--fs,1));color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.outfit-mode-toggle{height:calc(26px * var(--fs,1));padding:0 9px;font-size:calc(11px * var(--fs,1))}
+.outfit-mode-toggle[aria-expanded="true"] span{display:inline-block;transform:rotate(180deg)}
+.outfit-mode[hidden]{display:none}
+.outfit-mode{margin:8px 0 2px;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+.outfit-mode .check-inline{margin:0;justify-self:start}
 </style>
 </head>
 <body>
@@ -574,13 +584,18 @@ details[open] summary::after{content:" ‹"}
           <button class="primary" id="outfitRandomAll" type="button">전체 랜덤</button>
           <button id="outfitFillEmpty" type="button">빈 항목만 랜덤</button>
           <button id="outfitReset" type="button">초기화</button>
-          <label class="check-inline"><input type="checkbox" id="outfitColorRandom"> 색도 랜덤</label>
+          <div class="outfit-mode-head">
+            <span class="outfit-mode-sum" id="outfitModeSum">합쳐서 · 전신</span>
+            <button type="button" class="outfit-mode-toggle" id="outfitModeToggle" aria-expanded="false" aria-controls="outfitModePanel">설정 <span aria-hidden="true">▾</span></button>
+          </div>
         </div>
-        <div class="outfit-mode">
+        <div class="outfit-mode" id="outfitModePanel" hidden>
           <span class="field-label">의상</span>
           <div class="pt-seg" role="group" aria-label="의상 성별"><button type="button" data-outfit-gender="f">여캐</button><button type="button" data-outfit-gender="m">남캐</button><button type="button" data-outfit-gender="all">합쳐서</button></div>
           <span class="field-label">보이는 범위</span>
           <div class="pt-seg" role="group" aria-label="보이는 범위"><button type="button" data-outfit-range="full">전신</button><button type="button" data-outfit-range="half">반신</button></div>
+          <span class="field-label">색</span>
+          <label class="check-inline"><input type="checkbox" id="outfitColorRandom"> 색도 랜덤</label>
         </div>
         <p class="hint">잠금한 항목은 일괄 랜덤에서 그대로 유지돼요. 랜덤은 고른 스타일에 어울리는 것만 뽑아요.</p>
         <div class="section-label">의상 구성 항목</div>
@@ -1996,6 +2011,126 @@ function startPromptToolbox() {
       mood: [
         ["cozy winter evening","포근한 겨울 저녁"],["breezy summer afternoon","바람 부는 여름 오후"],["sleepy sunday","나른한 일요일"],
         ["quiet library hush","조용한 도서관의 정적"]
+      ]
+    };
+    const PT_TAG_ADDITIONS_5 = {
+      au: [
+        ["Cinderella fairy tale AU, midnight ball and glass slipper","신데렐라 동화 평행세계, 자정의 무도회와 유리 구두"],
+        ["Snow White fairy tale AU, enchanted forest cottage and poisoned apple","백설공주 동화 평행세계, 숲속 오두막과 독사과"],
+        ["Little Red Riding Hood AU, deep woods and a wolf's gaze","빨간 모자 동화 평행세계, 깊은 숲과 늑대의 시선"],
+        ["Sleeping Beauty AU, thorn-covered castle and a hundred-year sleep","잠자는 숲속의 공주 평행세계, 가시덤불 성과 백 년의 잠"],
+        ["Little Mermaid AU, sea kingdom and a voice traded for legs","인어공주 동화 평행세계, 바닷속 왕국과 목소리를 판 대가"],
+        ["Beauty and the Beast AU, cursed castle and an enchanted rose","미녀와 야수 평행세계, 저주받은 성과 마법의 장미"],
+        ["Alice in Wonderland AU, tea party and a rabbit hole","이상한 나라의 앨리스 평행세계, 다과회와 토끼굴"],
+        ["Hansel and Gretel AU, candy house deep in the forest","헨젤과 그레텔 평행세계, 숲속 과자 집"],
+        ["Rapunzel AU, tall tower and impossibly long hair","라푼젤 동화 평행세계, 높은 탑과 아주 긴 머리카락"],
+        ["Snow Queen AU, ice palace and a shard of frozen mirror","눈의 여왕 평행세계, 얼음 궁전과 거울 조각"],
+        ["Wizard of Oz AU, yellow brick road and emerald city","오즈의 마법사 평행세계, 노란 벽돌 길과 에메랄드 시"],
+        ["Peter Pan AU, Neverland, pirates and children who never grow up","피터 팬 평행세계, 네버랜드와 해적, 자라지 않는 아이들"],
+        ["Puss in Boots AU, clever cat and a marquis's disguise","장화 신은 고양이 평행세계, 영리한 고양이와 가짜 후작"],
+        ["The Frog Prince AU, golden ball by a palace well","개구리 왕자 평행세계, 궁전 우물가의 황금 공"],
+        ["Twelve Dancing Princesses AU, secret underground ballroom","열두 춤추는 공주 평행세계, 비밀 지하 무도회장"],
+        ["The Princess and the Pea AU, a tower of mattresses","완두콩 공주 평행세계, 높이 쌓인 매트리스"],
+        ["Swan Lake fairy tale AU, cursed swan maiden by a moonlit lake","백조의 호수 평행세계, 달빛 호수의 저주받은 백조 아가씨"],
+        ["The Wild Swans AU, nettle shirts and swan brothers","백조 왕자 평행세계, 쐐기풀 옷과 백조가 된 오빠들"],
+        ["Bluebeard AU, gothic manor and a forbidden key","푸른 수염 평행세계, 고딕 저택과 금지된 열쇠"],
+        ["Pied Piper AU, enchanting flute and a medieval town","피리 부는 사나이 평행세계, 홀리는 피리와 중세 마을"],
+        ["The Nutcracker AU, toy soldiers and a candy kingdom","호두까기 인형 평행세계, 장난감 병정과 과자 왕국"],
+        ["Thumbelina AU, tiny girl among flowers and leaves","엄지공주 평행세계, 꽃과 잎 사이의 아주 작은 아이"],
+        ["The Little Match Girl AU, snowy street and glowing matches","성냥팔이 소녀 평행세계, 눈 내린 거리와 성냥불"],
+        ["Arabian Nights AU, magic lamp, flying carpet and desert palace","아라비안나이트 평행세계, 요술 램프와 양탄자, 사막 궁전"],
+        ["Korean folktale AU, the woodcutter and the heavenly maiden","선녀와 나무꾼 평행세계, 날개옷과 깊은 산 연못"],
+        ["Korean folktale AU, the sun and the moon siblings and a tiger","해님 달님 평행세계, 호랑이를 피해 하늘로 간 남매"],
+        ["Korean folktale AU, Kongjwi and Patjwi, a lost straw shoe","콩쥐 팥쥐 평행세계, 잃어버린 꽃신"],
+        ["Korean folktale AU, the snail bride in a farmer's cottage","우렁각시 평행세계, 농부의 초가집에 숨은 각시"],
+        ["Korean folktale AU, the dragon palace and a clever rabbit","별주부전 평행세계, 바닷속 용궁과 꾀 많은 토끼"],
+        ["Korean folktale AU, Princess Bari journeying to the underworld","바리공주 평행세계, 저승으로 떠나는 공주의 여정"],
+        ["Korean folktale AU, nine-tailed fox in a moonlit mountain pass","구미호 설화 평행세계, 달밤의 산고개"],
+        ["Japanese folktale AU, the crane's return and a weaving loom","학의 보은 평행세계, 베틀과 학의 깃털"],
+        ["Japanese folktale AU, the bamboo princess returning to the moon","가구야 공주 평행세계, 대나무 속 공주와 달로의 귀환"],
+        ["Chinese folktale AU, the cowherd and the weaver girl across the Milky Way","견우와 직녀 평행세계, 은하수 오작교의 재회"],
+        ["Chinese legend AU, Chang'e on the moon palace with a jade rabbit","항아 전설 평행세계, 달 궁전과 옥토끼"]
+      ],
+      theme: [
+        ["storybook fairy tale illustration, gilded page borders","동화책 삽화, 금박 테두리 페이지"],
+        ["dark fairy tale, thorny forest and gothic whimsy","잔혹 동화, 가시 숲과 고딕 판타지"],
+        ["pastel fairy tale, sugar-coated wonderland","파스텔 동화, 달콤한 원더랜드"],
+        ["korean folktale storybook, hanji paper and ink wash","전래 동화책, 한지와 수묵 채색"]
+      ],
+      background: [
+        ["Paris, Eiffel Tower beyond Haussmann rooftops","프랑스 파리, 오스만 양식 지붕 너머 에펠탑"],
+        ["Paris riverside, Seine bridges and bookstalls","파리 센강변, 다리와 헌책 노점"],
+        ["Provence lavender fields, stone farmhouse","프랑스 프로방스, 라벤더 밭과 돌집"],
+        ["Nice seaside promenade, French Riviera","프랑스 니스, 리비에라 해변 산책로"],
+        ["London street, red phone box and black cabs","영국 런던 거리, 빨간 공중전화와 택시"],
+        ["Edinburgh old town, stone closes and castle hill","영국 에든버러 구시가지, 돌골목과 성"],
+        ["Cotswolds village, honey-colored stone cottages","영국 코츠월드, 꿀색 돌집 마을"],
+        ["Rome, ancient ruins and cobbled piazza","이탈리아 로마, 고대 유적과 돌바닥 광장"],
+        ["Venice canal, gondolas and arched bridges","이탈리아 베네치아, 곤돌라와 아치 다리"],
+        ["Florence rooftops, terracotta tiles and the Duomo","이탈리아 피렌체, 주황 지붕과 두오모"],
+        ["Amalfi coast, pastel houses on cliffs","이탈리아 아말피 해안, 절벽 위 파스텔 집"],
+        ["Santorini, white houses and blue domes over the sea","그리스 산토리니, 하얀 집과 파란 돔"],
+        ["Barcelona, Gaudi mosaics and sunny boulevards","스페인 바르셀로나, 가우디 타일과 햇살 가로수길"],
+        ["Seville, orange trees and Moorish tile courtyard","스페인 세비야, 오렌지 나무와 타일 안뜰"],
+        ["Lisbon, yellow tram on steep tiled streets","포르투갈 리스본, 언덕길 노란 트램"],
+        ["Prague, gothic spires and Charles Bridge","체코 프라하, 고딕 첨탑과 카를교"],
+        ["Vienna, baroque palace and coffeehouse","오스트리아 빈, 바로크 궁전과 커피하우스"],
+        ["Hallstatt, alpine lake village","오스트리아 할슈타트, 호숫가 알프스 마을"],
+        ["Swiss Alps, snowy peaks and wooden chalets","스위스 알프스, 설산과 나무 오두막"],
+        ["Amsterdam canal houses and bicycles","네덜란드 암스테르담, 운하 집과 자전거"],
+        ["Berlin, graffiti walls and industrial lofts","독일 베를린, 그래피티 벽과 공장 개조 공간"],
+        ["Bavarian fairy tale castle on a forested hill","독일 바이에른, 숲 언덕 위 동화 같은 성"],
+        ["Copenhagen, colorful harborfront houses","덴마크 코펜하겐, 알록달록한 항구 집"],
+        ["Iceland, black sand beach and aurora sky","아이슬란드, 검은 모래 해변과 오로라"],
+        ["Norwegian fjord, steep cliffs and still water","노르웨이 피오르, 깎아지른 절벽과 잔잔한 물"],
+        ["Istanbul, mosque domes over the Bosphorus","튀르키예 이스탄불, 보스포루스 해협과 모스크"],
+        ["Cappadocia, hot air balloons over rock valleys","튀르키예 카파도키아, 바위 계곡 위 열기구"],
+        ["Marrakech, spice market and riad courtyard","모로코 마라케시, 향신료 시장과 리아드 안뜰"],
+        ["Cairo, pyramids at the desert edge","이집트 카이로, 사막 끝 피라미드"],
+        ["Kyoto, wooden machiya street and temple gate","일본 교토, 목조 마치야 거리와 절 문"],
+        ["Tokyo, Shibuya crossing at night","일본 도쿄, 밤의 시부야 스크램블"],
+        ["Osaka, Dotonbori canal neon signs","일본 오사카, 도톤보리 운하 네온"],
+        ["Hokkaido, snowy plains and quiet rail line","일본 홋카이도, 설원과 한적한 철길"],
+        ["Okinawa, turquoise beach and red-tiled roofs","일본 오키나와, 옥빛 해변과 붉은 기와"],
+        ["Seoul, Bukchon hanok alley with city towers beyond","서울 북촌, 한옥 골목 너머 빌딩"],
+        ["Busan, Gamcheon colorful hillside village","부산 감천문화마을, 알록달록 언덕 마을"],
+        ["Jeju Island, volcanic stone walls and tangerine groves","제주도, 현무암 돌담과 귤밭"],
+        ["Gyeongju, ancient royal tombs and stone pagoda","경주, 고분과 석탑"],
+        ["Taipei, Jiufen lantern-lit hillside teahouses","대만 지우펀, 홍등 달린 언덕 찻집"],
+        ["Hong Kong, dense neon street and double-decker tram","홍콩, 빽빽한 네온 거리와 2층 트램"],
+        ["Shanghai, the Bund skyline across the river","중국 상하이, 와이탄 강 건너 스카이라인"],
+        ["Beijing, hutong alley and red palace walls","중국 베이징, 후통 골목과 붉은 궁벽"],
+        ["Bangkok, golden temple roofs and river boats","태국 방콕, 금빛 사원 지붕과 수상 버스"],
+        ["Hoi An, yellow walls and silk lanterns","베트남 호이안, 노란 벽과 비단 등불"],
+        ["Bali, rice terraces and stone temple gate","인도네시아 발리, 계단식 논과 돌 사원 문"],
+        ["Singapore, futuristic garden domes at night","싱가포르, 밤의 미래형 정원 돔"],
+        ["Jaipur, pink sandstone palace windows","인도 자이푸르, 분홍 사암 궁전 창"],
+        ["New York, Manhattan avenue and yellow cabs","미국 뉴욕, 맨해튼 대로와 노란 택시"],
+        ["San Francisco, steep hills and cable car","미국 샌프란시스코, 가파른 언덕과 케이블카"],
+        ["Los Angeles, palm-lined boulevard at sunset","미국 LA, 야자수 대로의 노을"],
+        ["Grand Canyon, red rock cliffs","미국 그랜드캐니언, 붉은 바위 절벽"],
+        ["Hawaii, volcanic beach and palm trees","미국 하와이, 화산 해변과 야자수"],
+        ["Vancouver, harbor with mountains behind","캐나다 밴쿠버, 산을 낀 항구"],
+        ["Havana, pastel colonial street and vintage cars","쿠바 아바나, 파스텔 골목과 클래식 자동차"],
+        ["Rio de Janeiro, mountain view over the beach","브라질 리우데자네이루, 해변 위 산 전망"],
+        ["Machu Picchu, misty mountain ruins","페루 마추픽추, 안개 낀 산 유적"],
+        ["Patagonia, glacier lake and jagged peaks","파타고니아, 빙하 호수와 뾰족한 봉우리"],
+        ["Sydney, harbor and opera house sails","호주 시드니, 항구와 오페라 하우스"],
+        ["New Zealand, green hills and mirror lake","뉴질랜드, 초록 언덕과 거울 같은 호수"],
+        ["Maldives, overwater villas and clear lagoon","몰디브, 수상 빌라와 맑은 석호"]
+      ],
+      props: [
+        ["glass slipper","유리 구두"],
+        ["poisoned red apple","독사과"],
+        ["enchanted rose under a glass dome","유리 돔 속 마법의 장미"],
+        ["pocket watch of a white rabbit","흰 토끼의 회중시계"],
+        ["basket covered with a checkered cloth","체크 천을 덮은 바구니"],
+        ["spinning wheel","물레"],
+        ["magic lamp","요술 램프"],
+        ["feathered winged robe of a heavenly maiden","선녀의 날개옷"],
+        ["travel guidebook and paper map","여행 안내 책자와 종이 지도"],
+        ["vintage suitcase with travel stickers","여행 스티커 붙은 빈티지 캐리어"],
+        ["postcard stand","엽서 진열대"]
       ]
     };
     const PT_KO_FIX = {"tilted close-up": "기울어진 클로즈업", "overhead close-up": "위에서 본 클로즈업", "rear three-quarter view": "뒤쪽 3/4 시점", "side profile close-up": "옆얼굴 클로즈업", "wide establishing view": "넓은 전경 시점", "intimate eye-level close-up": "눈높이의 친밀한 클로즈업", "camera behind foreground subject": "전경 인물 뒤에 둔 카메라", "camera at waist height": "허리 높이 카메라", "camera near floor level": "바닥 가까이 둔 카메라", "extreme close-up portrait": "초근접 인물 사진", "tight headshot": "얼굴을 꽉 채운 헤드샷", "head and shoulders portrait": "머리와 어깨 인물 사진", "chest-up portrait": "가슴 위 인물 사진", "waist-up portrait": "허리 위 인물 사진", "thigh-up shot": "허벅지 위 샷", "knees-up shot": "무릎 위 샷", "full-length portrait": "전신 인물 사진", "wide environmental portrait": "배경이 넓게 담긴 인물 사진", "three-quarter body framing": "몸의 3/4 구도", "subject at the edge of the frame": "프레임 가장자리의 인물", "cropped composition": "잘라 낸 구도", "partial face framing": "얼굴 일부만 담은 구도", "face partially obscured": "얼굴이 일부 가려짐", "overhead framing": "위에서 잡은 구도", "low camera framing": "낮은 카메라 구도", "cinematic establishing shot": "영화 같은 설정 샷", "intimate close framing": "가까이 붙은 친밀한 구도", "distant long shot": "멀리서 잡은 롱샷", "negative-space portrait": "여백이 큰 인물 사진", "off-center framing": "중심을 비낀 구도", "overlapping foreground elements": "겹쳐진 전경 요소", "strong foreground blur": "강한 전경 흐림", "looking back while seated": "앉은 채 뒤돌아보기", "standing with weight on one leg": "한쪽 다리에 체중 싣고 서기", "turning the head toward the light": "빛 쪽으로 고개 돌리기", "one hand resting on a railing": "한 손을 난간에 얹기", "walking toward the camera": "카메라 쪽으로 걸어오기", "walking away from the camera": "카메라에서 멀어지며 걷기", "sitting at the edge of a bed": "침대 끝에 걸터앉기", "looking through a doorway": "문틈으로 바라보기", "head resting against a surface": "어딘가에 머리 기대기", "fingers loosely intertwined": "느슨하게 깍지 낀 손가락", "hands clasped together": "맞잡은 두 손", "one hand covering the mouth": "한 손으로 입 가리기", "fingertips touching": "맞닿은 손끝", "hand resting against the cheek": "뺨에 손 대기", "fingers brushing the hair": "손가락으로 머리 쓸기", "hand resting on the windowsill": "창틀에 손 얹기", "one hand in a pocket": "한 손은 주머니에", "hands resting on the knees": "무릎에 손 얹기", "shoulders slightly hunched": "살짝 움츠린 어깨", "relaxed shoulders": "힘 뺀 어깨", "tense shoulders": "긴장한 어깨", "head turned slightly": "살짝 돌린 고개", "chin tilted upward": "치켜든 턱", "chin lowered": "숙인 턱", "subtle weight shift": "살짝 옮긴 무게중심", "leaning forward": "앞으로 기울인 몸", "leaning backward": "뒤로 젖힌 몸", "kneeling posture": "무릎 꿇은 자세", "crouching posture": "웅크린 자세", "reaching with one hand": "한 손을 뻗기", "arms loosely folded": "느슨하게 팔짱 끼기", "hands behind the head": "머리 뒤로 깍지 끼기", "one hand gripping the wrist": "한 손으로 손목 쥐기", "fidgeting with fingers": "손가락 꼼지락거리기", "still and motionless": "미동 없이 가만히", "faint smile": "옅은 미소", "wry smile": "쓴웃음", "strained smile": "애써 짓는 미소", "quiet determination": "조용한 결의", "sleepy half-smile": "졸린 듯한 반쪽 미소", "bittersweet smile": "씁쓸하고 달콤한 미소", "direct eye contact": "정면으로 마주친 눈", "looking at the viewer": "보는 사람을 바라보기", "averted gaze": "피하는 시선", "looking over the shoulder": "어깨 너머로 보기", "looking down through the lashes": "속눈썹 아래로 내리깐 시선", "looking up from beneath the brows": "눈썹 아래로 치켜뜬 시선", "sideways glance": "곁눈질", "eyes half-lidded": "반쯤 감은 눈", "eyes closed": "감은 눈", "eyes wide open": "크게 뜬 눈", "distant gaze": "먼 곳을 보는 시선", "unfocused gaze": "초점 없는 시선", "gazing into the distance": "먼 곳을 응시하기", "looking at their own hands": "자기 손을 바라보기", "looking at the other person": "상대를 바라보기", "watching something off-screen": "화면 밖 무언가를 보기", "glancing back": "뒤돌아 흘끗 보기", "upward gaze": "위를 보는 시선", "downward gaze": "아래를 보는 시선", "eyes following movement": "움직임을 좇는 눈", "subtle eye contact": "은근한 눈 맞춤", "avoiding eye contact": "눈 맞춤 피하기", "staring into the camera": "카메라를 응시하기", "looking past the viewer": "보는 사람 너머를 보기", "one brushing rain from the other’s shoulder": "한 명이 상대 어깨의 빗물 털어 주기", "one holding the other’s hand behind their back": "등 뒤로 상대 손잡기", "one shielding the other from rain": "한 명이 상대를 비에서 막아 주기", "one holding the door open for the other": "한 명이 상대를 위해 문 잡아 주기", "one sharing a book between them": "둘 사이에 책 함께 펴 보기", "one holding the other’s wrist to check a watch": "상대 손목을 잡고 시계 보기", "one resting a hand over the other’s hand": "상대 손 위에 손 얹기", "one leaning over to read the other’s book": "몸을 기울여 상대 책 보기", "one reaching up to remove something from the other’s hair": "손을 뻗어 상대 머리의 무언가 떼어 주기", "one standing on tiptoe to reach the other": "까치발 들고 상대에게 닿기", "one sitting close with their shoulders touching": "어깨가 닿게 붙어 앉기", "both looking at the same photograph": "둘이 같은 사진 보기", "both holding opposite ends of the same umbrella": "우산 하나를 양쪽에서 잡기", "one offering their hand to help the other stand": "일어나도록 손 내밀기", "one turning the other toward the camera": "상대를 카메라 쪽으로 돌려세우기", "one holding the other’s hand while crossing the street": "길 건너며 상대 손잡기", "A gently tucks B’s hair behind their ear": "A가 B의 머리카락을 귀 뒤로 넘겨 줌", "A checks B’s sleeve for rain": "A가 B의 소매가 젖었는지 살핌", "A points out a distant landmark to B": "A가 B에게 먼 곳의 랜드마크를 가리킴", "A takes B’s hand while stepping down": "A가 내려가며 B의 손을 잡음", "A brushes dust from B’s shoulder": "A가 B 어깨의 먼지를 털어 줌", "A catches B’s sleeve before they walk away": "A가 떠나려는 B의 소매를 붙잡음", "A covers B’s hand with their own": "A가 자기 손으로 B의 손을 감쌈", "B looks up at A while holding the cup": "B가 컵을 든 채 A를 올려다봄", "B reaches for A’s hand": "B가 A의 손을 향해 손을 뻗음", "B turns toward A with a small smile": "B가 작게 웃으며 A 쪽으로 돌아봄", "B looks down at the note A handed over": "B가 A가 건넨 쪽지를 내려다봄", "B closes their eyes as A fixes their collar": "A가 옷깃을 고쳐 줄 때 B가 눈을 감음", "B catches A’s hand before they leave": "B가 떠나려는 A의 손을 붙잡음", "B nods back to reassure A": "B가 A를 안심시키듯 고개를 끄덕임", "B rests their hand over A’s": "B가 A의 손 위에 손을 얹음", "sunlit empty room": "햇살 드는 빈방", "narrow corridor": "좁은 복도", "stairwell landing": "계단참", "quiet library interior": "조용한 도서관 안", "abandoned station platform": "버려진 역 승강장", "rain-streaked window": "빗물 흐르는 창", "open doorway": "열린 문간", "dimly lit hallway": "어둑한 복도", "rooftop at dusk": "해질녘 옥상", "glass greenhouse": "유리 온실", "old hotel lobby": "오래된 호텔 로비", "subway carriage": "지하철 객차", "underground passage": "지하 통로", "hotel room at night": "밤의 호텔 방", "overgrown courtyard": "풀이 무성한 안뜰", "seaside promenade": "해변 산책로", "foggy bridge": "안개 낀 다리", "sunlit classroom": "햇살 드는 교실", "archive room with shelves": "서가가 늘어선 기록실", "ornate ballroom": "화려한 무도회장", "empty swimming pool": "물 빠진 수영장", "industrial stairway": "공장식 철제 계단", "train compartment": "기차 객실", "flooded street reflections": "물에 잠긴 거리의 반사", "city skyline through glass": "유리 너머 도시 스카이라인", "early morning": "이른 아침", "sunrise": "해돋이", "late morning": "늦은 아침", "high noon": "한낮", "afternoon": "오후", "late afternoon": "늦은 오후", "golden hour": "골든아워", "sunset": "해질녘", "blue hour": "블루아워", "twilight": "황혼", "early evening": "초저녁", "midnight": "자정", "late night": "늦은 밤", "pre-dawn darkness": "동트기 전 어둠", "first light of dawn": "새벽의 첫 빛", "overcast afternoon": "흐린 오후", "rainy evening": "비 오는 저녁", "quiet winter morning": "고요한 겨울 아침", "gentle snowfall": "조용히 내리는 눈", "heavy snowfall": "함박눈", "drizzling rain": "보슬비", "pouring rain": "쏟아지는 비", "rain-soaked street": "비에 젖은 거리", "misty morning": "안개 낀 아침", "dense fog": "짙은 안개", "sea mist": "바다 안개", "windy day": "바람 부는 날", "strong gusts of wind": "거센 돌풍", "clear winter sky": "맑은 겨울 하늘", "summer haze": "여름 아지랑이", "humid rainy evening": "습한 비 오는 저녁", "thunderstorm in the distance": "멀리서 치는 뇌우", "lightning in the sky": "하늘의 번개", "after the rain": "비 갠 뒤", "sun shower": "여우비", "autumn breeze": "가을바람", "frost-covered surroundings": "서리 내린 풍경", "heat haze": "열기 아지랑이", "falling autumn leaves": "떨어지는 가을 낙엽", "floating dust in sunlight": "햇빛 속 떠다니는 먼지", "soft spring rain": "부드러운 봄비", "soft natural window light": "부드러운 창가 자연광", "dramatic side lighting": "극적인 측면 조명", "neon lighting": "네온 조명", "candlelit interior": "촛불 켠 실내", "fluorescent lighting": "형광등 조명", "studio softbox lighting": "스튜디오 소프트박스 조명", "chiaroscuro lighting": "키아로스쿠로 명암 조명", "soft ambient glow": "은은한 주변광", "light through blinds": "블라인드 사이로 드는 빛", "colored gel lighting": "컬러 젤 조명", "long exposure light trails": "장노출 빛의 궤적", "anamorphic lens flare": "아나모픽 렌즈 플레어", "halation": "할레이션 번짐", "chromatic aberration": "색수차", "double exposure": "이중 노출", "refraction through glass": "유리를 통한 굴절", "prism light dispersion": "프리즘 빛 분산", "backlit particles": "역광 속 입자", "bokeh highlights": "보케 하이라이트", "deep focus": "딥 포커스", "selective focus": "선택 초점", "reflection in glass": "유리에 비친 모습", "mirror reflection": "거울 반사", "water reflections": "물에 비친 반사", "vignette": "비네팅", "foreground blur": "전경 흐림", "ghosting effect": "잔상 효과", "cinematic color grading": "영화 같은 색 보정", "muted color palette": "차분한 색감", "desaturated colors": "채도를 낮춘 색", "soft pastel color grading": "부드러운 파스텔 색 보정", "quiet contemplative mood": "조용히 사색하는 분위기", "melancholic mood": "우울한 분위기", "bittersweet atmosphere": "씁쓸하고 달콤한 분위기", "eerie silence": "섬뜩한 정적", "unsettling atmosphere": "불안한 분위기", "warm nostalgic mood": "따뜻한 향수의 분위기", "subdued atmosphere": "가라앉은 분위기", "peaceful stillness": "평화로운 고요", "charged atmosphere": "팽팽한 분위기", "cinematic tension": "영화 같은 긴장감", "fleeting moment": "찰나의 순간", "poignant atmosphere": "애틋한 분위기", "soft dreamy mood": "부드럽고 몽환적인 분위기"};
@@ -3976,7 +4111,7 @@ function startPromptToolbox() {
       Object.entries(PT_KO_FIX).forEach(([en, koText]) => { PROMPT_TAG_KO_EXTRA[en] = koText; });
       categoryData.pairScene = { label: '페어 상황', en: 'PAIR SCENE', enabled: true, values: [] };
       excludedValues.pairScene = new Set(); categoryEnabled.pairScene = true;
-      [...Object.entries(PT_TAG_ADDITIONS), ...Object.entries(PT_TAG_ADDITIONS_2), ...Object.entries(PT_TAG_ADDITIONS_3), ...Object.entries(PT_TAG_ADDITIONS_4)].forEach(([id, list]) => {
+      [...Object.entries(PT_TAG_ADDITIONS), ...Object.entries(PT_TAG_ADDITIONS_2), ...Object.entries(PT_TAG_ADDITIONS_3), ...Object.entries(PT_TAG_ADDITIONS_4), ...Object.entries(PT_TAG_ADDITIONS_5)].forEach(([id, list]) => {
         const data = categoryData[id]; if (!data) return;
         list.forEach(([en, koText]) => {
           if (!PROMPT_TAG_KO_EXTRA[en] && !ko[en]) PROMPT_TAG_KO_EXTRA[en] = koText;
@@ -5380,6 +5515,174 @@ function startPromptToolbox() {
       const koText = clean(item[1], PT_COLOR_WORDS_KO) || item[1];
       return [`${color[0]} ${en}`, `${color[1]} ${koText}`];
     }
+    const PT_OUTFIT_DESC = {
+      "classic elegance":["클래식 엘레강스","단정한 재단과 차분한 색으로 오래 봐도 질리지 않는 우아한 스타일"],
+      "modern minimalism":["모던 미니멀리즘","장식을 덜어 내고 선과 색만으로 깔끔하게 정리한 스타일"],
+      "romantic vintage fashion":["로맨틱 빈티지","레이스·리본·꽃무늬로 옛날 사진 같은 감성을 낸 스타일"],
+      "streetwear aesthetic":["스트리트웨어","후디·와이드 팬츠·운동화 중심의 거리 패션"],
+      "punk fashion":["펑크","찢어진 옷·징·가죽으로 반항적인 느낌을 낸 스타일"],
+      "cyberpunk fashion":["사이버펑크","네온 포인트와 기능성 소재로 미래 도시 느낌을 낸 스타일"],
+      "steampunk fashion":["스팀펑크","빅토리아풍 옷에 고글·톱니바퀴 장식을 더한 스타일"],
+      "Victorian fashion":["빅토리아풍","19세기 영국처럼 코르셋·긴 치마·높은 깃을 갖춘 스타일"],
+      "baroque-inspired fashion":["바로크풍","금빛 자수와 묵직한 원단으로 화려하게 꾸민 궁정 스타일"],
+      "modern traditional fusion":["모던 전통 퓨전","전통 옷의 깃·매듭을 요즘 옷에 섞은 스타일"],
+      "fantasy couture":["판타지 쿠튀르","현실에 없는 장식과 실루엣의 무대 의상 같은 드레스"],
+      "celestial fantasy fashion":["천상 판타지","별·달 장식과 은빛 원단의 신비로운 스타일"],
+      "military-inspired tailoring":["밀리터리 테일러링","견장·금속 단추 같은 군복 요소를 넣은 정장"],
+      "resort wear":["리조트웨어","린넨·밀짚모자·샌들 같은 휴양지 옷차림"],
+      "romantic bridal fashion":["로맨틱 브라이덜","흰 레이스와 튤로 꾸민 신부 같은 스타일"],
+      "sporty casual fashion":["스포티 캐주얼","운동복 아이템을 편하게 섞은 일상복"],
+      "business formal fashion":["비즈니스 포멀","정장과 구두로 갖춘 단정한 회사 옷차림"],
+      "Pinterest-inspired casual fashion":["핀터레스트풍 캐주얼","기본 아이템을 색감 맞춰 겹쳐 입은 사진 잘 받는 일상복"],
+      "French girl style":["프렌치 걸","스트라이프 티·트렌치·빨간 립의 꾸안꾸 파리지앵 스타일"],
+      "french girl chic":["프렌치 시크","힘을 뺀 듯 세련된 파리지앵 스타일"],
+      "Scandinavian minimalism":["스칸디 미니멀","밝은 톤과 넉넉한 니트로 편안하게 정리한 북유럽풍"],
+      "scandinavian minimal":["스칸디 미니멀","밝은 톤과 넉넉한 니트로 편안하게 정리한 북유럽풍"],
+      "downtown girl aesthetic":["다운타운 걸","가죽 재킷·청바지·선글라스의 도시적인 무심한 스타일"],
+      "soft girl fashion":["소프트걸","파스텔·하트·리본으로 귀엽고 말랑한 느낌의 스타일"],
+      "coastal grandmother style":["코스탈 그랜드마더","린넨·크림색 니트의 바닷가 별장 같은 여유로운 스타일"],
+      "model-off-duty style":["모델 오프듀티","촬영 끝난 모델처럼 기본템에 선글라스로 끝낸 스타일"],
+      "sporty chic fashion":["스포티 시크","운동복 느낌을 깔끔하고 세련되게 다듬은 스타일"],
+      "city girl street style":["시티걸 스트리트","도시 거리에서 찍힌 듯 트렌디한 일상복"],
+      "90s minimal fashion":["90년대 미니멀","슬립 원피스·일자 청바지의 군더더기 없는 90년대풍"],
+      "1990s minimal":["90년대 미니멀","슬립 원피스·일자 청바지의 군더더기 없는 90년대풍"],
+      "korean street casual":["한국 스트리트 캐주얼","오버핏 셔츠·와이드 팬츠의 요즘 한국 거리 패션"],
+      "military utility":["밀리터리 유틸리티","카키색·주머니 많은 군복 느낌의 실용복"],
+      "avant-garde deconstructed":["아방가르드 해체주의","옷의 구조를 일부러 비틀고 잘라 낸 실험적인 스타일"],
+      "resort vacation":["리조트 바캉스","휴가지에서 입는 가볍고 시원한 옷차림"],
+      "tennis club":["테니스 클럽","흰 플리츠 스커트·폴로·니트의 테니스장 스타일"],
+      "menswear tailoring":["남성 테일러링","몸에 맞춘 재킷과 바지의 정돈된 남성복"],
+      "minimal menswear":["미니멀 남성복","무채색 기본 아이템으로 깔끔하게 맞춘 남자 옷"],
+      "streetwear oversized":["오버핏 스트리트웨어","품이 큰 후디·티셔츠·바지의 거리 패션"],
+      "skater casual":["스케이터 캐주얼","넉넉한 티·반바지·스케이트화의 보드 타는 사람 스타일"],
+      "korean boyfriend look":["남친룩","셔츠·니트·슬랙스로 깔끔하고 다정해 보이는 한국식 남자 데일리룩"],
+      "japanese layered menswear":["일본식 레이어드","길이가 다른 옷을 여러 겹 겹쳐 입는 일본 남성복"],
+      "vintage 1920s gentleman":["1920년대 신사","쓰리피스·페도라·회중시계의 옛날 신사 스타일"],
+      "military officer style":["장교풍","제복 코트·견장·장갑의 각 잡힌 군 장교 스타일"],
+      "prince-like formal":["왕자풍 포멀","금장식 재킷과 망토의 동화 속 왕자 같은 정장"],
+      "butler formal":["집사풍 포멀","연미복·흰 장갑·조끼의 단정한 집사 차림"],
+      "pinterest menswear daily look":["핀터레스트풍 남자 데일리룩","니트·셔츠·와이드 팬츠를 톤 맞춰 입은 사진 잘 받는 일상복"],
+      "clean fit menswear":["클린핏 남성 캐주얼","주름 없이 핏이 정돈된 깔끔한 남자 캐주얼"],
+      "modern oriental menswear":["모던 오리엔탈","차이나 칼라·매듭 단추를 넣은 요즘 동양풍 남성복"],
+      "chinese-style modern casual":["중국풍 모던 캐주얼","매듭 단추·차이나 칼라를 일상복에 섞은 스타일"],
+      "japanese workwear casual":["일본 워크웨어","작업복 재킷·통바지를 깔끔하게 입는 일본식 캐주얼"],
+      "campus casual":["캠퍼스 캐주얼","대학생처럼 맨투맨·백팩·운동화로 편하게 입은 스타일"],
+      "cozy homewear":["홈웨어","집에서 입는 포근한 니트·잠옷 차림"],
+      "two-piece embroidered matching set":["자수 투피스","같은 자수 원단으로 맞춘 상의·하의 세트"],
+      "chef's whites":["조리복","요리사가 입는 흰 더블 버튼 상의"],
+      "ivory, champagne and warm beige palette":["아이보리·샴페인·웜 베이지","따뜻하고 부드러운 밝은 웜톤 조합"],
+      "black, ivory and silver palette":["블랙·아이보리·실버","흑백 대비에 은빛을 더한 세련된 조합"],
+      "charcoal gray and cool white palette":["차콜·쿨 화이트","차갑고 정돈된 무채색 조합"],
+      "navy and cream palette":["네이비·크림","단정하고 클래식한 조합"],
+      "dusty rose and soft gray palette":["더스티 로즈·소프트 그레이","차분하게 빛바랜 분홍 조합"],
+      "lavender and pearl white palette":["라벤더·펄 화이트","몽환적이고 여린 파스텔 조합"],
+      "icy blue and silver palette":["아이시 블루·실버","겨울처럼 차갑고 맑은 조합"],
+      "powder blue and ivory palette":["파우더 블루·아이보리","부드럽고 깨끗한 파스텔 조합"],
+      "burgundy and antique gold palette":["버건디·앤티크 골드","깊고 고급스러운 클래식 조합"],
+      "emerald and black palette":["에메랄드·블랙","짙고 강렬한 보석 같은 조합"],
+      "chocolate brown and cream palette":["초콜릿 브라운·크림","포근하고 따뜻한 가을 조합"],
+      "camel and warm ivory palette":["카멜·웜 아이보리","차분하고 고급스러운 웜톤 조합"],
+      "monochrome black palette":["올블랙","검정 하나로 통일한 시크한 조합"],
+      "white and pale gold palette":["화이트·페일 골드","밝고 우아한 조합"],
+      "forest green and muted brown palette":["포레스트 그린·브라운","숲처럼 차분한 자연색 조합"],
+      "red and charcoal palette":["레드·차콜","강렬한 빨강을 어두운 회색으로 눌러 준 조합"],
+      "pastel pink and butter yellow palette":["파스텔 핑크·버터 옐로","달콤하고 화사한 봄 조합"],
+      "cobalt blue and black palette":["코발트 블루·블랙","선명한 파랑이 돋보이는 대비 조합"],
+      "rust orange and dark brown palette":["러스트 오렌지·다크 브라운","빈티지한 가을 조합"],
+      "iridescent blue, lavender and pearl palette":["오로라 블루·라벤더·펄","빛에 따라 반짝이는 몽환적인 조합"],
+      "oatmeal beige, cream and espresso palette":["오트밀·크림·에스프레소","카페 같은 커피색 톤 조합"],
+      "soft butter yellow and pale blue palette":["버터 옐로·페일 블루","맑고 상큼한 파스텔 조합"],
+      "cherry red and washed black palette":["체리 레드·워싱 블랙","빈티지하고 강렬한 조합"],
+      "slate blue and stone gray palette":["슬레이트 블루·스톤 그레이","차분하고 시원한 회청색 조합"],
+      "powder pink and cocoa brown palette":["파우더 핑크·코코아 브라운","달콤하고 따뜻한 조합"],
+      "olive green and ecru palette":["올리브·에크루","자연스럽고 편안한 조합"],
+      "burgundy, charcoal and silver palette":["버건디·차콜·실버","어둡고 고급스러운 조합"],
+      "butter cream and soft taupe palette":["버터 크림·토프","부드럽고 은은한 뉴트럴 조합"],
+      "washed black and vintage indigo palette":["워싱 블랙·인디고","빈티지 데님 같은 조합"],
+      "pale mint and warm gray palette":["페일 민트·웜 그레이","산뜻하고 차분한 조합"],
+      "chocolate brown and dusty blue palette":["초콜릿 브라운·더스티 블루","따뜻함과 차분함이 섞인 조합"],
+      "all-black monochrome":["올블랙","검정 하나로 통일한 시크한 조합"],
+      "all-white monochrome":["올화이트","흰색 하나로 맞춘 깨끗한 조합"],
+      "cream and chocolate brown":["크림·초콜릿 브라운","포근하고 따뜻한 조합"],
+      "navy and white nautical":["네이비·화이트 마린","줄무늬가 어울리는 선원풍 조합"],
+      "burgundy and gold":["버건디·골드","깊고 화려한 조합"],
+      "forest green and camel":["포레스트 그린·카멜","가을 숲 같은 조합"],
+      "baby pink and gray":["베이비 핑크·그레이","여리고 차분한 조합"],
+      "lavender and lilac":["라벤더·라일락","보랏빛 파스텔 톤온톤"],
+      "butter yellow and sky blue":["버터 옐로·스카이 블루","맑은 여름 하늘 같은 조합"],
+      "mint and cream":["민트·크림","상큼하고 부드러운 조합"],
+      "cherry red and black":["체리 레드·블랙","강렬하고 대담한 조합"],
+      "sage and oatmeal":["세이지·오트밀","편안한 내추럴 조합"],
+      "earth tones":["어스 톤","흙·나무 같은 갈색·카키 계열 조합"],
+      "pastel rainbow":["파스텔 레인보우","여러 파스텔 색을 섞은 발랄한 조합"],
+      "neon accents on black":["블랙에 네온","검정 바탕에 형광 포인트를 준 조합"],
+      "silver and icy blue":["실버·아이시 블루","차갑고 반짝이는 겨울 조합"],
+      "rust and olive":["러스트·올리브","빈티지한 밀리터리 조합"],
+      "charcoal and red accent":["차콜에 레드 포인트","어두운 회색에 빨강 하나로 포인트를 준 조합"],
+      "beige tonal layering":["베이지 톤온톤","베이지 계열을 여러 겹 겹친 조합"],
+      "pearl button details":["진주 단추","단추를 진주로 바꾼 장식"],
+      "embroidered floral motifs":["꽃 자수","원단에 실로 수놓은 꽃무늬"],
+      "embroidered florals":["꽃 자수","원단에 실로 수놓은 꽃무늬"],
+      "asymmetrical draping":["비대칭 드레이핑","한쪽으로 흘러내리게 주름진 원단"],
+      "decorative metal buttons":["금속 단추","눈에 띄는 장식용 금속 단추"],
+      "crystal embroidery":["크리스털 자수","반짝이는 비즈를 박아 넣은 자수"],
+      "floral appliques":["꽃 아플리케","꽃 모양 천을 덧대 붙인 장식"],
+      "ribbon-tied cuffs":["리본 소매","소매 끝을 리본으로 묶은 디자인"],
+      "layered fabric panels":["레이어드 패널","원단 조각을 겹겹이 덧댄 디자인"],
+      "subtle cutwork embroidery":["커트워크 자수","자수 안쪽을 오려 구멍 무늬를 낸 장식"],
+      "decorative chain accents":["체인 장식","옷에 늘어뜨린 금속 체인"],
+      "double-layered collar":["이중 칼라","깃이 두 겹으로 겹친 디자인"],
+      "crystal button accents":["크리스털 단추","반짝이는 보석 단추"],
+      "clean minimal seams":["미니멀 봉제","솔기가 거의 안 보이게 깔끔하게 마감"],
+      "contrast topstitching":["배색 스티치","다른 색 실로 겉에 보이게 박음질"],
+      "contrast stitching":["배색 스티치","다른 색 실로 겉에 보이게 박음질"],
+      "visible stitching":["스티치 디테일","박음질 선이 겉으로 드러나는 디자인"],
+      "decorative eyelet details":["아일렛 장식","구멍에 금속 고리를 단 장식"],
+      "double-waistband detail":["이중 허리밴드","허리 밴드가 두 줄로 겹친 디자인"],
+      "buttoned side slit":["단추 옆트임","옆트임을 단추로 여밀 수 있게 만든 디자인"],
+      "subtle gathered panels":["개더 패널","원단을 살짝 모아 주름 잡은 부분"],
+      "decorative zip details":["지퍼 장식","장식으로 단 지퍼"],
+      "zip details":["지퍼 디테일","장식으로 드러낸 지퍼"],
+      "pintuck detailing":["핀턱","가늘게 접어 박은 세로 주름 장식"],
+      "layered detachable collar":["떼는 깃","따로 달았다 뗄 수 있는 장식 깃"],
+      "double-bow accents":["더블 리본","리본 두 개를 겹쳐 단 장식"],
+      "soft draped waist sash":["허리 띠 장식","허리에 부드럽게 감아 묶는 천 띠"],
+      "high neck":["하이넥","목을 높게 감싸는 깃"],
+      "side slit":["옆트임","치마나 옷 옆을 길게 튼 디자인"],
+      "cut-out waist":["허리 컷아웃","허리 부분을 도려내 살짝 드러낸 디자인"],
+      "asymmetric hem":["비대칭 밑단","양쪽 길이가 다른 밑단"],
+      "ruffled tiers":["층층 러플","러플을 층층이 단 디자인"],
+      "distressed rips":["디스트로이드","일부러 찢고 해지게 만든 디자인"],
+      "chain straps":["체인 스트랩","어깨끈을 체인으로 만든 디자인"],
+      "buckle straps":["버클 스트랩","버클로 조이는 끈 장식"],
+      "beaded embellishment":["비즈 장식","작은 구슬을 박아 꾸민 장식"],
+      "feather trim":["깃털 트림","가장자리에 깃털을 단 장식"],
+      "rolled-up sleeves":["걷은 소매","소매를 팔꿈치까지 접어 올린 모양"],
+      "top button undone":["단추 하나 풀기","셔츠 맨 위 단추를 푼 모양"],
+      "wrap closure":["여밈 디테일","앞판을 감싸 겹쳐 여미는 방식"],
+      "layered hem":["레이어드 밑단","밑단을 여러 겹 겹친 디자인"],
+      "drawstring waist":["끈 허리","허리를 끈으로 조이는 디자인"],
+      "side vents":["옆트임","재킷이나 셔츠 옆 아래를 살짝 튼 부분"],
+      "small decorative mini hat":["미니햇","머리에 비스듬히 얹는 작은 장식 모자"],
+      "decorative head chain":["헤드 체인","이마와 머리에 걸치는 장식 체인"],
+      "decorative metal shoe buckles":["슈즈 버클","구두에 다는 금속 버클 장식"],
+      "heart-shaped bag":["하트 가방","하트 모양의 작은 가방"],
+      "full-body fashion shot, head-to-toe framing, both shoes fully visible":["전신 패션 샷","머리부터 신발까지 한 화면에 다 보이는 구도"],
+      "full-length standing outfit view, feet and footwear clearly in frame":["전신 스탠딩","서 있는 전신, 발과 신발까지 보이는 구도"],
+      "straight-on full-body view, entire outfit and shoes visible":["정면 전신","정면에서 본 전신 구도"],
+      "three-quarter distance full-length composition, shoes included":["거리 둔 전신","살짝 떨어져서 신발까지 담은 구도"],
+      "editorial head-to-toe outfit photograph, footwear unobstructed":["화보 전신","잡지 화보처럼 머리부터 발끝까지 담은 사진"],
+      "full figure centered in frame, both feet and shoes visible":["가운데 전신","인물을 화면 가운데 두고 발까지 담은 구도"],
+      "standing full-body catalog view, complete footwear visible":["카탈로그 전신","쇼핑몰 사진처럼 서서 찍은 전신"],
+      "long shot fashion composition, head and shoes fully inside frame":["롱샷 전신","멀리서 머리와 신발까지 다 담은 구도"],
+      "full-length outfit composition with clear view of the shoes":["신발 보이는 전신","신발이 또렷하게 보이는 전신 구도"],
+      "head-to-toe street style photograph, footwear in clear view":["스트리트 전신","길거리 스냅처럼 찍은 전신 사진"],
+      "full-body mirror selfie, entire outfit and shoes visible":["거울 셀카","전신 거울 앞에서 찍은 셀카"],
+      "full-body walking shot, mid-stride, shoes in frame":["걷는 전신","걸어가는 순간을 신발까지 담은 구도"],
+      "full-body seated pose, legs and shoes fully visible":["앉은 전신","앉아서 다리와 신발까지 보이는 구도"],
+      "full-body three-quarter turn, head-to-toe framing":["3/4 돌아선 전신","살짝 비스듬히 돌아선 전신 구도"],
+      "full-body back view, outfit and shoes visible from behind":["뒷모습 전신","뒤에서 본 전신 구도"]
+    };
     // ===== 옷 용어 설명 (영어 키워드 → [한국어 용어, 설명]) =====
     const PT_OUTFIT_GLOSSARY = {
       "balletcore":["발레코어","발레복에서 따온 랩 니트·리본·플랫 슈즈 중심의 여리여리한 스타일"],
@@ -5612,12 +5915,210 @@ function startPromptToolbox() {
       "twinset":["트윈 세트","같은 니트로 된 가디건과 상의 세트"]
     };
     function ptOutfitGlossaryFor(en){
-      const text = String(en || '').toLowerCase();
-      const hits = Object.keys(PT_OUTFIT_GLOSSARY).filter(key => text.includes(key)).sort((a, b) => b.length - a.length);
-      const picked = [];
-      hits.forEach(key => { if (picked.length < 2 && !picked.some(item => item.includes(key) || key.includes(item)) && !picked.some(item => PT_OUTFIT_GLOSSARY[item][0] === PT_OUTFIT_GLOSSARY[key][0])) picked.push(key); });
-      return picked.map(key => PT_OUTFIT_GLOSSARY[key]);
+      if (PT_OUTFIT_DESC[en]) return [[PT_OUTFIT_DESC[en][0], PT_OUTFIT_DESC[en][1]]];
+      const full = ' ' + String(en || '').toLowerCase() + ' ';
+      const head = ' ' + full.trim().split(/\s+(?:paired with|with|over|and)\s+/)[0] + ' ';
+      const esc = key => key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const find = text => {
+        let best = null;
+        Object.keys(PT_OUTFIT_GLOSSARY).forEach(key => {
+          const m = new RegExp(`(?:^|[^a-z])(${esc(key)}(?:s|es)?)(?=[^a-z]|$)`).exec(text);
+          if (!m) return;
+          const end = m.index + m[0].length;
+          if (!best || end > best.end || (end === best.end && key.length > best.key.length)) best = { key, end };
+        });
+        return best ? [PT_OUTFIT_GLOSSARY[best.key]] : [];
+      };
+      const hit = find(head);
+      return hit.length ? hit : find(full);
     }
+    Object.assign(PT_OUTFIT_GLOSSARY, {
+      "beanie":["비니","머리에 딱 맞게 쓰는 니트 모자"],
+      "baseball cap":["야구모자","앞챙이 둥글게 나온 기본 캡"],
+      "ball cap":["볼캡","앞챙이 둥근 기본 캡"],
+      "cotton cap":["코튼 캡","면으로 된 부드러운 챙 모자"],
+      "cowboy hat":["카우보이 모자","챙이 넓고 양옆이 말려 올라간 서부 모자"],
+      "straw sun hat":["밀짚모자","밀짚으로 엮은 챙 넓은 여름 모자"],
+      "felt hat":["펠트 모자","양모를 눌러 만든 챙 있는 모자"],
+      "top hat":["실크햇","윗부분이 높고 원통형인 예장 모자"],
+      "peaked cap":["정모","앞챙이 짧고 윗면이 넓은 제복 모자"],
+      "headband":["머리띠","머리 위에 둘러 고정하는 띠"],
+      "hairband":["헤어밴드","머리 위에 두르는 얇은 띠"],
+      "hair bow":["헤어 리본","머리에 다는 큰 리본"],
+      "hair ribbon":["머리 리본","머리를 묶거나 장식하는 리본"],
+      "hair clip":["헤어핀","머리를 집어 고정하는 핀"],
+      "barrette":["바레트","똑딱이로 고정하는 납작한 머리핀"],
+      "hairpin":["머리핀","머리에 꽂는 장식 핀"],
+      "hair comb":["장식 빗","머리에 꽂는 빗 모양 장식"],
+      "headscarf":["헤어 스카프","머리를 감싸 묶는 스카프"],
+      "headwrap":["헤드랩","머리를 둘러 감싸는 천"],
+      "headpiece":["머리 장식","머리에 얹는 장식"],
+      "face veil":["얼굴 베일","얼굴 앞으로 늘어뜨리는 얇은 망사"],
+      "tiara":["티아라","보석이 박힌 작은 왕관 모양 머리 장식"],
+      "flower crown":["화관","꽃을 엮어 머리에 얹는 관"],
+      "hood":["후드","머리를 덮는 모자형 깃"],
+      "bandana":["반다나","무늬 있는 정사각 면 스카프"],
+      "earmuffs":["귀마개","귀를 덮는 털 달린 방한 소품"],
+      "maid headdress":["메이드 머리장식","레이스 달린 하얀 머리띠"],
+      "headphones":["헤드폰","귀를 덮는 큰 이어폰"],
+      "earphones":["이어폰","귀에 꽂는 작은 이어폰"],
+      "ponytail":["꽁지머리","뒤로 짧게 묶은 머리"],
+      "no headwear":["모자 없음","머리에 아무것도 쓰지 않은 깔끔한 머리 모양"],
+      "earrings":["귀걸이","귀에 다는 장신구"],
+      "earring stud":["스터드 귀걸이","귓불에 딱 붙는 작은 귀걸이"],
+      "necklace":["목걸이","목에 거는 장신구"],
+      "pendant":["펜던트","목걸이 끝에 매다는 장식"],
+      "brooch":["브로치","옷에 꽂는 장식 핀"],
+      "bracelet":["팔찌","손목에 차는 장신구"],
+      "rings":["반지","손가락에 끼는 장신구"],
+      "jewelry":["장신구","귀걸이·목걸이 같은 액세서리"],
+      "gloves":["장갑","손을 감싸는 소품"],
+      "wrist ribbons":["손목 리본","손목에 묶는 리본 장식"],
+      "wrist cuffs":["손목 커프","손목에 두르는 장식 띠"],
+      "waist chain":["허리 체인","허리에 늘어뜨리는 장식 체인"],
+      "belt":["벨트","허리를 두르는 띠"],
+      "pocket watch":["회중시계","줄에 매달아 주머니에 넣는 시계"],
+      "watch":["손목시계","손목에 차는 시계"],
+      "handbag":["핸드백","손에 드는 가방"],
+      "scarf":["스카프","목에 두르는 천"],
+      "necktie":["넥타이","셔츠 깃 아래 매는 긴 띠"],
+      "bow tie":["나비넥타이","리본 모양으로 매는 짧은 넥타이"],
+      "tie clip":["넥타이핀","넥타이를 셔츠에 고정하는 집게"],
+      "sunglasses":["선글라스","햇빛을 가리는 색 안경"],
+      "glasses":["안경","시력용이나 멋내기용 안경"],
+      "anklet":["발찌","발목에 차는 장신구"],
+      "ankle cuffs":["발목 커프","발목에 두르는 장식 띠"],
+      "ankle ties":["발목 리본","발목에 묶는 리본"],
+      "shoe clips":["슈즈 클립","구두 앞에 끼우는 장식"],
+      "shoe bows":["슈즈 리본","구두 앞에 다는 리본"],
+      "shoe chain":["슈즈 체인","신발에 거는 장식 체인"],
+      "shoe charms":["슈즈 참","신발에 다는 작은 장식"],
+      "keychain":["키링","가방에 거는 열쇠고리 장식"],
+      "belt pouch":["벨트 파우치","벨트에 끼우는 작은 주머니"],
+      "phone strap":["폰 스트랩","휴대폰에 거는 줄 장식"],
+      "accessory set":["액세서리 세트","같은 느낌으로 맞춘 장신구 묶음"],
+      "hair ornament":["머리 장식","머리에 꽂는 장식"],
+      "tights":["타이츠","발끝부터 허리까지 감싸는 얇은 스타킹"],
+      "pantyhose":["팬티스타킹","발끝부터 허리까지 오는 얇은 스타킹"],
+      "stockings":["스타킹","다리를 감싸는 얇은 양말"],
+      "knee socks":["니삭스","무릎 아래까지 오는 긴 양말"],
+      "knee-high socks":["니삭스","무릎 아래까지 오는 긴 양말"],
+      "ankle socks":["발목 양말","발목까지 오는 짧은 양말"],
+      "sport socks":["스포츠 양말","줄무늬가 들어간 도톰한 운동 양말"],
+      "dress socks":["정장 양말","얇고 매끈한 정장용 양말"],
+      "socks":["양말","발에 신는 기본 양말"],
+      "bare legs":["맨다리","스타킹이나 양말 없이 드러낸 다리"],
+      "leggings":["레깅스","다리에 딱 붙는 신축성 바지"],
+      "heels":["하이힐","굽이 높은 구두"],
+      "heeled sandals":["굽 샌들","굽이 있는 샌들"],
+      "sandals":["샌들","발등이 트인 여름 신발"],
+      "ankle boots":["앵클부츠","발목까지 오는 부츠"],
+      "sock boots":["삭스 부츠","양말처럼 발목에 붙는 부츠"],
+      "knee-high":["니하이 부츠","무릎 아래까지 오는 긴 부츠"],
+      "riding boots":["승마 부츠","무릎 아래까지 오는 매끈한 가죽 부츠"],
+      "western":["웨스턴","미국 서부 카우보이풍"],
+      "boots":["부츠","발목 이상을 덮는 신발"],
+      "sneakers":["스니커즈","고무창 운동화"],
+      "trainers":["트레이너","가벼운 운동화"],
+      "low-tops":["로우탑","발목이 드러나는 낮은 운동화"],
+      "skate shoes":["스케이트화","밑창이 넓고 납작한 운동화"],
+      "flats":["플랫 슈즈","굽 없는 납작한 구두"],
+      "boat shoes":["보트 슈즈","가죽 끈이 둘러진 납작한 캐주얼 구두"],
+      "slippers":["슬리퍼","굽 없이 발을 넣는 실내화"],
+      "traditional shoes":["전통 신발","자수를 놓은 동양풍 신발"],
+      "shoulder bag":["숄더백","어깨에 메는 가방"],
+      "top-handle":["탑핸들백","위쪽 손잡이를 손으로 드는 가방"],
+      "chain bag":["체인백","체인 끈이 달린 가방"],
+      "chain-strap bag":["체인백","체인 끈이 달린 가방"],
+      "mini bag":["미니백","손바닥만 한 작은 가방"],
+      "pouch bag":["파우치백","끈으로 입구를 조이는 주머니 가방"],
+      "backpack":["백팩","두 어깨에 메는 가방"],
+      "rucksack":["백팩","두 어깨에 메는 가방"],
+      "slouch bag":["슬라우치백","힘없이 늘어지는 큰 가방"],
+      "straw bag":["라탄백","짚이나 라탄을 엮은 여름 가방"],
+      "portfolio":["서류철 가방","서류를 끼우는 납작한 가방"],
+      "gym bag":["운동 가방","운동복을 넣는 넉넉한 가방"],
+      "laptop sleeve":["노트북 파우치","노트북을 넣는 납작한 가방"],
+      "bag charm":["백참","가방에 다는 인형 장식"],
+      "blazer":["블레이저","단정한 테일러드 재킷"],
+      "coat":["코트","무릎 근처까지 오는 겉옷"],
+      "leather jacket":["가죽 재킷","가죽으로 만든 짧은 재킷"],
+      "biker jacket":["바이커 재킷","지퍼가 비스듬한 가죽 라이더 재킷"],
+      "rider jacket":["라이더 재킷","지퍼가 비스듬한 가죽 재킷"],
+      "cardigan":["가디건","앞을 단추로 여미는 니트 겉옷"],
+      "denim jacket":["데님 재킷","청 원단 재킷"],
+      "shirt jacket":["셔츠 재킷","셔츠처럼 생긴 두꺼운 재킷"],
+      "suede jacket":["스웨이드 재킷","보송한 가죽 재킷"],
+      "fur":["퍼","털이 달린 소재"],
+      "shawl":["숄","어깨에 두르는 넓은 천"],
+      "outer layer":["겉옷 없음","겉옷 없이 깔끔한 실루엣"],
+      "quilted":["퀼팅","솜을 넣고 박음질로 누빈 소재"],
+      "puffer":["패딩","솜이나 털을 넣어 부풀린 겉옷"],
+      "padded coat":["롱패딩","무릎까지 오는 긴 패딩"],
+      "padding jacket":["숏 패딩","짧은 패딩 점퍼"],
+      "zip-up":["집업","앞을 지퍼로 여미는 상의"],
+      "track jacket":["트랙 재킷","운동복 지퍼 점퍼"],
+      "raincoat":["레인코트","비옷"],
+      "field jacket":["필드 재킷","주머니가 많은 군용 재킷"],
+      "work jacket":["워크 재킷","튼튼한 작업복 재킷"],
+      "sport coat":["스포츠 코트","캐주얼하게 입는 테일러드 재킷"],
+      "liner jacket":["라이너 재킷","코트 안감처럼 얇게 누빈 재킷"],
+      "sherpa":["보아","양털처럼 뽀글뽀글한 원단"],
+      "trench":["트렌치","허리 벨트가 있는 면 레인코트 스타일"],
+      "satin":["새틴","윤기 나는 매끈한 원단"],
+      "velvet":["벨벳","털이 짧게 서 있어 부드럽고 윤기 나는 원단"],
+      "lace":["레이스","구멍 무늬를 짠 비치는 장식 원단"],
+      "leather":["가죽","동물 가죽 소재"],
+      "cotton":["면","부드럽고 숨 쉬는 기본 원단"],
+      "cashmere":["캐시미어","아주 부드럽고 따뜻한 고급 양모"],
+      "poplin":["포플린","얇고 빳빳한 셔츠 원단"],
+      "denim":["데님","청바지 원단"],
+      "ribbed":["골지","세로 골이 진 신축성 니트"],
+      "suede":["스웨이드","보송보송한 가죽"],
+      "metallic":["메탈릭","금속처럼 번쩍이는 소재"],
+      "linen":["린넨","시원하고 구김 가는 마 원단"],
+      "patent leather":["에나멜 가죽","반짝이는 코팅 가죽"],
+      "gabardine":["개버딘","촘촘하게 짠 단단한 모직"],
+      "jersey":["저지","티셔츠처럼 늘어나는 니트 원단"],
+      "wool":["울","양털로 만든 따뜻한 원단"],
+      "mesh":["메시","그물처럼 구멍 난 원단"],
+      "coated fabric":["코팅 원단","가죽처럼 코팅한 원단"],
+      "nylon":["나일론","가볍고 바스락거리는 합성 원단"],
+      "vinyl":["비닐 소재","번들거리는 플라스틱 원단"],
+      "fleece":["플리스","보풀이 부드러운 따뜻한 합성 원단"],
+      "polka dot":["도트","물방울무늬"],
+      "polka-dot":["도트","물방울무늬"],
+      "floral print":["꽃무늬","꽃 그림이 프린트된 원단"],
+      "leopard":["레오파드","표범 무늬"],
+      "dress":["원피스","위아래가 붙은 한 벌 옷"],
+      "gown":["드레스","발목까지 오는 긴 예복 원피스"],
+      "suit":["정장","재킷과 바지를 같은 원단으로 맞춘 옷"],
+      "uniform":["제복","직업이나 학교에서 정해 입는 옷"],
+      "hoodie":["후디","모자가 달린 맨투맨"],
+      "sweatshirt":["맨투맨","목이 둥근 기모 상의"],
+      "sweater":["스웨터","두툼한 니트 상의"],
+      "turtleneck":["터틀넥","목을 감싸 올라오는 상의"],
+      "tee":["티셔츠","면으로 된 기본 반팔 상의"],
+      "t-shirt":["티셔츠","면으로 된 기본 반팔 상의"],
+      "shirt":["셔츠","깃과 단추가 있는 상의"],
+      "blouse":["블라우스","부드러운 원단의 여성 셔츠"],
+      "jeans":["청바지","데님으로 만든 바지"],
+      "trousers":["바지","긴 정장·캐주얼 바지"],
+      "pants":["바지","긴 바지"],
+      "slacks":["슬랙스","단정한 정장 바지"],
+      "shorts":["반바지","무릎 위 짧은 바지"],
+      "mini skirt":["미니스커트","허벅지까지 오는 짧은 치마"],
+      "skirt":["치마","허리부터 내려오는 하의"],
+      "vest":["조끼","소매 없는 겉옷"],
+      "tunic":["튜닉","엉덩이를 덮는 긴 상의"],
+      "jogger":["조거 팬츠","발목을 시보리로 오므린 운동복 바지"],
+      "sweatpants":["트레이닝 바지","기모 면 운동복 바지"],
+      "pajama":["잠옷","잘 때 입는 편한 옷"],
+      "knit":["니트","실로 짠 부드러운 옷"],
+      "chainmail":["사슬 갑옷","쇠고리를 엮어 만든 갑옷"],
+      "epaulette":["견장","어깨에 다는 제복 장식"],
+      "medals":["훈장","제복 가슴에 다는 메달"]
+    });
     const PT_OUTFIT_META = {"classic elegance":["u",["classic","formal","minimal"]],"quiet luxury fashion":["u",["classic","formal","minimal"]],"modern minimalism":["u",["academia","casual","classic","minimal","resort","romantic","street"]],"romantic vintage fashion":["u",["fantasy","formal","gothic","romantic","traditional","vintage"]],"gothic lolita fashion":["f",["fantasy","formal","gothic","romantic","street","traditional","vintage"]],"classic lolita fashion":["f",["fantasy","formal","gothic","romantic","traditional","vintage"]],"streetwear aesthetic":["u",["casual","gothic","minimal","sporty","street"]],"preppy fashion":["u",["academia","casual","classic","minimal","uniform","vintage"]],"dark academia fashion":["u",["academia","casual","classic","minimal","uniform","vintage"]],"cottagecore fashion":["u",["academia","casual","resort","romantic","vintage"]],"bohemian fashion":["u",["academia","casual","resort","romantic","vintage"]],"punk fashion":["u",["fantasy","gothic","street","vintage"]],"cyberpunk fashion":["u",["fantasy","gothic","minimal","outdoor","sporty","street","vintage"]],"steampunk fashion":["u",["fantasy","formal","gothic","romantic","street","traditional","vintage"]],"Victorian fashion":["u",["fantasy","formal","gothic","romantic","traditional","vintage"]],"baroque-inspired fashion":["u",["fantasy","formal","gothic","romantic","traditional","vintage"]],"hanbok-inspired fashion":["u",["classic","eastern","minimal","romantic","traditional"]],"kimono-inspired fashion":["u",["classic","eastern","minimal","romantic","traditional"]],"modern traditional fusion":["u",["classic","eastern","minimal","romantic","traditional"]],"fantasy couture":["u",["fantasy","formal","gothic","romantic","traditional","vintage"]],"celestial fantasy fashion":["u",["fantasy","formal","gothic","romantic","traditional","vintage"]],"military-inspired tailoring":["u",["classic","fantasy","formal","traditional","uniform"]],"resort wear":["u",["casual","minimal","resort","romantic"]],"romantic bridal fashion":["f",["fantasy","formal","gothic","romantic","traditional","vintage"]],"sporty casual fashion":["u",["casual","minimal","outdoor","sporty","street"]],"y2k fashion":["u",["casual","gothic","minimal","sporty","street"]],"business formal fashion":["u",["classic","formal","minimal"]],"Pinterest-inspired casual fashion":["u",["academia","casual","classic","minimal","resort","romantic","street"]],"French girl style":["f",["academia","casual","classic","minimal","resort","romantic","street"]],"old money aesthetic":["u",["academia","casual","classic","minimal","uniform","vintage"]],"coquette aesthetic":["f",["academia","casual","resort","romantic","vintage"]],"balletcore fashion":["f",["academia","casual","resort","romantic","vintage"]],"clean girl aesthetic":["f",["academia","casual","classic","minimal","resort","romantic","street"]],"office siren aesthetic":["f",["classic","formal","minimal"]],"Scandinavian minimalism":["u",["academia","casual","classic","minimal","resort","romantic","street"]],"downtown girl aesthetic":["f",["casual","gothic","minimal","sporty","street"]],"soft girl fashion":["f",["academia","casual","resort","romantic","vintage"]],"indie sleaze fashion":["u",["casual","gothic","minimal","sporty","street"]],"mob wife aesthetic":["f",["classic","formal","gothic","minimal"]],"coastal grandmother style":["f",["casual","minimal","resort","romantic"]],"gorpcore fashion":["u",["casual","minimal","outdoor","sporty","street"]],"normcore fashion":["u",["academia","casual","classic","minimal","resort","romantic","street"]],"model-off-duty style":["f",["academia","casual","classic","minimal","resort","romantic","street"]],"romantic academia fashion":["u",["academia","casual","classic","minimal","resort","romantic","uniform","vintage"]],"sporty chic fashion":["u",["casual","minimal","outdoor","sporty","street"]],"city girl street style":["f",["academia","casual","classic","gothic","minimal","resort","romantic","sporty","street"]],"90s minimal fashion":["u",["academia","casual","classic","minimal","resort","romantic","street","vintage"]],"preppy casual outfit":["u",["academia","casual","classic","minimal","uniform","vintage"]],"balletcore":["f",["academia","casual","resort","romantic","vintage"]],"old money preppy":["u",["academia","casual","classic","minimal","uniform","vintage"]],"clean girl minimal":["f",["academia","casual","classic","minimal","resort","romantic","street"]],"mob wife glamour":["f",["classic","formal","gothic","minimal"]],"office siren":["f",["classic","formal","minimal"]],"gorpcore outdoor":["u",["casual","minimal","outdoor","sporty","street"]],"blokecore sporty":["m",["casual","minimal","outdoor","sporty","street"]],"indie sleaze":["u",["casual","gothic","minimal","sporty","street"]],"grunge revival":["u",["casual","gothic","minimal","sporty","street"]],"boho chic":["u",["academia","casual","resort","romantic","vintage"]],"french girl chic":["f",["academia","casual","classic","minimal","resort","romantic","street"]],"scandinavian minimal":["u",["academia","casual","classic","minimal","resort","romantic","street"]],"korean street casual":["u",["academia","casual","classic","gothic","minimal","resort","romantic","sporty","street"]],"japanese city boy":["m",["academia","casual","classic","minimal","resort","romantic","street"]],"mori girl natural":["f",["academia","casual","resort","romantic","vintage"]],"lolita fashion":["f",["fantasy","formal","gothic","romantic","traditional","vintage"]],"gothic lolita":["f",["fantasy","formal","gothic","romantic","street","traditional","vintage"]],"visual kei":["u",["fantasy","gothic","street","vintage"]],"harajuku decora":["f",["casual","gothic","minimal","sporty","street"]],"dark academia tailoring":["u",["academia","casual","classic","minimal","uniform","vintage"]],"light academia":["u",["academia","casual","classic","minimal","uniform","vintage"]],"cyberpunk techwear":["u",["fantasy","gothic","minimal","outdoor","sporty","street","vintage"]],"military utility":["u",["casual","classic","outdoor","street","vintage"]],"western cowboy":["u",["casual","classic","street","vintage"]],"1950s retro pin-up":["f",["casual","classic","street","vintage"]],"1970s disco":["u",["casual","classic","street","vintage"]],"1990s minimal":["u",["academia","casual","classic","minimal","resort","romantic","street","vintage"]],"Y2K pop":["u",["casual","gothic","minimal","sporty","street"]],"avant-garde deconstructed":["u",["casual","classic","minimal"]],"resort vacation":["u",["casual","minimal","resort","romantic"]],"tennis club":["u",["academia","casual","classic","minimal","outdoor","sporty","street","uniform","vintage"]],"menswear tailoring":["m",["classic","formal","minimal"]],"dandy gentleman":["m",["classic","formal","minimal"]],"ivy league prep":["u",["academia","casual","classic","minimal","uniform","vintage"]],"minimal menswear":["m",["academia","casual","classic","formal","minimal","resort","romantic","street"]],"amekaji workwear":["m",["casual","classic","outdoor","street","vintage"]],"streetwear oversized":["u",["casual","gothic","minimal","sporty","street"]],"techwear utility":["u",["casual","classic","gothic","minimal","outdoor","sporty","street","vintage"]],"skater casual":["u",["casual","gothic","minimal","sporty","street"]],"rocker leather":["u",["fantasy","gothic","street","vintage"]],"korean boyfriend look":["m",["academia","casual","classic","minimal","resort","romantic","street"]],"japanese layered menswear":["m",["casual","classic","eastern","minimal","outdoor"]],"sportswear athleisure":["u",["casual","minimal","outdoor","sporty","street"]],"vintage 1920s gentleman":["m",["casual","classic","formal","minimal","street","vintage"]],"military officer style":["m",["classic","fantasy","formal","traditional","uniform"]],"prince-like formal":["m",["classic","fantasy","formal","traditional","uniform"]],"butler formal":["m",["classic","fantasy","formal","traditional","uniform"]],"pinterest menswear daily look":["m",["academia","casual","classic","minimal","resort","romantic","street"]],"soft boy casual":["m",["academia","casual","classic","minimal","resort","romantic","street"]],"clean fit menswear":["m",["academia","casual","classic","minimal","resort","romantic","street"]],"city boy relaxed":["m",["academia","casual","classic","minimal","resort","romantic","street"]],"normcore":["u",["academia","casual","classic","minimal","resort","romantic","street"]],"modern oriental menswear":["m",["casual","classic","eastern","minimal","outdoor"]],"modern hanbok casual":["u",["casual","classic","eastern","minimal","outdoor"]],"chinese-style modern casual":["u",["casual","classic","eastern","minimal","outdoor"]],"japanese workwear casual":["u",["casual","classic","eastern","minimal","outdoor","street","vintage"]],"layered knit casual":["u",["academia","casual","classic","minimal","resort","romantic","street"]],"campus casual":["u",["academia","casual","classic","minimal","resort","romantic","street"]],"cozy homewear":["u",["casual","home","minimal"]],"tailored blazer with a fitted pencil skirt":["f",["academia","classic"]],"silk blouse paired with a pleated mini skirt":["f",["academia"]],"off-shoulder corset top with a layered skirt":["f",["casual","gothic","romantic"]],"one-piece velvet mini dress":["f",["formal","romantic","vintage"]],"structured waistcoat with tailored shorts":["u",["casual","classic","formal","minimal"]],"cropped cardigan with a satin skirt":["f",["academia","casual","romantic"]],"oversized shirt with tailored shorts":["u",["casual","classic","street"]],"high-neck blouse with an A-line skirt":["f",["academia","classic","romantic","vintage"]],"fitted jumpsuit with a defined waist":["u",["classic","minimal","street"]],"asymmetrical wrap dress":["f",["classic","minimal","romantic"]],"kimono-inspired robe dress":["f",["eastern","traditional"]],"two-piece embroidered matching set":["u",["classic","eastern","romantic"]],"corset bodice with wide-leg trousers":["f",["classic","gothic","romantic"]],"puff-sleeve blouse with a suspender skirt":["f",["romantic","vintage"]],"cropped jacket with high-waisted trousers":["f",["classic"]],"ruffled blouse with tailored bloomers":["f",["classic","fantasy","romantic","vintage"]],"long-sleeved mini dress":["f",["casual","classic","minimal"]],"sleeveless midi dress":["f",["casual","classic","minimal","resort"]],"tailored vest with wide-leg pants":["u",["classic"]],"structured coat dress":["f",["classic","minimal"]],"satin camisole with tailored trousers":["f",["classic","romantic"]],"knit polo with a pleated skirt":["f",["academia","casual"]],"layered tunic with slim trousers":["u",["casual","classic"]],"ruffled short dress with a fitted waist":["f",["romantic"]],"matching hoodie and relaxed jogger set":["u",["casual"]],"ribbed tank top with low-rise wide-leg jeans":["u",["casual"]],"fitted baby tee with denim mini skirt":["f",["casual"]],"striped knit sweater with tailored shorts":["u",["casual","classic"]],"off-shoulder knit top with dark denim jeans":["f",["casual","gothic"]],"lace-trim camisole with relaxed linen trousers":["f",["classic","resort","romantic"]],"cropped zip-up hoodie with pleated mini skirt":["f",["academia","casual","sporty"]],"leather jacket with a simple fitted top and straight jeans":["u",["casual","gothic","minimal"]],"oversized button-up shirt with biker shorts":["u",["casual","classic","street"]],"scoop-neck top with a long denim skirt":["f",["casual"]],"sleeveless knit top with tailored bermuda shorts":["u",["casual","classic","resort"]],"fitted cardigan with a lace-trim slip skirt":["f",["academia","casual","romantic"]],"halter-neck top with wide-leg tailored trousers":["f",["classic"]],"polo shirt with a tennis pleated mini skirt":["f",["academia","casual","classic","sporty"]],"cropped tweed jacket with matching mini skirt":["f",["academia","classic"]],"long-sleeved fitted top with cargo mini skirt":["f",["casual","street"]],"button-front knit top with straight-leg jeans":["u",["casual"]],"oversized sweater vest with crisp white shirt and shorts":["u",["academia","casual","classic","minimal","street"]],"strapless top with relaxed wide-leg trousers":["f",["classic"]],"denim shirt with matching denim mini skirt":["f",["casual","classic"]],"fitted turtleneck with a wool mini skirt":["f",["academia","classic"]],"soft cardigan layered over a simple slip dress":["f",["academia","casual","minimal","romantic"]],"graphic tee with cargo pants and a statement belt":["u",["casual","street"]],"ruffled blouse with dark straight-leg jeans":["f",["casual","gothic","romantic"]],"matching knit top and mini skirt set":["f",["casual"]],"boxy cropped tee with parachute pants":["f",["casual","street"]],"silk scarf top with high-waisted tailored pants":["u",["classic"]],"fitted zip-up track jacket with track pants":["u",["casual","sporty","street"]],"oversized hoodie with bike shorts":["u",["casual","sporty","street"]],"cropped cardigan with a midi slip skirt":["f",["academia","casual","romantic"]],"white button-down shirt with straight-leg jeans":["u",["casual","classic"]],"fitted turtleneck with wide-leg trousers":["u",["classic"]],"knit vest over a collared shirt with pleated trousers":["u",["academia","casual","classic"]],"sailor collar blouse with a pleated skirt":["f",["academia","uniform"]],"puff-sleeve mini dress":["f",["romantic"]],"linen shirt dress with a belt":["f",["classic","resort"]],"satin slip dress layered over a white tee":["f",["casual","romantic"]],"corset bodice with a tulle skirt":["f",["fantasy","gothic","romantic"]],"halter neck maxi dress":["f",["formal","resort","romantic"]],"one-shoulder evening gown":["f",["fantasy","formal"]],"velvet suit with a silk camisole":["f",["formal","romantic"]],"double-breasted suit with a turtleneck":["u",["classic","formal"]],"three-piece suit with a pocket square":["m",["formal"]],"track jacket with matching track pants":["u",["casual","sporty","street"]],"cargo pants with a cropped tank top":["f",["casual","street"]],"denim overalls with a striped tee":["u",["casual"]],"tennis skirt with a polo shirt":["f",["casual","classic","sporty"]],"matching knit set":["u",["casual"]],"sheer blouse with a tailored mini skirt":["f",["classic"]],"off-shoulder sweater with leather pants":["f",["casual","gothic"]],"hanbok-inspired wrap top with a full skirt":["f",["eastern","traditional"]],"qipao-inspired midi dress":["f",["eastern","traditional"]],"kimono-sleeve wrap dress":["f",["eastern"]],"school uniform blazer set":["u",["academia","classic","uniform"]],"butler-style tailcoat uniform":["m",["formal","uniform"]],"maid-inspired apron dress":["f",["uniform"]],"pajama set in silk":["u",["home"]],"oversized shirt worn as a dress":["f",["classic","street"]],"slim-fit navy suit with a white dress shirt":["u",["classic","formal"]],"charcoal three-piece suit with a waistcoat":["m",["classic","formal"]],"black tuxedo with a bow tie":["u",["formal","romantic"]],"white dress shirt with rolled sleeves and slacks":["f",["classic"]],"open-collar shirt with pleated trousers":["u",["academia","classic"]],"oxford button-down with chinos":["u",["academia","casual","classic"]],"knit polo with wide trousers":["u",["casual","classic"]],"turtleneck sweater with tailored trousers":["u",["casual","classic"]],"crew-neck sweater over a collared shirt":["u",["casual","classic"]],"oversized hoodie with cargo pants":["u",["casual","street"]],"graphic tee with relaxed jeans":["u",["casual","street"]],"plain white tee with black slacks":["u",["casual","classic","minimal"]],"henley shirt with work pants":["m",["casual","classic","outdoor"]],"flannel shirt over a tee with denim":["u",["casual","classic"]],"sweatshirt with track pants":["u",["casual","classic","sporty","street"]],"linen shirt with linen shorts":["u",["casual","classic","resort"]],"hawaiian shirt with shorts":["m",["casual","classic","resort"]],"boys' school uniform with blazer and tie":["m",["academia","classic","formal","uniform"]],"gakuran school uniform":["m",["academia","uniform"]],"military dress uniform with medals":["u",["uniform"]],"police uniform":["m",["uniform"]],"doctor's white coat over scrubs":["u",["classic","uniform"]],"chef's whites":["m",["uniform"]],"bartender vest and shirt":["m",["classic","uniform"]],"butler tailcoat with white gloves":["m",["formal","uniform"]],"prince's military-style coat with epaulettes":["m",["classic","fantasy","uniform"]],"knight's tunic over chainmail":["m",["fantasy","gothic","traditional"]],"traditional hanbok for men":["m",["eastern","traditional"]],"changshan-inspired tunic":["m",["eastern","traditional"]],"kimono with hakama":["u",["eastern","traditional"]],"priest cassock":["m",["traditional","uniform"]],"basketball jersey with shorts":["m",["casual","sporty"]],"varsity sweater and pleated trousers":["u",["academia","casual","classic","sporty"]],"boxy shirt jacket with straight pants":["u",["classic"]],"oversized cardigan over a white tee with wide jeans":["u",["academia","casual","street"]],"half-zip knit with straight slacks":["u",["casual","classic"]],"striped long-sleeve tee with cream chinos":["u",["casual","classic"]],"oversized shirt over a tank top with wide slacks":["u",["classic","street"]],"knit vest over a white shirt with jeans":["u",["academia","casual","classic"]],"boxy t-shirt with nylon track pants":["u",["casual","classic","sporty","street"]],"zip-up hoodie with sweatpants":["u",["casual","home","sporty"]],"fleece pullover with cargo shorts":["u",["casual","home","outdoor","street"]],"rugby shirt with loose jeans":["m",["casual","classic","sporty"]],"denim shirt with black slacks":["u",["casual","classic"]],"mock-neck tee with pleated wide pants":["u",["academia","casual","classic"]],"cable knit sweater with corduroy pants":["u",["academia","casual"]],"short-sleeve open collar shirt with shorts":["u",["casual","classic"]],"layered tee and long-sleeve with baggy jeans":["u",["casual","street"]],"pajama shirt and pants set":["u",["classic","home"]],"mandarin collar shirt with wide trousers":["u",["classic","eastern"]],"modern tang jacket with straight pants":["m",["eastern"]],"linen wrap top with drawstring pants":["u",["eastern","resort"]],"hanbok-inspired jeogori jacket with slacks":["m",["classic","eastern"]],"samue workwear set":["m",["eastern","outdoor"]],"haori over a hoodie and jeans":["u",["casual","eastern"]],"chinese knot button jacket with jeans":["u",["casual","eastern"]],"dark academia knit and slacks for men":["m",["academia","casual","classic","gothic"]],"open-front tailored blazer":["u",["academia","classic"]],"cropped tweed jacket":["f",["academia","classic"]],"long wool coat worn open":["u",["academia","classic"]],"fitted leather jacket":["u",["gothic"]],"soft cashmere cardigan":["u",["academia","casual","classic"]],"short velvet bolero":["u",["formal","romantic"]],"structured waistcoat":["u",["classic","formal","minimal"]],"short cape jacket":["u",["fantasy"]],"sheer organza overlayer":["u",["romantic"]],"embroidered kimono jacket":["u",["eastern"]],"oversized denim jacket":["u",["casual","street"]],"double-breasted coat":["u",["classic"]],"cropped bomber jacket":["f",["street"]],"fur-trimmed short jacket":["u",["classic","formal","vintage"]],"draped shawl":["u",["classic","romantic"]],"detached puff sleeves":["u",["romantic"]],"lightweight trench coat":["u",["classic"]],"no additional outer layer, clean silhouette":["u",["minimal"]],"oversized suede jacket":["u",["street"]],"short shearling jacket":["u",["casual","outdoor","vintage"]],"worn-open striped knit cardigan":["u",["academia","casual"]],"boxy cropped leather blazer":["f",["academia","classic","gothic"]],"oversized varsity jacket":["u",["sporty","street"]],"relaxed denim shirt jacket":["u",["casual","classic"]],"longline tailored waistcoat":["u",["classic","formal"]],"soft wrap cardigan":["u",["academia","casual"]],"quilted short jacket":["u",["classic"]],"oversized wool blazer":["u",["academia","classic","street"]],"fitted zip-up track jacket":["u",["casual","sporty","street"]],"cropped trench jacket":["f",["classic"]],"oversized trench coat":["u",["classic","street"]],"cropped leather biker jacket":["f",["gothic","street"]],"shearling aviator jacket":["u",["casual","outdoor","street","vintage"]],"quilted puffer jacket":["u",["classic","romantic","street"]],"long padded coat":["u",["classic"]],"varsity letterman jacket":["u",["sporty"]],"denim trucker jacket":["u",["casual","street"]],"chore coat":["u",["classic","outdoor"]],"fleece zip-up":["u",["casual","home","outdoor","sporty"]],"oversized cardigan":["u",["academia","casual","street"]],"cape coat":["u",["classic","fantasy"]],"military field jacket":["u",["outdoor","uniform"]],"faux fur coat":["u",["classic"]],"raincoat with a hood":["u",["fantasy"]],"sheer organza overshirt":["u",["classic","romantic"]],"kimono-style haori":["u",["eastern"]],"cropped bolero":["f",["formal","romantic"]],"windbreaker":["u",["sporty","street"]],"tailcoat":["u",["formal","uniform"]],"duffle coat with toggles":["u",["classic"]],"single-breasted overcoat":["u",["classic","formal","minimal"]],"double-breasted peacoat":["u",["classic"]],"camel chesterfield coat":["u",["classic"]],"harrington jacket":["u",["casual","classic","vintage"]],"coach jacket":["u",["street"]],"MA-1 bomber jacket":["u",["street"]],"leather rider jacket":["u",["gothic"]],"suede trucker jacket":["u",["street"]],"work jacket with patch pockets":["u",["outdoor"]],"sport coat":["u",["classic"]],"mac coat":["u",["classic"]],"anorak":["u",["outdoor","sporty"]],"oversized knit cardigan":["u",["academia","casual","street"]],"quilted liner jacket":["u",["classic","outdoor"]],"corduroy jacket":["u",["academia","casual"]],"denim jacket with sherpa collar":["u",["casual"]],"light windbreaker":["u",["sporty","street"]],"balmacaan coat":["u",["classic"]],"short padding jacket":["u",["casual","outdoor","street"]],"haori jacket":["u",["eastern"]],"chinese mandarin collar jacket":["u",["eastern"]],"glossy satin":["u",["romantic"]],"black velvet":["u",["gothic"]],"fine floral lace":["f",["romantic"]],"translucent organza":["u",["romantic"]],"soft chiffon":["u",["romantic"]],"embroidered brocade":["u",["eastern","fantasy","formal"]],"textured tweed":["u",["academia","classic"]],"smooth leather":["u",["gothic"]],"matte cotton":["u",["casual"]],"soft cashmere knit":["u",["casual","classic"]],"crisp poplin":["u",["minimal"]],"washed denim":["u",["casual"]],"fine ribbed knit":["u",["casual"]],"iridescent jacquard":["u",["fantasy","formal"]],"layered tulle":["f",["casual","fantasy","romantic"]],"pleated georgette":["u",["academia"]],"suede fabric":["u",[]],"metallic woven fabric":["u",["formal","street"]],"silk charmeuse":["u",[]],"quilted fabric":["u",["classic"]],"linen blend":["u",["resort"]],"patent leather accents":["u",["gothic"]],"faux fur trim":["u",[]],"matte wool gabardine":["u",["academia","classic"]],"washed cotton jersey":["u",["casual","sporty"]],"brushed mohair knit":["u",["casual"]],"cashmere blend wool":["u",["academia","classic"]],"crinkled chiffon":["u",["romantic"]],"fine mesh fabric":["u",[]],"matte satin":["u",["romantic"]],"silk georgette":["u",[]],"soft suede":["u",[]],"distressed denim":["u",["casual"]],"heavyweight denim":["u",["casual"]],"ribbed cotton knit":["u",["casual"]],"boucle tweed":["u",["academia","classic"]],"sheer embroidered tulle":["f",["fantasy","romantic"]],"leather-effect coated fabric":["u",["gothic"]],"soft flannel":["u",["casual"]],"quilted nylon":["u",["classic"]],"corduroy":["u",["academia","casual"]],"tweed":["u",["academia","classic"]],"mohair knit":["u",["casual"]],"cable knit":["u",["casual"]],"crochet":["u",["resort"]],"linen":["u",["resort"]],"seersucker":["u",["resort"]],"organza":["u",["romantic"]],"tulle":["f",["fantasy","romantic"]],"chiffon":["u",["romantic"]],"sequins":["u",["formal"]],"patent leather":["u",["gothic"]],"suede":["u",[]],"vinyl":["u",["gothic","street"]],"metallic lamé":["u",["formal"]],"jacquard brocade":["u",["eastern","fantasy","formal"]],"mesh":["u",[]],"fleece":["u",["casual","home","outdoor"]],"gingham check":["u",["vintage"]],"houndstooth":["u",["vintage"]],"pinstripe":["u",["casual"]],"polka dot":["u",["vintage"]],"floral print":["u",["romantic"]],"leopard print":["u",[]],"tartan plaid":["u",["academia"]],"argyle pattern":["u",["academia","vintage"]],"ivory, champagne and warm beige palette":["u",[]],"black, ivory and silver palette":["u",[]],"charcoal gray and cool white palette":["u",[]],"navy and cream palette":["u",[]],"dusty rose and soft gray palette":["u",[]],"lavender and pearl white palette":["u",[]],"icy blue and silver palette":["u",[]],"powder blue and ivory palette":["u",[]],"burgundy and antique gold palette":["u",[]],"emerald and black palette":["u",[]],"chocolate brown and cream palette":["u",[]],"camel and warm ivory palette":["u",[]],"monochrome black palette":["u",[]],"white and pale gold palette":["u",[]],"forest green and muted brown palette":["u",[]],"red and charcoal palette":["u",[]],"pastel pink and butter yellow palette":["u",[]],"cobalt blue and black palette":["u",[]],"rust orange and dark brown palette":["u",[]],"iridescent blue, lavender and pearl palette":["u",[]],"heather gray and faded blue denim palette":["u",[]],"oatmeal beige, cream and espresso palette":["u",[]],"soft butter yellow and pale blue palette":["u",[]],"cherry red and washed black palette":["u",[]],"slate blue and stone gray palette":["u",[]],"powder pink and cocoa brown palette":["u",[]],"olive green and ecru palette":["u",[]],"burgundy, charcoal and silver palette":["u",[]],"butter cream and soft taupe palette":["u",[]],"washed black and vintage indigo palette":["u",[]],"pale mint and warm gray palette":["u",[]],"chocolate brown and dusty blue palette":["u",[]],"all-black monochrome":["u",[]],"all-white monochrome":["u",[]],"cream and chocolate brown":["u",[]],"navy and white nautical":["u",[]],"burgundy and gold":["u",[]],"forest green and camel":["u",[]],"baby pink and gray":["u",[]],"lavender and lilac":["u",[]],"butter yellow and sky blue":["u",[]],"mint and cream":["u",[]],"cherry red and black":["u",[]],"sage and oatmeal":["u",[]],"denim blue tones":["u",[]],"earth tones":["u",[]],"pastel rainbow":["f",[]],"neon accents on black":["u",[]],"silver and icy blue":["u",[]],"rust and olive":["u",[]],"charcoal and red accent":["u",[]],"beige tonal layering":["u",[]],"oversized satin ribbon bow":["f",["romantic","street"]],"delicate lace collar":["f",["romantic","vintage"]],"pearl button details":["u",["romantic"]],"embroidered floral motifs":["u",["romantic"]],"structured corset lacing":["f",["classic","gothic","minimal","romantic"]],"layered ruffle hem":["f",["casual","romantic"]],"asymmetrical draping":["u",[]],"scalloped lace trim":["f",["romantic"]],"contrast piping":["u",[]],"decorative metal buttons":["f",["street"]],"fine pleated panels":["u",["academia"]],"crystal embroidery":["u",["fantasy","formal","romantic"]],"floral appliques":["u",["romantic"]],"ribbon-tied cuffs":["u",["romantic"]],"beaded fringe details":["u",["romantic"]],"layered fabric panels":["u",["casual"]],"subtle cutwork embroidery":["u",[]],"decorative chain accents":["f",["gothic","street"]],"ruched waist detail":["u",[]],"double-layered collar":["u",["casual"]],"ornamental belt buckle":["u",["fantasy","vintage"]],"contrast lace inserts":["f",["romantic"]],"crystal button accents":["u",["formal","romantic"]],"clean minimal seams":["u",["minimal"]],"contrast topstitching":["u",[]],"decorative eyelet details":["f",["street"]],"lace-up side panels":["f",["romantic"]],"double-waistband detail":["u",[]],"draped scarf neckline":["u",["classic"]],"scalloped hemline":["u",["romantic"]],"buttoned side slit":["u",[]],"subtle gathered panels":["u",[]],"decorative zip details":["f",["street"]],"contrast rib-knit trim":["u",["casual"]],"pintuck detailing":["u",[]],"layered detachable collar":["u",["casual"]],"lace-up back detail":["f",["romantic"]],"double-bow accents":["f",["romantic"]],"metal grommet details":["u",["gothic"]],"soft draped waist sash":["u",[]],"puff sleeves":["u",["romantic"]],"bishop sleeves":["f",["romantic"]],"bell sleeves":["u",["romantic"]],"cap sleeves":["u",["casual"]],"square neckline":["u",[]],"sweetheart neckline":["f",["romantic"]],"high neck":["u",[]],"cowl neck":["u",[]],"peter pan collar":["u",["romantic"]],"sailor collar":["u",["uniform"]],"shawl lapels":["u",["formal"]],"peak lapels":["u",["formal"]],"corset lacing":["f",["gothic","romantic"]],"side slit":["u",[]],"cut-out waist":["u",[]],"asymmetric hem":["u",[]],"ruffled tiers":["f",["romantic"]],"smocked bodice":["f",["romantic"]],"visible stitching":["u",[]],"distressed rips":["u",[]],"chain straps":["u",["gothic"]],"buckle straps":["u",[]],"zip details":["u",[]],"embroidered florals":["u",["romantic"]],"beaded embellishment":["u",["romantic"]],"feather trim":["u",["romantic"]],"fringe trim":["u",[]],"rolled-up sleeves":["u",[]],"top button undone":["u",[]],"loosened necktie":["u",["formal"]],"tucked-in shirt":["u",["classic"]],"untucked shirt":["u",["classic"]],"pocket square":["u",["formal"]],"lapel pin":["u",["formal"]],"cuffed trousers":["u",["classic"]],"contrast stitching":["u",[]],"double pleated trousers":["u",["academia","classic"]],"mandarin collar":["u",["eastern"]],"chinese knot buttons":["u",["eastern"]],"wrap closure":["u",["eastern"]],"layered hem":["u",["casual"]],"drawstring waist":["u",[]],"side vents":["u",[]],"black velvet beret":["u",["classic","gothic","vintage"]],"wide-brim felt hat":["u",["classic","romantic","vintage"]],"small decorative mini hat":["f",["street"]],"lace bonnet":["f",["fantasy","romantic"]],"floral headpiece":["u",["romantic"]],"pearl hairband":["f",["romantic"]],"oversized satin hair bow":["f",["romantic","street"]],"ornamental hair comb":["f",["eastern"]],"delicate crystal hairpins":["f",["fantasy"]],"sheer shoulder-length face veil":["f",["fantasy"]],"long trailing cathedral veil":["f",["fantasy"]],"short birdcage veil":["f",["fantasy"]],"flower crown":["f",["romantic"]],"structured hood":["u",["classic","fantasy","minimal"]],"decorative head chain":["f",["fantasy","gothic","street"]],"silk scarf headwrap":["u",["classic"]],"no headwear, clean hair silhouette":["u",["minimal"]],"small feather fascinator":["f",["fantasy","romantic"]],"soft wool fisherman beanie":["u",["academia","casual","classic","resort"]],"ribbed knit beanie":["u",["casual"]],"vintage baseball cap":["u",["casual","vintage"]],"suede baseball cap":["u",["casual"]],"silk headscarf tied under the chin":["u",["classic"]],"polka-dot scarf headband":["f",["classic","vintage"]],"wide padded headband":["f",[]],"velvet ribbon hair bow":["f",["romantic"]],"minimal metal hair barrette":["u",["minimal"]],"pearl claw clip":["f",["casual","romantic"]],"floral silk headband":["f",["romantic"]],"french beret with a short ribbon":["u",["classic","romantic","vintage"]],"knit beanie":["u",["casual"]],"bucket hat":["u",["casual","street"]],"baseball cap":["u",["casual"]],"newsboy cap":["u",["casual","vintage"]],"fedora":["u",["vintage"]],"straw sun hat":["u",["resort"]],"cowboy hat":["u",["vintage"]],"bonnet with ribbons":["f",["fantasy","romantic"]],"headband with a bow":["f",["romantic"]],"pearl hair clips":["f",["romantic"]],"silk headscarf":["u",["classic"]],"bandana":["u",["street"]],"tiara":["f",["fantasy"]],"hair ribbon":["u",["romantic"]],"claw clip":["u",["casual"]],"earmuffs":["u",["casual","romantic"]],"balaclava":["u",["street"]],"maid headdress":["f",["uniform"]],"gat traditional Korean hat":["m",["eastern","traditional"]],"flat cap":["m",["casual","vintage"]],"snapback cap":["u",["casual","street"]],"trucker hat":["u",["street"]],"wool watch cap":["m",["academia","casual","classic"]],"boater hat":["u",["vintage"]],"top hat":["m",["fantasy","formal","vintage"]],"officer's peaked cap":["m",["casual","uniform"]],"headphones around the neck":["u",["casual","street"]],"ball cap worn backwards":["u",["casual","street"]],"washed cotton cap":["u",["casual"]],"short beanie":["u",["casual"]],"hair tied in a small ponytail":["u",["casual","minimal","street"]],"pearl drop earrings":["f",["romantic"]],"silver chain necklace":["u",["gothic","romantic"]],"delicate pearl choker":["u",["gothic","romantic"]],"ornate floral brooch":["u",["romantic"]],"gemstone pendant":["u",["fantasy","formal","romantic"]],"layered fine necklaces":["u",["casual","romantic"]],"black leather gloves":["u",["gothic"]],"sheer lace gloves":["f",["gothic","romantic"]],"satin wrist ribbons":["u",["romantic"]],"ornamental waist chain":["u",["gothic"]],"slim leather belt":["u",["classic","gothic"]],"vintage pocket watch":["u",["classic","vintage"]],"crystal hair ornament":["u",["fantasy","romantic"]],"small structured handbag":["u",["classic","minimal"]],"silver ear cuffs":["u",["gothic"]],"embroidered clutch bag":["f",["formal"]],"decorative shoulder brooch":["f",["street"]],"minimal gold jewelry":["u",["minimal"]],"pearl and ribbon accessory set":["u",["romantic"]],"no additional jewelry":["u",[]],"layered silver chain bracelet":["u",["casual","gothic"]],"chunky gold hoop earrings":["u",["street"]],"vintage signet ring":["u",["classic","vintage"]],"stacked thin rings":["u",["casual","classic","minimal"]],"silk neck scarf":["u",["classic"]],"printed bandana scarf":["u",["classic","street"]],"oversized black sunglasses":["u",["street"]],"slim oval sunglasses":["u",["minimal","street"]],"tortoiseshell sunglasses":["u",["casual","classic","vintage"]],"leather waist belt":["u",["gothic"]],"western buckle belt":["u",["vintage"]],"chain belt with charms":["u",["gothic","street"]],"lace wrist cuffs":["f",["romantic"]],"fingerless knit gloves":["u",["casual"]],"sheer polka-dot gloves":["u",["vintage"]],"decorative brooch cluster":["f",["street"]],"mini silk scarf tied to bag":["u",["classic"]],"charm bracelet with tiny pendants":["u",[]],"delicate waist chain with pearl drops":["f",["gothic","romantic"]],"leather watch with a slim dial":["u",["classic","gothic"]],"oversized resin hair clip":["f",["street"]],"satin scrunchie on wrist":["u",["casual","romantic"]],"small silk necktie":["u",["formal"]],"detachable satin shoe bows":["u",["romantic"]],"pearl shoe clips":["u",["romantic"]],"lace ankle cuffs":["f",["romantic"]],"delicate silver anklet":["u",[]],"ribbon ankle ties":["u",["romantic"]],"beaded shoe chain":["u",["gothic","romantic"]],"decorative metal shoe buckles":["f",["street"]],"embroidered shoe charms":["u",[]],"mini silk scarf tied around handbag handle":["u",["classic"]],"leather card holder on a crossbody strap":["u",["gothic"]],"layered charm keychain on bag":["u",["casual","gothic"]],"soft leather belt pouch":["u",["classic","gothic"]],"layered gold necklaces":["u",["casual","romantic"]],"chunky silver rings":["u",["street"]],"signet ring":["u",["classic"]],"hoop earrings":["u",["casual","classic","street"]],"ear cuffs":["u",["gothic"]],"choker with a pendant":["u",["gothic"]],"leather watch":["u",["classic","gothic"]],"tennis bracelet":["u",["sporty"]],"charm bracelet":["u",["casual","romantic"]],"beaded phone strap":["u",["romantic"]],"silk scarf tied at the neck":["u",["classic"]],"wool scarf":["u",["academia","classic"]],"leather gloves":["u",["gothic"]],"lace gloves":["f",["gothic","romantic"]],"fingerless gloves":["u",["gothic","street"]],"round sunglasses":["u",[]],"cat-eye sunglasses":["u",[]],"thin-frame glasses":["u",[]],"suspenders":["u",["vintage"]],"leather belt with a gold buckle":["u",["classic","gothic"]],"chain belt":["u",["gothic","street"]],"brooch on the lapel":["u",["formal"]],"tie clip":["u",["formal"]],"bow tie":["f",["formal","romantic"]],"necktie":["u",["formal"]],"harness belt":["u",["gothic"]],"anklet":["u",[]],"hair scrunchie on the wrist":["u",["casual"]],"silver signet ring on the pinky":["u",["classic"]],"dog tag necklace":["m",["romantic","uniform"]],"leather bracelet":["u",["gothic"]],"chronograph watch":["u",["classic"]],"dress watch with a leather strap":["f",["classic","formal","gothic"]],"cufflinks":["m",["formal"]],"tie bar":["m",["formal"]],"wallet chain":["u",["gothic","street"]],"black square-frame glasses":["u",[]],"aviator sunglasses":["u",[]],"single earring stud":["u",["gothic"]],"leather suspenders":["u",["gothic","vintage"]],"thin silver necklace":["u",["romantic"]],"beaded bracelet":["u",["romantic"]],"jade bead bracelet":["u",["eastern"]],"red string bracelet":["u",["eastern"]],"round wire-frame glasses":["u",[]],"canvas watch strap":["u",["casual","classic"]],"wired earphones":["u",[]],"over-ear headphones":["u",[]],"sheer black tights":["f",[]],"opaque black tights":["f",[]],"sheer gray tights":["f",[]],"delicate lace stockings":["f",["romantic"]],"black knee-high socks":["u",[]],"ivory lace knee socks":["f",["romantic"]],"ribbed knee-high socks":["u",[]],"patterned sheer pantyhose":["u",[]],"white ankle socks":["u",[]],"over-the-knee socks":["f",[]],"fine fishnet tights":["f",["gothic"]],"bare legs, no legwear":["u",[]],"sheer brown tights":["f",[]],"opaque charcoal tights":["f",[]],"ribbed cream knee socks":["f",[]],"slouchy ankle socks":["u",[]],"ruffled ankle socks":["f",["romantic"]],"lace-trim crew socks":["f",["casual","romantic"]],"striped sport socks":["u",["casual"]],"sheer polka-dot tights":["f",["vintage"]],"floral-pattern sheer tights":["f",["romantic"]],"over-the-knee ribbed socks":["u",[]],"opaque navy tights":["f",[]],"lace-top thigh-high stockings":["f",["romantic"]],"sheer socks layered over tights":["f",["casual"]],"white crew socks":["u",["casual"]],"slouch socks":["u",[]],"knee-high socks":["u",[]],"thigh-high stockings":["f",[]],"fishnet tights":["f",["gothic"]],"patterned lace tights":["f",["romantic"]],"ribbed knit tights":["f",["casual"]],"leg warmers":["f",[]],"frilly ankle socks":["f",["romantic"]],"sheer socks":["u",[]],"argyle socks":["u",["academia","vintage"]],"garter stockings":["f",[]],"bare legs":["u",[]],"leggings":["f",[]],"colored tights":["f",[]],"dress socks":["u",[]],"athletic crew socks":["u",["casual","sporty"]],"no-show socks":["u",[]],"black leather loafers":["u",["academia","classic","gothic"]],"chunky penny loafers":["u",["academia","classic","street"]],"classic mary jane shoes":["f",["classic","romantic"]],"patent leather platform mary janes":["f",["gothic","romantic","street"]],"double-strap mary jane flats":["f",["romantic"]],"ballet flats":["f",["romantic"]],"bow-detail ballet flats":["f",["romantic"]],"metallic ballet flats":["f",["romantic"]],"pointed-toe kitten heels":["f",["romantic"]],"pointed-toe pumps":["f",["formal"]],"slingback kitten heels":["f",["romantic"]],"ankle-strap heels":["f",["classic","formal","romantic"]],"strappy heeled sandals":["f",["resort"]],"square-toe heeled sandals":["f",["resort"]],"square-toe mules":["u",["classic","minimal"]],"leather mules":["u",["gothic"]],"sleek ankle boots":["u",[]],"square-toe ankle boots":["u",[]],"suede ankle boots":["u",[]],"heeled sock boots":["f",["formal","street"]],"knee-high leather boots":["u",["gothic"]],"slouchy knee-high boots":["u",[]],"riding boots":["u",["classic","vintage"]],"western leather boots":["u",["gothic","vintage"]],"platform lace-up boots":["f",["romantic","street"]],"chunky combat boots":["u",["gothic","street"]],"hiking-inspired sneakers":["u",["casual","outdoor"]],"minimal white sneakers":["u",["casual","minimal"]],"retro running sneakers":["u",["casual","sporty","vintage"]],"retro court sneakers":["u",["casual","vintage"]],"low-profile leather sneakers":["u",["casual","gothic"]],"canvas high-top sneakers":["u",["casual","street"]],"platform sneakers":["u",["casual","street"]],"suede trainers":["u",["casual","street","vintage"]],"classic oxford shoes":["u",["academia","classic"]],"derby shoes":["m",["classic"]],"embroidered traditional shoes":["u",["eastern","traditional"]],"minimal leather sandals":["u",["gothic","minimal","resort"]],"fisherman sandals":["u",["resort"]],"strappy flat sandals":["u",["resort"]],"clogs with a wooden sole":["u",["casual","resort","vintage"]],"suede shearling ankle boots":["u",[]],"buckle-detail biker boots":["u",["street"]],"metallic pointed boots":["u",["formal","street"]],"two-tone slingback flats":["f",["romantic"]],"woven leather flats":["u",["gothic"]],"heeled loafers":["f",["academia","classic"]],"platform derby shoes":["m",["classic","street"]],"black loafers paired with white crew socks":["u",["academia","casual","classic"]],"mary jane shoes paired with frilled ankle socks":["f",["romantic"]],"ballet flats paired with lace-trim socks":["f",["romantic"]],"retro sneakers paired with slouchy crew socks":["u",["casual","vintage"]],"platform mary janes paired with lace knee socks":["f",["romantic","street"]],"oxford shoes paired with ribbed knee socks":["f",["academia","classic"]],"slingback heels paired with sheer tights":["f",["romantic"]],"suede ankle boots paired with scrunched socks":["u",[]],"western boots paired with a short skirt":["f",["vintage"]],"fisherman sandals paired with white socks":["u",["resort"]],"ballet sneakers with ribbon laces":["u",["casual","romantic"]],"two-tone leather sneakers with crew socks":["u",["casual","gothic"]],"heeled ankle boots paired with opaque tights":["f",[]],"chunky loafers paired with ruffled socks":["f",["academia","classic","romantic","street"]],"lace-up boots paired with patterned tights":["f",["romantic"]],"chunky white sneakers":["u",["casual","street"]],"canvas high-tops":["u",["casual","street"]],"running sneakers":["u",["casual","sporty"]],"ballet flats with ribbons":["f",["romantic"]],"kitten heels":["f",["romantic"]],"stiletto pumps":["f",["formal"]],"strappy sandals":["u",["resort"]],"platform sandals":["u",["resort","street"]],"slide sandals":["u",["resort"]],"clogs":["u",[]],"combat boots":["u",["gothic","street"]],"chelsea boots":["u",["classic"]],"cowboy boots":["u",["vintage"]],"rain boots":["u",[]],"fur-lined winter boots":["u",[]],"platform creepers":["u",["gothic","street"]],"brogues":["m",["classic"]],"boat shoes":["u",["resort"]],"traditional geta sandals":["u",["eastern","resort","traditional"]],"embroidered silk slippers":["u",["eastern","home"]],"oxford dress shoes":["f",["academia","classic","formal"]],"monk strap shoes":["m",["formal"]],"tassel loafers":["m",["academia","classic"]],"wingtip brogues":["m",["classic"]],"desert boots":["u",["outdoor"]],"work boots":["m",["outdoor"]],"engineer boots":["m",["gothic"]],"skate shoes":["u",["street"]],"basketball sneakers":["u",["casual","sporty"]],"minimal leather sneakers":["u",["casual","gothic","minimal"]],"slip-on canvas shoes":["f",["casual"]],"new balance style dad sneakers":["u",["casual"]],"canvas low-tops":["u",["casual"]],"suede sneakers":["u",["casual"]],"leather slides":["u",["casual","gothic"]],"tabi shoes":["u",["eastern"]],"kung fu shoes":["m",["eastern"]],"clean white leather sneakers":["u",["casual","gothic","minimal"]],"small structured leather shoulder bag":["f",["classic","gothic","minimal"]],"crescent hobo bag":["f",["casual","classic","minimal"]],"minimal baguette bag":["f",["minimal"]],"slouchy suede shoulder bag":["f",["classic"]],"mini top-handle bag":["f",["classic"]],"compact crossbody bag":["u",["casual","classic","minimal"]],"soft leather tote bag":["u",["casual","gothic"]],"large canvas tote bag":["u",["casual"]],"quilted chain-strap bag":["u",["classic","gothic"]],"patent leather mini bag":["u",["gothic"]],"vintage doctor bag":["u",["uniform","vintage"]],"small drawstring pouch bag":["u",[]],"woven leather handbag":["u",["gothic"]],"nylon shoulder bag":["f",["classic"]],"sporty crescent sling bag":["u",["sporty"]],"beaded evening clutch":["f",["formal","romantic"]],"satin evening clutch":["f",["formal","romantic"]],"mini backpack":["u",["casual"]],"leather messenger bag":["u",["gothic"]],"charm-decorated shoulder bag":["f",["classic","street"]],"western suede fringe bag":["u",["vintage"]],"soft oversized slouch bag":["u",["street"]],"canvas tote bag":["u",["casual"]],"crossbody camera bag":["u",["casual","minimal","street"]],"bucket bag":["u",["casual"]],"quilted chain bag":["f",["classic","gothic"]],"top-handle bag":["f",["classic"]],"woven straw bag":["u",["resort"]],"belt bag":["u",["casual","sporty","street"]],"messenger bag":["u",["academia","casual","street"]],"beaded mini bag":["f",["romantic"]],"heart-shaped bag":["f",["romantic"]],"clutch purse":["f",["formal"]],"duffel bag":["u",["outdoor"]],"school satchel":["u",["academia","uniform"]],"plush bag charm":["u",["casual","romantic","street"]],"leather briefcase":["m",["gothic"]],"sling bag":["u",["casual","sporty","street"]],"canvas rucksack":["u",["casual","outdoor"]],"leather portfolio":["u",["gothic"]],"gym bag":["u",["sporty"]],"laptop sleeve":["m",["casual","classic","minimal"]],"eco bag over the shoulder":["u",["casual"]],"nylon crossbody bag":["u",["casual","sporty","street"]],"drawstring backpack":["u",["casual"]],"mini shoulder bag":["f",["classic"]],"full-body fashion shot, head-to-toe framing, both shoes fully visible":["u",[]],"full-length standing outfit view, feet and footwear clearly in frame":["u",[]],"straight-on full-body view, entire outfit and shoes visible":["u",[]],"three-quarter distance full-length composition, shoes included":["u",[]],"editorial head-to-toe outfit photograph, footwear unobstructed":["u",[]],"full figure centered in frame, both feet and shoes visible":["u",[]],"standing full-body catalog view, complete footwear visible":["u",[]],"long shot fashion composition, head and shoes fully inside frame":["u",[]],"full-length outfit composition with clear view of the shoes":["u",[]],"head-to-toe street style photograph, footwear in clear view":["u",[]],"full-body mirror selfie, entire outfit and shoes visible":["u",[]],"full-body walking shot, mid-stride, shoes in frame":["u",[]],"full-body seated pose, legs and shoes fully visible":["u",[]],"full-body three-quarter turn, head-to-toe framing":["u",[]],"full-body back view, outfit and shoes visible from behind":["u",[]]};
 
     // ===== 옷 뽑기: 여캐/남캐/합쳐서 · 전신/반신 · 어울리는 조합 =====
@@ -5709,7 +6210,19 @@ function startPromptToolbox() {
       const paint = () => {
         document.querySelectorAll('[data-outfit-gender]').forEach(b => b.classList.toggle('active', b.dataset.outfitGender === ptOutfitGender));
         document.querySelectorAll('[data-outfit-range]').forEach(b => b.classList.toggle('active', b.dataset.outfitRange === ptOutfitRange));
+        const sum = document.getElementById('outfitModeSum');
+        const colorRandom = document.getElementById('outfitColorRandom');
+        if (sum) sum.textContent = [{ f: '여캐', m: '남캐', all: '합쳐서' }[ptOutfitGender] || '합쳐서', ptOutfitRange === 'half' ? '반신' : '전신', colorRandom?.checked ? '색 랜덤' : ''].filter(Boolean).join(' · ');
       };
+      const toggle = document.getElementById('outfitModeToggle');
+      const panel = document.getElementById('outfitModePanel');
+      const setOpen = open => { panel.hidden = !open; toggle.setAttribute('aria-expanded', String(open)); saveStorage('promptToolbox.outfitModeOpen', open ? '1' : '0'); };
+      if (toggle && panel) {
+        setOpen(loadStorage('promptToolbox.outfitModeOpen', '0') === '1');
+        toggle.addEventListener('click', () => setOpen(panel.hidden));
+      }
+      document.getElementById('outfitColorRandom')?.addEventListener('change', () => paint());
+      window.ptOutfitModePaint = paint;
       document.querySelectorAll('[data-outfit-gender]').forEach(b => b.addEventListener('click', () => {
         ptOutfitGender = b.dataset.outfitGender; saveStorage('promptToolbox.outfitGender', ptOutfitGender);
         paint(); ptRebuildOutfitOptions(); updateOutfitOutput(); setStatus(`의상: ${b.textContent}`);
@@ -7973,9 +8486,9 @@ function backupGetEntryVersions(entry) {
 
     // ===== 장면 어울림 규칙 (프롬프트 랜덤) =====
     const PT_SCENE_RX = {
-      modern: /\bmodern\b|contemporary|urban|metropol|city skyline|city lights|cityscape|downtown|office|school|classroom|campus|idol|hospital|cafe|coffee|americano|latte|bubble tea|apartment|studio apartment|band\b|smartphone|\bphone\b|laptop|headphones|earbuds|earphones|camera|convenience|subway|neon|arcade|karaoke|photo booth|\bbus\b|airport|elevator|vending|\btv\b|television|gaming|game console|handheld|controller|console|diner|skateboard|bicycle|\bcar\b|car keys|highway|parking|laundromat|cassette|vinyl record|polaroid|selfie|fluorescent|softbox|colored gel|movie|cinema|movie theater|police|concert|takeout|pojangmacha|tteokbokki|ramen|scooter|streetlight|street light|crosswalk|overpass|kowloon|hong kong|motorcycle|radio|flashlight|newspaper|lanyard|textbook|pencil case|planner|sticker|plush|balloon|bowling|roller rink|ferris wheel|carousel|aquarium|planetarium|bus stop|train|rooftop bar|jazz bar|record shop|bookstore|photo strip|projector|refrigerator|headlights|club lights|emergency light|sodium|led|y2k|keychain|ice cream|iced|convenience store bag|movie tickets|gaming|han river|bento|office romance|mafia|detective|band au|cafe au|time loop|superhero|medical/,
+      modern: /\bmodern\b|rooftop|skyscraper|highway|parking|new year's eve|christmas eve|countdown|aquarium|claw machine|contemporary|urban|metropol|city skyline|city lights|cityscape|downtown|office|school|classroom|campus|idol|hospital|cafe|coffee|americano|latte|bubble tea|apartment|studio apartment|band\b|smartphone|\bphone\b|laptop|headphones|earbuds|earphones|camera|convenience|subway|neon|arcade|karaoke|photo booth|\bbus\b|airport|elevator|vending|\btv\b|television|gaming|game console|handheld|controller|console|diner|skateboard|bicycle|\bcar\b|car keys|highway|parking|laundromat|cassette|vinyl record|polaroid|selfie|fluorescent|softbox|colored gel|movie|cinema|movie theater|police|concert|takeout|pojangmacha|tteokbokki|ramen|scooter|streetlight|street light|crosswalk|overpass|kowloon|hong kong|motorcycle|radio|flashlight|newspaper|lanyard|textbook|pencil case|planner|sticker|plush|balloon|bowling|roller rink|ferris wheel|carousel|aquarium|planetarium|bus stop|train|rooftop bar|jazz bar|record shop|bookstore|photo strip|projector|refrigerator|headlights|club lights|emergency light|sodium|led|y2k|keychain|ice cream|iced|convenience store bag|movie tickets|gaming|han river|bento|office romance|mafia|detective|band au|cafe au|time loop|superhero|medical/,
       historical: /wuxia|xianxia|traditional|joseon|hanok|heian|victorian|ancient|medieval|historical|baroque|belle epoque|art nouveau|art deco|1920s|1940s|showa|imperial|royal|palace|royal court|imperial court|silk road|norse|egypt|\brome\b|roman|pirate|venetian|southern gothic|aristocra|manor|noble|knight|castle|throne|ballroom|regency|gaslight|antique lantern|calligraphy|scroll|incense|prayer beads|jade|hairpin|ornamental comb|silk handkerchief|paper fan|parasol|pocket watch|quill|wax seal|brass goggles|clockwork|steampunk|sword|spear|bow and arrow|tea house|stone bridge|pavilion|horse|horse-drawn|corset|monastery|butler|arranged marriage|vampire noble|circus au|fantasy guild/,
-      fantasy: /fantasy|magic|xianxia|immortal|celestial|fairytale|fairy|mermaid|vampire|spirit|occult|supernatural|guild|reincarnation|arcane|enchant|dragon|myth|spell|rune|sigil|grimoire|talisman|glowing crystal|crystal vial|potion|summon|mystical|energy barrier|glowing magic|magic circle|bioluminescent|floating objects|wand|staff of|cursed|holy and reverent|sunken kingdom/,
+      fantasy: /fantasy|fairy tale|folktale|wonderland|neverland|glass slipper|poisoned red apple|enchanted rose|magic lamp|heavenly maiden|nine-tailed|dragon palace|underworld|moon palace|magic|xianxia|immortal|celestial|fairytale|fairy|mermaid|vampire|spirit|occult|supernatural|guild|reincarnation|arcane|enchant|dragon|myth|spell|rune|sigil|grimoire|talisman|glowing crystal|crystal vial|potion|summon|mystical|energy barrier|glowing magic|magic circle|bioluminescent|floating objects|wand|staff of|cursed|holy and reverent|sunken kingdom/,
       scifi: /cyber|futur|space|orbital|alien|dystopian|retro-futur|solarpunk|android|holograph|exosuit|data center|spaceship|laser|surveillance/,
       apoc: /apocalyp|zombie|outbreak|wasteland|ruined|survivor|quarantin|respirator|gas mask|overgrown post/
     };
@@ -8084,6 +8597,247 @@ function backupGetEntryVersions(entry) {
       return picked;
     }
 
+    // ===== 장면 규칙 2: 화면 크기 · 장소 · 감정 톤 · 상황 분야 · 알아서 빼기 =====
+    const PT_SCALE_RX = {
+      close: /close-up|closeup|headshot|eyes-only|lips and chin|face half|partial face|macro|tight crop|head and shoulders|bust shot|extreme close|hands-only|tight two-shot|face partially/,
+      medium: /waist-up|chest-up|upper body|cowboy shot|thigh-up|knees-up|medium shot|three-quarter body|over-the-shoulder/,
+      full: /full body|full-body|full-length|long shot|wide-angle|wide shot|wide establishing|establishing|head-to-toe|distant|isolated subject in a large space|small in a vast frame|environmental portrait|drone|bird's-eye|worm's-eye|top-down view of two people|lower body/
+    };
+    const PT_SCALE_CATS = new Set(['camera','framing','composition']);
+    const PT_BODY_RX = /sitting|seated|kneel|lying|lie |walking|running|jump|crouch|squat|stair|curled up|spinning|dancing|leaning against|leaning on|perched|straddl|piggyback|carried|lap|swing|bench|floor|bed\b|sofa|curb|bicycle|weight on one leg|legs|knees|hugging knees|bathtub|ledge|railing|balcony|princess carry|lifting|back to back|side by side|lying side|stacked|on top of/;
+    const PT_HANDS_RX = /hand|finger|arm|wrist|fist|palm|glove|holding|pointing|waving|peace sign|clasped|shrug|hip/;
+    const PT_TONE_RX = {
+      bright: /smile|smiling|laugh|grin|cheerful|happy|joy|bliss|festive|playful|euphoric|cozy|warm familiarity|domestic|soft optimism|heart-fluttering|first love|chaotic fun|youthful|sparkling|lovestruck|teasing|excited|triumphant|proud|comfortable|delight|giggl|sunny/,
+      sad: /sad|melanchol|tear|crying|cry\b|lonely|grief|heartbreak|farewell|longing|wistful|bittersweet|resigned|pained|disappoint|mourning|sorrow|desolate|forlorn/,
+      tense: /angry|anger|glare|tense|tension|ominous|eerie|danger|fear|dread|menacing|unsettl|paranoid|furious|threat|hostile|cold glare|piercing stare|uneasy|restrained anger|arguing|grabbing the other's collar/
+    };
+    const PT_TONE_CATS = new Set(['au','theme','expression','mood','pairScene','interaction','roleA','roleB','gaze','bodyLanguage']);
+    const PT_DOMAIN_RX = {
+      cafe: /cafe|coffee|latte|americano|espresso|dessert|bakery|tea set|teacup|cup\b|bubble tea|cake/,
+      school: /school|classroom|campus|textbook|pencil|locker|library|study|exam|after school|teacher|student|uniform/,
+      office: /office|document|lanyard|laptop|desk|overtime|workplace|meeting|tablet/,
+      home: /bedroom|\bbed\b|sofa|kitchen|living room|apartment|\bhome\b|blanket|pajama|cooking|laundry|window seat|studio apartment|lazy|morning routine|sleepover|cat curled|houseplant|cushion/,
+      sea: /water|swim|float|beach|\bsea\b|ocean|seaside|harbor|pier|shore|wave|seawall|lighthouse|coast|island|swim|sand/,
+      winter: /snow|winter|frost|icicle|mitten|cocoa|hand warmer|christmas|fireplace|hot pot|breath|scarf|earmuff/,
+      rain: /\brain|umbrella|puddle|storm|wet|drizzl|raincoat/,
+      nightcity: /neon|\bnight|\bcity|street|alley|convenience|vending|crosswalk|bus stop|subway|arcade|karaoke|club|rooftop bar|streetlight|downtown|overpass|scooter/,
+      nature: /forest|garden|\bpark\b|\bfields?\b|meadow|flower|\bgrass|\blake|\briver|mountain|\bleaves\b|\btrees?\b|bamboo|picnic|butterfl|petal|countryside|village|wildflower|blossom|maple/,
+      festival: /festival|fireworks|sparkler|lantern|yukata|carnival|fair\b|amusement|balloon|confetti|ferris wheel|carousel|cotton candy/,
+      eastern: /korean|japanese|chinese|folktale|heavenly maiden|woodcutter|nine-tailed|gumiho|dragon palace|jade rabbit|milky way|cowherd|weaver girl|chang'e|kaguya|bamboo princess|crane|tiger|hanok|temple|traditional|tea house|pavilion|\bink\b|ink wash|brush|\bfan\b|jade|hairpin|incense|calligraphy|scroll|oil-paper|wuxia|xianxia|joseon|heian|shrine|kimono|hanbok|talisman|bamboo/,
+      fantasy: /fantasy|aristocra|\bnoble|fairy tale|wonderland|neverland|glass slipper|poisoned|enchanted rose|spinning wheel|magic lamp|magic|spell|potion|staff|rune|crystal|grimoire|castle|palace|throne|fairy(?! light)|enchanted|talisman|wizard|dragon|mermaid|vampire|spirit|kingdom|knight|prince|princess/,
+      travel: /paris|provence|nice seaside|london|edinburgh|cotswolds|\brome\b|venice|florence|amalfi|santorini|barcelona|seville|lisbon|prague|vienna|hallstatt|swiss|amsterdam|berlin|bavarian|copenhagen|iceland|fjord|istanbul|cappadocia|marrakech|cairo|kyoto|tokyo|osaka|hokkaido|okinawa|bukchon|busan|jeju|gyeongju|jiufen|hong kong|shanghai|beijing|bangkok|hoi an|bali|singapore|jaipur|new york|san francisco|los angeles|grand canyon|hawaii|vancouver|havana|rio de janeiro|machu picchu|patagonia|sydney|new zealand|maldives|guidebook|postcard|airport|train|station|suitcase|map\b|compass|road trip|\bcar\b|ticket|travel|journey|landmark|tram|ferry|passport|camera/,
+      music: /piano|guitar|violin|\bband\b|stage|concert|record|headphones|earphones|vinyl|karaoke|microphone|duet/,
+      art: /studio|canvas|sketchbook|paint|museum|gallery|photo|film camera|polaroid/,
+      sport: /gym|basketball|track|skate|bicycle|tennis|\bball\b|stadium|court\b/,
+      food: /ramen|tteokbokki|food|dinner|lunch|bento|ice cream|watermelon|soju|hot pot|market|takeout|snack|dessert|pojangmacha|grocery/,
+      party: /party|club|\bbar\b|cocktail|wine|ballroom|gala|dance/,
+      apoc: /zombie|apocalyp|survivor|quarantin|wasteland|ruined|abandoned|shelter|bunker|gas mask|outbreak|scaveng|barricade|overgrown|evacuat|kaiju|monster/,
+      luxury: /luxur|glamour|glamorous|gala|chandelier|champagne|yacht|penthouse|five-star|jewel|velvet|opulent|gilded/,
+      hospital: /hospital|bandage|first-aid|medical|clinic|nurse/
+    };
+    // 특정 동화·여행지에만 어울리는 태그: 같은 동화·도시가 골라졌을 때만 나옴
+    const PT_SPECIFIC_RX = {
+      cinderella: /cinderella|glass slipper|midnight ball|pumpkin carriage/, snowwhite: /snow white|poisoned|seven dwarfs/, beast: /beauty and the beast|enchanted rose|cursed castle/,
+      alice: /alice|wonderland|white rabbit|mad tea|rabbit hole/, redhood: /red riding|checkered cloth|wolf's gaze/, sleeping: /sleeping beauty|spinning wheel|thorn-covered/,
+      mermaid: /little mermaid|voice traded|sea kingdom/, lamp: /arabian|magic lamp|flying carpet/, maiden: /heavenly maiden|woodcutter|winged robe/, oz: /wizard of oz|yellow brick|emerald city/,
+      nutcracker: /nutcracker|toy soldier|candy kingdom/, peterpan: /peter pan|neverland/, rapunzel: /rapunzel/, snowqueen: /snow queen|frozen mirror/
+    };
+    const PT_DEST = ['paris','provence','nice','london','edinburgh','cotswolds','rome','venice','florence','amalfi','santorini','barcelona','seville','lisbon','prague','vienna','hallstatt','swiss alps','amsterdam','berlin','bavaria','copenhagen','iceland','norwegian fjord','istanbul','cappadocia','marrakech','cairo','kyoto','tokyo','osaka','hokkaido','okinawa','seoul','busan','jeju','gyeongju','taipei','jiufen','hong kong','shanghai','beijing','bangkok','hoi an','bali','singapore','jaipur','new york','san francisco','los angeles','grand canyon','hawaii','vancouver','havana','rio de janeiro','machu picchu','patagonia','sydney','new zealand','maldives'];
+    function ptSpecifics(t){
+      const out = new Set(Object.keys(PT_SPECIFIC_RX).filter(k => PT_SPECIFIC_RX[k].test(t)));
+      PT_DEST.forEach(d => { if (new RegExp(`\\b${d}\\b`).test(t)) out.add('dest:' + d); });
+      return out;
+    }
+    const ptScene2Cache = new Map();
+    function ptScene2Attrs(id, tag){
+      const key = id + '::' + tag;
+      if (ptScene2Cache.has(key)) return ptScene2Cache.get(key);
+      const t = String(tag).toLowerCase();
+      const set = (map, ok = true) => ok ? new Set(Object.keys(map).filter(k => map[k].test(t))) : new Set();
+      const scale = set(PT_SCALE_RX, PT_SCALE_CATS.has(id));
+      const attrs = {
+        scale: scale.size > 1 ? new Set() : scale,
+        body: (id === 'pose' || id === 'interaction' || id === 'pairScene') && PT_BODY_RX.test(t),
+        hands: (id === 'bodyLanguage' || id === 'interaction') && PT_HANDS_RX.test(t),
+        tone: set(PT_TONE_RX, PT_TONE_CATS.has(id)),
+        domain: set(PT_DOMAIN_RX),
+        specific: ptSpecifics(t),
+        setting: PT_SETTING_RX.test(t) || [...ptSpecifics(t)].some(k => k.startsWith('dest:'))
+      };
+      if (attrs.tone.size > 1) attrs.tone = new Set();
+      ptScene2Cache.set(key, attrs);
+      return attrs;
+    }
+    const PT_SETTING_RX = /city|town|village|street|market|bazaar|island|coast|harbor|kingdom|empire|palace|academy|school|court|frontier|station|colony|outpost|manor|estate|temple|campus|office|road|desert|forest|sea\b|ocean|factory|warehouse|facility|swamp|mansion|castle|ship|base\b|metropolis|urban|arena|stadium|venue|district|alley|hotel|hospital|library|cafe|\bbar\b|garden|park\b|beach|resort|mountain|valley|lake|river|ruins|tower|cathedral|church|museum|theater|theatre|train|airport|laborator|prison|camp\b|farm|countryside|neighborhood|suburb|apartment|house|wasteland|zone|island|cottage|well\b|tent|aquarium|amusement|arcade|cinema|bowling|pool\b|gym|rooftop|fitting room|kitchen|bedroom|classroom|office|shop|store|bakery|restaurant|diner/;
+    const PT_LOOK_RX = /look|gaz|eye|stare|glanc|peek|watch/;
+    function ptAutoSkip(id){
+      const entries = ptSelectedEntries(id);
+      const text = cat => entries.filter(([k]) => cat.includes(k)).map(([, t]) => String(t).toLowerCase()).join(' | ');
+      if (id === 'gaze' && PT_LOOK_RX.test(text(['expression','bodyLanguage','pose','interaction','pairScene']))) return true;
+      if (id === 'bodyLanguage' && PT_LOOK_RX.test(text(['gaze'])) && Math.random() < 0.5) return true;
+      if (id === 'pose' && subjectCount.value === '2' && (PT_BODY_RX.test(text(['interaction','pairScene'])) || /standing|walking|holding|hug|embrac|carry|lean/.test(text(['interaction','pairScene'])))) return true;
+      if (id === 'environment' && entries.some(([k]) => k === 'background') && Math.random() < 0.4) return true;
+      if (id === 'mood' && entries.some(([k]) => k === 'pairScene') && Math.random() < 0.4) return true;
+      if (id === 'theme' && entries.some(([k]) => k === 'au') && Math.random() < 0.55) return true;
+      if (id === 'pairScene' && Math.random() < 0.25) return true;
+      if (id === 'interaction' && entries.some(([k]) => k === 'pairScene') && Math.random() < 0.55) return true;
+      if (id === 'interaction' && entries.some(([k]) => k === 'roleA') && Math.random() < 0.5) return true;
+      if (id === 'roleA' && Math.random() < 0.4) return true;
+      if (id === 'roleB' && !entries.some(([k]) => k === 'roleA')) return true;
+      return false;
+    }
+    const PT_CONTACT_RX = /hug|embrac|carr(y|ies|ied)|pins?\b|\blap\b|piggyback|kiss|lean(s|ing)? (in|into|on|against)|rests? (their|his|her) head|forehead|chin on|wraps? (their|his|her) arms|asleep|cling|lift|dance|dancing|waltz|back to back|lying|stacked|on top of|cradl|nuzzl|holding each other|arms around/;
+    const PT_COMBAT_RX = /weapon|sword|blade|\bgun|pistol|rifle|dagger|attack|counterattack|battle|combat|fight|duel|spar|wound|bandag|blood|shield|arrow|bow and/;
+    const PT_LINK_RX = /hand|umbrella|coat|cup|scarf|bag|headphone|earbud|page|book|collar|\btie\b|food|bite|photo|tear|wall|wrist|hug|embrace|whisper|glare|joke|laugh|gift|shoulder|door|sleeve|elevator|station|note|face|head|forehead|chin|neck|hair|sword|blade|weapon/g;
+    const PT_PAIR_CATS = ['pairScene','interaction','roleA','roleB','pose'];
+    function ptLinks(tag){ return new Set((String(tag).toLowerCase().match(PT_LINK_RX) || []).map(w => w.replace(/s$/, ''))); }
+    function ptPairFits(id, tag, entries){
+      if (!PT_PAIR_CATS.includes(id)) return true;
+      const t = String(tag).toLowerCase();
+      if (!PT_CONTACT_RX.test(t)) return true;
+      const others = entries.filter(([k]) => PT_PAIR_CATS.includes(k) && !(id === 'roleB' && k === 'roleA'));
+      return !others.some(([, other]) => PT_CONTACT_RX.test(String(other).toLowerCase()));
+    }
+    const PT_DOMAIN_SOURCES = new Set(['theme','au','background','environment','pairScene','timeOfDay','weather']);
+    function ptScene2Context(entries){
+      const ctx = { scale: new Set(), tone: new Set(), domain: new Set(), specific: new Set(), place: false };
+      entries.forEach(([id, tag]) => {
+        const a = ptScene2Attrs(id, tag);
+        a.scale.forEach(v => ctx.scale.add(v));
+        a.tone.forEach(v => ctx.tone.add(v));
+        if (PT_DOMAIN_SOURCES.has(id)) { a.domain.forEach(v => ctx.domain.add(v)); a.specific.forEach(v => ctx.specific.add(v)); }
+        if (id === 'au' || (['theme','pairScene','background'].includes(id) && a.setting)) ctx.place = true;
+      });
+      return ctx;
+    }
+    function ptScene2Fits(id, tag, ctx){
+      const a = ptScene2Attrs(id, tag);
+      if (a.scale.size && ctx.scale.size && ![...a.scale].some(v => ctx.scale.has(v))) return false;
+      if (ctx.scale.size === 1 && ctx.scale.has('close') && (a.body || (id === 'pose'))) return false;
+      if (ctx.scale.size === 1 && ctx.scale.has('close') && id === 'bodyLanguage' && !/cheek|lips|mouth|face|hair|ear|chin|eyes/.test(String(tag).toLowerCase())) return false;
+      if (a.tone.size && ctx.tone.size && ![...a.tone].some(v => ctx.tone.has(v))) return false;
+      return true;
+    }
+    function ptDomainScore(id, tag, ctx){
+      const a = ptScene2Attrs(id, tag);
+      if (a.specific.size && ![...a.specific].some(v => ctx.specific.has(v))) return -1;
+      if (a.specific.size) return 3;
+      if (!a.domain.size) return 0;
+      return [...a.domain].some(v => ctx.domain.has(v)) ? 2 : -1;
+    }
+    // 랜덤에서 알아서 넣고 빼는 항목: [넣을 확률, 상황과 딱 맞는 것만 넣을지]
+    const PT_OPTIONAL = { au: [0.5, false], props: [0.55, true], environment: [0.35, true], weather: [0.5, false], effects: [0.45, false], visualEffects: [0.3, false], gaze: [0.6, false], bodyLanguage: [0.5, false], mood: [0.8, false], composition: [0.7, false], timeOfDay: [0.85, false] };
+    function ptWeightedPick(list){
+      const total = list.reduce((sum, item) => sum + item.w, 0);
+      let r = Math.random() * total;
+      for (const item of list) { r -= item.w; if (r <= 0) return item.tag; }
+      return list[list.length - 1]?.tag ?? null;
+    }
+    function ptPickScene2(id, avoid = [], auto = false){
+      let values = getRandomValues(id).filter(tag => !avoid.includes(tag));
+      if (!values.length) values = getRandomValues(id);
+      if (!values.length) return null;
+      const entries = ptSelectedEntries(id);
+      const ctx1 = ptSceneContext(entries), ctx2 = ptScene2Context(entries);
+      let fit = values.filter(tag => ptSceneFits(id, tag, ctx1) && ptScene2Fits(id, tag, ctx2));
+      const optional = auto ? PT_OPTIONAL[id] : null;
+      if (optional && optional[1]) {
+        fit = fit.filter(tag => ptDomainScore(id, tag, ctx2) > 0);
+        if (!fit.length) return null;
+      }
+      if (auto && id === 'theme' && ptSelectedEntries(id).some(([k]) => k === 'au')) {
+        fit = fit.filter(tag => !PT_SETTING_RX.test(String(tag).toLowerCase()) && ptDomainScore(id, tag, ctx2) >= 0);
+        if (!fit.length) return null;
+      }
+      if (auto && (id === 'background' || id === 'environment')) {
+        if (ctx2.place) {
+          fit = fit.filter(tag => ptDomainScore(id, tag, ctx2) > 0);
+          if (!fit.length) return null;
+        } else if (ctx2.domain.size) {
+          const strong = fit.filter(tag => ptDomainScore(id, tag, ctx2) > 0);
+          fit = strong.length ? strong : fit.filter(tag => ptDomainScore(id, tag, ctx2) >= 0);
+          if (!fit.length) return null;
+        }
+      }
+      if (auto && id === 'pairScene' && ctx2.place) {
+        fit = fit.filter(tag => !ptScene2Attrs(id, tag).setting || ptDomainScore(id, tag, ctx2) > 0);
+        if (!fit.length) return null;
+      }
+      if (auto && !['au','theme','background','environment'].includes(id) && (ctx2.domain.size || ctx2.specific.size)) {
+        const soft = fit.filter(tag => ptDomainScore(id, tag, ctx2) >= 0);
+        if (soft.length) fit = soft;
+        else if (optional || ['interaction','roleA','roleB','pose','bodyLanguage','gaze','pairScene'].includes(id)) return null;
+      }
+      if (auto && ctx2.specific.size === 0) fit = fit.filter(tag => !ptScene2Attrs(id, tag).specific.size || id === 'au' || id === 'theme' || id === 'background');
+      if (id === 'weather' && auto) {
+        const indoor = ctx1.place.size === 1 && ctx1.place.has('indoor');
+        if (indoor) fit = fit.filter(tag => /rain|snow|storm|thunder|fog|mist/.test(tag));
+        if (!fit.length) return null;
+      }
+      if (auto) {
+        if (sceneMode.value !== 'action' && ['pairScene','interaction','roleA','roleB','pose','bodyLanguage','props','effects'].includes(id)) fit = fit.filter(tag => !PT_COMBAT_RX.test(String(tag).toLowerCase()));
+        fit = fit.filter(tag => ptPairFits(id, tag, entries));
+        if (['interaction','roleA','roleB','pose','bodyLanguage','pairScene'].includes(id) && ctx2.domain.size) fit = fit.filter(tag => ptDomainScore(id, tag, ctx2) >= 0);
+        if (!fit.length && ['interaction','roleA','roleB','pose','bodyLanguage','gaze'].includes(id)) return null;
+      }
+      if (!fit.length) return auto && optional ? null : values[randomIndex(values.length)];
+      const roleA = id === 'roleB' ? entries.find(([k]) => k === 'roleA') : null;
+      const aLinks = roleA ? ptLinks(roleA[1]) : null;
+      const aTone = roleA ? ptScene2Attrs('roleA', roleA[1]).tone : null;
+      const weighted = fit.map(tag => {
+        const s = ptDomainScore(id, tag, ctx2);
+        let w = s > 0 ? 4 : s < 0 ? 0.35 : 1;
+        if (aLinks) {
+          const shared = [...ptLinks(tag)].filter(x => aLinks.has(x)).length;
+          if (shared) w *= 8;
+          const bt = ptScene2Attrs('roleB', tag).tone;
+          if (aTone.size && bt.size && [...bt].some(v => aTone.has(v))) w *= 2;
+        }
+        return { tag, w };
+      });
+      return ptWeightedPick(weighted);
+    }
+    function ptFillCategory2(id, auto){
+      refreshCategoryOptions(id);
+      const card = categoryGrid.querySelector(`[data-category="${id}"]`);
+      const selects = [...card.querySelectorAll('.category-select')];
+      selects.forEach(select => { select.value = ''; });
+      const optional = auto ? PT_OPTIONAL[id] : null;
+      if (optional && Math.random() > optional[0]) return 0;
+      if (auto && ptAutoSkip(id)) return 0;
+      const chosen = [];
+      selects.forEach(select => {
+        const tag = ptPickScene2(id, chosen, auto);
+        if (!tag) return;
+        chosen.push(tag);
+        select.value = String(getValues(id).indexOf(tag));
+      });
+      if (id === 'theme' || id === 'au') refreshContextOptions();
+      return chosen.length;
+    }
+    const PT_DRAW_ORDER2 = ['au','theme','pairScene','background','environment','timeOfDay','weather','lighting','mood','framing','camera','composition','roleA','roleB','interaction','pose','action','weapons','bodyLanguage','expression','gaze','props','effects','visualEffects'];
+    ptDrawAll = function(){
+      const order = [...PT_DRAW_ORDER2.filter(id => categoryOrder.includes(id)), ...categoryOrder.filter(id => !PT_DRAW_ORDER2.includes(id))];
+      const targets = order.filter(id => ptCategoryActive(id) && !lockedCategories.has(id));
+      targets.forEach(id => categoryGrid.querySelector(`[data-category="${id}"]`).querySelectorAll('.category-select').forEach(select => { select.value = ''; }));
+      let picked = 0;
+      window.ptSceneDebug && (window.ptSceneDebug.lastOrder = targets.slice());
+      targets.forEach(id => { picked += ptFillCategory2(id, true); });
+      updateOutputFromSelections();
+      return picked;
+    };
+    ptFillCategory = function(id){ return ptFillCategory2(id, false); };
+    // AU를 고르면 테마 목록이 바뀌는데 선택칸은 옛 목록 그대로라 다른 테마가 보이던 문제 고침
+    categoryGrid.querySelectorAll('[data-category="theme"] .category-select').forEach(select => {
+      if (!select._currentValues) select._currentValues = [...categoryData.theme.values, ...(Array.isArray(customTags.theme) ? customTags.theme : [])];
+    });
+    const ptRefreshContextBase = refreshContextOptions;
+    refreshContextOptions = function(syncCurrentValues = false){
+      refreshCategoryOptions('theme');
+      return ptRefreshContextBase(syncCurrentValues);
+    };
+    window.ptSceneDebug = { ptFillCategory2, ptAutoSkip, ptPickScene2, ptSelectedEntries, ptScene2Context, ptDomainScore };
+
     // ===== 대표 사진 (목록 표지) =====
     let backupDraftCover = null;
     const backupCoverUrls = [];
@@ -8149,6 +8903,7 @@ function backupGetEntryVersions(entry) {
     document.getElementById('installPwaButton').addEventListener('click', () => window.promptToolboxInstall?.());
     const colorRandomToggle = document.getElementById('outfitColorRandom');
     colorRandomToggle.checked = ptOutfitColorRandom;
+    window.ptOutfitModePaint?.();
     colorRandomToggle.addEventListener('change', () => { ptOutfitColorRandom = colorRandomToggle.checked; saveStorage('promptToolbox.outfitColorRandom', ptOutfitColorRandom); setStatus(ptOutfitColorRandom ? '랜덤할 때 색도 같이 뽑아요.' : '랜덤할 때 색은 그대로 둬요.'); });
 
 }
