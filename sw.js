@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'p-toolbox-lite-';
-const CACHE_NAME = CACHE_PREFIX + 'v12';
+const CACHE_NAME = CACHE_PREFIX + 'v13';
 const SHELL_FILES = ['./', './index.html', './manifest.webmanifest', './p-toolbox-192.png', './p-toolbox-512.png', './p-toolbox-512-maskable.png'];
 
 self.addEventListener('install', event => {

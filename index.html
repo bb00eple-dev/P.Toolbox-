@@ -603,6 +603,9 @@ mask:radial-gradient(circle 7px at calc(100% - var(--stub)) 0,#0000 97%,#000),ra
 .tk-crow .tk-cpick{width:24px;height:calc(22px * var(--fs,1));padding:0;border:1px solid var(--line);border-radius:var(--radius-sm);background:none}
 .tk-crow .tk-chex{flex:0 0 70px;width:70px;font-family:ui-monospace,Menlo,monospace;font-size:calc(11px * var(--fs,1))}
 .tk-intro-in{width:100%;font-size:calc(12px * var(--fs,1))}
+.tk-pn{line-height:1.2}
+.tk-sub{margin-top:1px;line-height:1.25}
+.tk-home-banner{margin:0 0 12px}
 </style>
 </head>
 <body>
@@ -610,7 +613,7 @@ mask:radial-gradient(circle 7px at calc(100% - var(--stub)) 0,#0000 97%,#000),ra
     <header class="pt-header">
       <div class="pt-brand-wrap">
         <button class="pt-brand" type="button" data-route="home" aria-label="P. Toolbox 홈">TOOLBOX</button>
-        <button class="pt-ver" type="button" id="ptVersionBadge" aria-label="버전과 수정 내역 보기">v12</button>
+        <button class="pt-ver" type="button" id="ptVersionBadge" aria-label="버전과 수정 내역 보기">v13</button>
       </div>
       <div class="pt-header-actions">
         <button class="pt-link" type="button" id="ptThemeOpen" data-settings-open="theme">테마</button>
@@ -635,6 +638,7 @@ mask:radial-gradient(circle 7px at calc(100% - var(--stub)) 0,#0000 97%,#000),ra
           <h1 class="home-title">P. Toolbox</h1>
           <p class="home-sub">collect · create · keep</p>
         </div>
+        <div id="ptHomeBanner" class="tk-home-banner hidden"></div>
         <div class="home-rooms">
           <button class="home-room" type="button" data-open-view="randomizer">
             <span class="home-room-top"><span>01 / CREATE</span><span aria-hidden="true">→</span></span>
@@ -1201,6 +1205,13 @@ mask:radial-gradient(circle 7px at calc(100% - var(--stub)) 0,#0000 97%,#000),ra
           <div class="output-actions">
             <button type="button" id="ptThemeReset">기본값</button>
             <button type="button" class="primary" id="ptThemeSave">저장</button>
+          </div>
+        </section>
+
+        <section class="settings-card" id="settingsBanner">
+          <h2 class="settings-title">홈 배너</h2>
+          <div class="theme-row"><label for="ptBannerPick">올릴 페어</label>
+            <select id="ptBannerPick" aria-label="홈 배너에 올릴 페어"><option value="">올리지 않음</option></select>
           </div>
         </section>
 
@@ -7086,8 +7097,13 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
     };
 
     // ===== 버전 · 수정 내역 =====
-    const PT_APP_VERSION = 'v12';
+    const PT_APP_VERSION = 'v13';
     const PT_CHANGELOG = [
+      { v: 'v13', date: '2026-12-20', items: [
+        '티켓 사진 위 문장 크기 조절 (긴 문장이 잘리지 않게)',
+        '페어명과 아래 작은 글 사이 간격 좁힘',
+        '설정 › 홈 배너: 고른 페어 티켓을 홈 맨 위에 올리기 (올리지 않음 선택 가능, 누르면 페어 페이지로)'
+      ] },
       { v: 'v12', date: '2026-12-20', items: [
         '새 PAIR 탭: 페어마다 디데이 티켓을 여러 장 만들기 (왼쪽 사진·페어명·아래 작은 글, 오른쪽 DAY 일수와 시작일/오늘 날짜)',
         '티켓을 누르면 페어 페이지: 소개와 사진 갤러리(여러 장 추가, 크게 보기, 지우기, 티켓 사진으로 정하기)',
@@ -7194,6 +7210,8 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
     let ptTicketView = null;   // 열어 둔 페어 페이지
     let ptTicketEdit = false;  // 페어 페이지에서 편집 중인지
     let ptTicketPhoto = null;  // 크게 보는 갤러리 사진
+    const PT_BANNER_KEY = 'promptToolbox.pairBanner';
+    let ptBannerId = loadStorage(PT_BANNER_KEY, '') || '';
 
     // --- 사진 저장소 (IndexedDB, 글자 설정과 따로) ---
     let ptTkDBP = null;
@@ -7284,7 +7302,7 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
       const c = k => ptTkCol(t[k]) ? ` style="color:${t[k]}"` : '';
       const sym = t.sym ? `<span class="tk-sym" style="font-size:${Number(t.symSize) || 5.5}px${ptTkCol(t.cSym) ? ';color:' + t.cSym : ''}">${ptTkEsc(t.sym)}</span>` : '';
       const memo = t.memo ? `<div class="tk-memo${t.symAlign === 'left' ? ' left' : ''}"><div class="tk-mw">${sym}<span class="tk-mt"${c('cMemo')}>${ptTkEsc(t.memo)}</span></div></div>` : '';
-      const line = t.line ? `<div class="tk-line${t.lineAlign === 'right' ? ' right' : ''}"${c('cLine')}>${ptTkEsc(t.line)}</div>` : '';
+      const line = t.line ? `<div class="tk-line${t.lineAlign === 'right' ? ' right' : ''}" style="font-size:${Number(t.lineSize) || 9}px${ptTkCol(t.cLine) ? ';color:' + t.cLine : ''}">${ptTkEsc(t.line)}</div>` : '';
       const start = t.date ? t.date.replace(/-/g, '.') : '';
       return `<div class="pt-ticket${t.img ? '' : ' noimg'}${t.memo ? '' : ' nomemo'}" style="--tk-c:${color};--tk-ink:${ink};--tk-sub:${sub};--tk-num:${num || 'var(--accent)'}">
         <div class="tk-ph">${ptTkImgTag(t, 'tk-img')}${line}<div class="tk-pn"${c('cName')}>${ptTkEsc(t.name || '페어명')}</div>${t.sub ? `<div class="tk-sub"${c('cSub')}>${ptTkEsc(t.sub)}</div>` : ''}</div>
@@ -7310,6 +7328,7 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
         <div class="theme-row"><label>티켓 사진</label><button type="button" class="small" data-tk-act="img">${t.img ? '바꾸기' : '올리기'}</button>${t.img ? '<button type="button" class="small" data-tk-act="imgdel">지우기</button>' : ''}</div>
         ${adj}
         <div class="theme-row"><label>사진 위 문장</label><input type="text" class="tk-in" data-k="line" value="${ptTkEsc(t.line)}" placeholder="비워도 돼요"></div>
+        <div class="theme-row"><label>문장 크기</label><input type="range" class="tk-in" data-k="lineSize" min="5" max="14" step="0.5" value="${Number(t.lineSize) || 9}"><output>${Number(t.lineSize) || 9}px</output></div>
         <div class="theme-row"><label>문장 정렬</label>${seg('lineAlign', t.lineAlign, [['left', '왼쪽'], ['right', '오른쪽']])}</div>
         <div class="theme-row"><label>디데이 위 글</label><input type="text" class="tk-in" data-k="memo" value="${ptTkEsc(t.memo)}" placeholder="비워도 돼요"></div>
         <div class="theme-row"><label>기호</label><input type="text" class="tk-in" data-k="sym" value="${ptTkEsc(t.sym)}" placeholder="✦ ♡ ⋆ 등"></div>
@@ -7336,7 +7355,22 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
         <div class="tk-gal-foot"><button type="button" class="small" data-tk-act="gadd">사진 추가</button></div>`}`;
     }
 
+    function ptBannerRender() {
+      const box = document.getElementById('ptHomeBanner');
+      const sel = document.getElementById('ptBannerPick');
+      if (sel) {
+        sel.innerHTML = '<option value="">올리지 않음</option>' + ptTickets.map(x => `<option value="${x.id}">${ptTkEsc(x.name || '페어명')}</option>`).join('');
+        sel.value = ptTickets.some(x => x.id === ptBannerId) ? ptBannerId : '';
+      }
+      if (!box) return;
+      const t = ptTickets.find(x => x.id === ptBannerId);
+      box.classList.toggle('hidden', !t);
+      box.innerHTML = t ? `<button type="button" class="tk-hit" data-banner-open="${t.id}" aria-label="${ptTkEsc(t.name || '페어')} 페어 페이지 열기">${ptTkTicketHtml(t)}</button>` : '';
+      if (t) ptTkFillImgs(box);
+    }
+
     function ptTicketRender() {
+      ptBannerRender();
       const list = document.getElementById('ptTicketList'); if (!list) return;
       const head = document.getElementById('ptTicketHead');
       const t = ptTicketView && ptTickets.find(x => x.id === ptTicketView);
@@ -7349,6 +7383,7 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
       ptTkFillImgs(list);
     }
     function ptTkRefreshTicket(t) {
+      if (t.id === ptBannerId) ptBannerRender();
       const hit = document.querySelector(`#ptTicketList .tk-item[data-id="${t.id}"] .tk-hit`);
       if (hit) { hit.innerHTML = ptTkTicketHtml(t); ptTkFillImgs(hit); }
       const fr = document.querySelector('#ptTicketList [data-tk-frame] .tk-img');
@@ -7402,8 +7437,8 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
         const t = cur(); if (!t) return;
         if (e.target.classList.contains('tk-in')) {
           const k = e.target.dataset.k;
-          t[k] = (k === 'symSize' || k === 'zoom') ? Number(e.target.value) : e.target.value;
-          if (k === 'symSize') e.target.nextElementSibling.textContent = e.target.value + 'px';
+          t[k] = (k === 'symSize' || k === 'zoom' || k === 'lineSize') ? Number(e.target.value) : e.target.value;
+          if (k === 'symSize' || k === 'lineSize') e.target.nextElementSibling.textContent = e.target.value + 'px';
           if (k === 'zoom') e.target.nextElementSibling.textContent = e.target.value + '%';
         } else if (e.target.classList.contains('tk-pick')) {
           t.color = e.target.value.toLowerCase(); const ed = e.target.closest('.tk-editor'); ed.querySelector('.tk-hex').value = t.color;
@@ -7458,6 +7493,18 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
         } catch (err) {
           console.error(err); setStatus('사진을 저장하지 못했어요. 다른 P. Toolbox 탭을 닫고 다시 해 보세요.');
         }
+      });
+      const pick = document.getElementById('ptBannerPick');
+      if (pick) pick.addEventListener('change', () => {
+        if (pick.value === ptBannerId) return;
+        ptBannerId = pick.value; saveStorage(PT_BANNER_KEY, ptBannerId); ptBannerRender();
+        setStatus(ptBannerId ? '홈 배너에 올렸어요.' : '홈 배너를 내렸어요.');
+      });
+      const banner = document.getElementById('ptHomeBanner');
+      if (banner) banner.addEventListener('click', e => {
+        const b = e.target.closest('[data-banner-open]'); if (!b) return;
+        ptTicketView = b.dataset.bannerOpen; ptTicketEdit = false; ptTicketPhoto = null;
+        document.querySelector('#appRoutebar [data-route=pair]')?.click(); ptTicketRender(); window.scrollTo(0, 0);
       });
       ptTicketRender();
     }
