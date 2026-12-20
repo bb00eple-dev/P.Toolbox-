@@ -718,6 +718,28 @@ mask:radial-gradient(circle 7px at calc(100% - var(--stub)) 0,#0000 97%,#000),ra
 .tk-dc-tx b{font-size:calc(13px * var(--fs,1));line-height:1.1;letter-spacing:-.01em}
 .tk-ph>.tk-stamp,.tk-ph>.tk-meta{position:absolute;z-index:3}
 .tk-stamp.at-stub{right:auto;bottom:auto;left:6px;top:6px}
+/* v19 */
+.tk-frame{touch-action:pan-y}
+.tk-frame .tk-ph{touch-action:none;cursor:grab}
+.tk-frame .tk-ph:active{cursor:grabbing}
+.tk-frame .pt-ticket.noimg .tk-ph{cursor:default;touch-action:pan-y}
+.tk-dd-up svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round}
+.tk-stamp span{font-size:var(--sz,10.5px)}
+.tk-stamp small{font-size:calc(var(--sz,10.5px) * .52)}
+.tk-stamp.at-stub span{font-size:var(--sz,8px);max-width:none}
+.tk-stamp.at-stub small{font-size:calc(var(--sz,8px) * .56)}
+.tk-stamp span{max-width:none;white-space:nowrap}
+.tk-pk{display:flex;gap:6px;align-items:flex-end;overflow-x:auto;padding:2px 2px 2px 24px;margin-top:8px}
+.tk-pk button{all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 auto;width:36px;aspect-ratio:3/4;border-radius:3px;overflow:hidden;position:relative;background:var(--soft);box-shadow:0 0 0 1px var(--line)}
+.tk-pk button img{width:100%;height:100%;object-fit:cover;display:block}
+.tk-pk button.on{box-shadow:0 0 0 2px var(--accent)}
+.tk-pk button.add{display:grid;place-items:center;color:var(--muted);background:none}
+.tk-pk button.add svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round}
+.tk-pk button i{position:absolute;left:0;right:0;bottom:0;font-style:normal;font-size:calc(7px * var(--fs,1));text-align:center;color:#fff;background:rgba(0,0,0,.38);padding:1px 0}
+.tk-pk .sep{width:1px;align-self:stretch;background:var(--line);margin:0 2px;flex:0 0 1px}
+.tk-pk button:focus-visible{box-shadow:0 0 0 2px var(--ink)}
+.tk-stamp{width:calc(var(--sz,10.5px) * 4.4);height:calc(var(--sz,10.5px) * 4.4)}
+.tk-stamp.at-stub{width:calc(var(--sz,8px) * 4.25);height:calc(var(--sz,8px) * 4.25)}
 </style>
 </head>
 <body>
@@ -725,7 +747,7 @@ mask:radial-gradient(circle 7px at calc(100% - var(--stub)) 0,#0000 97%,#000),ra
     <header class="pt-header">
       <div class="pt-brand-wrap">
         <button class="pt-brand" type="button" data-route="home" aria-label="P. Toolbox 홈">TOOLBOX</button>
-        <button class="pt-ver" type="button" id="ptVersionBadge" aria-label="버전과 수정 내역 보기">v18</button>
+        <button class="pt-ver" type="button" id="ptVersionBadge" aria-label="버전과 수정 내역 보기">v19</button>
       </div>
       <div class="pt-header-actions">
         <button class="pt-link" type="button" id="ptThemeOpen" data-settings-open="theme">테마</button>
@@ -7857,8 +7879,14 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
     PT_FEMALE_LOOKS.forEach(look => look.style.forEach(s => PT_FLOOK_BY_STYLE.set(s.toLowerCase(), look)));
 
     // ===== 버전 · 수정 내역 =====
-    const PT_APP_VERSION = 'v18';
+    const PT_APP_VERSION = 'v19';
     const PT_CHANGELOG = [
+      { v: 'v19', date: '2026-12-20', items: [
+        '디데이 포스터마다 사진을 따로 올릴 수 있어요.',
+        '페어 편집에서 티켓 사진을 손가락으로 끌어서 옮길 수 있어요. 슬라이더도 그대로 있어요.',
+        '디데이가 하나뿐이면 페어 화면에 디데이 칸을 보이지 않아요.',
+        '도장 글자 크기를 조정할 수 있어요.'
+      ] },
       { v: 'v18', date: '2026-12-20', items: [
         '백업 프롬프트 버전 순서를 제목 옆 화살표로 바꿀 수 있어요.',
         '프롬프트 블록마다 위·아래 버튼으로 순서를 바꿀 수 있어요.',
@@ -8109,6 +8137,10 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
       return `${stem}${branch} ${PT_HAN_MONTH[m - 1]}`;
     }
 
+    let ptTkPosterFor = null;
+    function ptTkDropPoster(t, d) { // 포스터에만 올린 사진은 바꾸거나 지울 때 같이 지움
+      if (d.photo && d.photo !== t.img && !(t.gallery || []).includes(d.photo) && !ptTkDates(t).some(x => x !== d && x.photo === d.photo)) ptTkDrop(d.photo);
+    }
     function ptTkSyncDate(t) { const m = ptTkMain(t); if (m.mode !== 'yearly') t.date = m.date; } // 예전 저장 형식과 맞추기
     function ptTkSave() {
       try { localStorage.setItem(ROOM_STORAGE_PREFIX + PT_TICKET_KEY, JSON.stringify(ptTickets)); return true; }
@@ -8145,7 +8177,7 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
       let today = ptTkToday();
       if (han && md.date) { const [y, m] = md.date.split('-').map(Number); start = md.mode === 'yearly' ? PT_HAN_MONTH[m - 1] + ' ' + ptTkHanNum(md.date.slice(8)) : ptTkHanDate(y, m); const n = new Date(); today = ptTkHanDate(n.getFullYear(), n.getMonth() + 1); }
       const stampCol = ptTkCol(t.cStamp) ? `color:${t.cStamp};` : '';
-      const stamp = t.stamp ? `<div class="tk-stamp${t.stampAt === 'stub' ? ' at-stub' : ''}" style="${ptTkFont(t.fStamp)}${stampCol}"><span>${ptTkEsc(t.stamp)}${t.stampSub ? `<small>${ptTkEsc(t.stampSub)}</small>` : ''}</span></div>` : '';
+      const stamp = t.stamp ? `<div class="tk-stamp${t.stampAt === 'stub' ? ' at-stub' : ''}" style="${ptTkFont(t.fStamp)}${stampCol}${t.stampSize ? `--sz:${Number(t.stampSize)}px;` : ''}"><span>${ptTkEsc(t.stamp)}${t.stampSub ? `<small>${ptTkEsc(t.stampSub)}</small>` : ''}</span></div>` : '';
       const meta = t.meta ? `<div class="tk-meta" style="${ptTkFont(t.fStamp)}${ptTkCol(t.cMeta) ? 'color:' + t.cMeta : ''}">${ptTkEsc(t.meta)}</div>` : '';
       const back = ptTkCol(t.cBack) || (t.textBack === 'band' ? color : '#000000');
       const bandInk = ptTkInk(back)[0];
@@ -8173,7 +8205,8 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
         ${ds.map((d, i) => `<div class="tk-dd" data-did="${ptTkEsc(d.id)}">
           <div class="tk-dd-r1"><button type="button" class="tk-dd-main${d.id === t.dmain ? ' on' : ''}" data-dd-act="main" aria-label="티켓에 보이기"></button><input type="text" class="tk-ddin" data-dk="name" value="${ptTkEsc(d.name)}" placeholder="날짜 이름"><input type="date" class="tk-ddin" data-dk="date" value="${ptTkEsc(d.date)}"></div>
           <div class="tk-dd-r2"><div class="pt-seg tk-seg" data-dd-seg="mode">${[['since', '지난 날'], ['yearly', '매년']].map(([v, l]) => `<button type="button" data-v="${v}" class="${(d.mode || 'since') === v ? 'active' : ''}">${l}</button>`).join('')}</div><div class="pt-seg tk-seg" data-dd-seg="style">${PT_DD_STYLES.map(([v, l]) => `<button type="button" data-v="${v}" class="${(d.style || 'rc') === v ? 'active' : ''}">${l}</button>`).join('')}</div><span class="tk-dd-mv"><button type="button" class="oa" data-dd-act="up" aria-label="위로"${i ? '' : ' disabled'}><svg viewBox="0 0 10 10"><path d="M1.5 6.5L5 3l3.5 3.5"/></svg></button><button type="button" class="oa" data-dd-act="down" aria-label="아래로"${i < ds.length - 1 ? '' : ' disabled'}><svg viewBox="0 0 10 10"><path d="M1.5 3.5L5 7l3.5-3.5"/></svg></button><button type="button" class="oa" data-dd-act="del" aria-label="지우기"${ds.length > 1 ? '' : ' disabled'}><svg viewBox="0 0 10 10"><path d="M2.5 2.5l5 5M7.5 2.5l-5 5"/></svg></button></span></div>
-          ${d.style === 'po' ? `<div class="tk-dd-r3"><span>포스터 사진</span><div class="tk-dd-ph">${[['', '티켓 사진'], ...gal.map((id, n) => [id, String(n + 1)])].map(([id, l]) => `<button type="button" data-dd-act="photo" data-ph="${ptTkEsc(id)}" class="${(d.photo || '') === id ? 'on' : ''}">${id ? `<img data-img="${ptTkEsc(id)}" alt="사진 ${l}">` : l}</button>`).join('')}</div></div>` : ''}
+          ${d.style === 'po' ? (() => { const own = d.photo && !gal.includes(d.photo) && d.photo !== t.img ? d.photo : ''; const th = (id, lab, on) => `<button type="button" data-dd-act="photo" data-ph="${ptTkEsc(id)}" class="${on ? 'on' : ''}" aria-label="${lab || '갤러리 사진'}">${id || t.img ? `<img data-img="${ptTkEsc(id || t.img)}" alt="">` : ''}${lab ? `<i>${lab}</i>` : ''}</button>`;
+            return `<div class="tk-pk"><button type="button" class="add" data-dd-act="upload" aria-label="이 포스터에만 쓸 사진 올리기"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1.5v7M1.5 5h7"/></svg></button>${own ? th(own, '올린 사진', true) : ''}<span class="sep"></span>${th('', '티켓', !d.photo)}${gal.map(id => th(id, '', d.photo === id)).join('')}</div>`; })() : ''}
         </div>`).join('')}
         <div class="tk-dd-add"><button type="button" class="small" data-dd-act="add">+ 날짜 추가</button></div>`;
     }
@@ -8182,7 +8215,7 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
       return ds.map((d, i) => {
         const [num, unit, cap] = ptTkCount(d); const no = 'NO.' + String(i + 1).padStart(4, '0');
         if (d.style === 'po') {
-          const ph = d.photo && (t.gallery || []).includes(d.photo) ? d.photo : t.img;
+          const ph = d.photo || t.img;
           return `<div class="tk-dc tk-dc-po" style="--c:${ptTkHex(t.color)}">${ph ? `<img data-img="${ptTkEsc(ph)}" alt="">` : ''}<div class="tk-dc-top">${ptTkEsc(ptTkFmt(d))}</div><div class="tk-dc-tx" style="color:${ptTkInk(ptTkHex(t.color))[0]}"><small>${ptTkEsc(d.name || '날짜')}</small><b>${num}${unit}</b></div></div>`;
         }
         return `<div class="tk-dc-w"><div class="tk-dc tk-dc-rc" style="--c:${ptTkHex(t.color)}"><div class="h"><span>${no}</span><span>RECEIPT</span></div><hr><div class="l">${ptTkEsc(d.name || '날짜')}</div><div class="l s"><span>날짜</span><span>${ptTkEsc(ptTkFmt(d))}</span></div><div class="l s"><span>오늘</span><span>${ptTkToday()}</span></div><div class="t"><small>${cap}</small><b>${num}${unit}</b></div></div></div>`;
@@ -8227,6 +8260,7 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
         <div class="tk-sec">꾸밈</div>
         <div class="theme-row"><label>도장 글자</label><input type="text" class="tk-in" data-k="stamp" value="${ptTkEsc(t.stamp)}" placeholder="비우면 도장 없음"></div>
         <div class="theme-row"><label>도장 작은 글</label><input type="text" class="tk-in" data-k="stampSub" value="${ptTkEsc(t.stampSub)}" placeholder="비워도 돼요"></div>
+        <div class="theme-row"><label>도장 글자 크기</label><input type="range" class="tk-in" data-k="stampSize" min="6" max="16" step="0.5" value="${Number(t.stampSize) || (t.stampAt === 'stub' ? 8 : 10.5)}"><output>${Number(t.stampSize) || (t.stampAt === 'stub' ? 8 : 10.5)}px</output></div>
         <div class="theme-row"><label>도장 자리</label>${seg('stampAt', t.stampAt || 'photo', [['photo', '사진'], ['stub', '날짜칸']])}</div>
         <div class="theme-row"><label>표 번호 줄</label><input type="text" class="tk-in" data-k="meta" value="${ptTkEsc(t.meta)}" placeholder="NO. 0001  ROW A  SEAT 07"></div>
         <div class="theme-row"><label>날짜칸 표기</label>${seg('numStyle', t.numStyle || 'num', [['num', '숫자'], ['han', '한자']])}</div>
@@ -8249,7 +8283,7 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
       const big = ptTicketPhoto && gal.includes(ptTicketPhoto) ? `<div class="tk-big"><img data-img="${ptTkEsc(ptTicketPhoto)}" alt=""><div class="tk-big-foot"><button type="button" class="small" data-tk-act="gdel">지우기</button><button type="button" class="small" data-tk-act="gcover">티켓 사진으로</button><button type="button" class="small" data-tk-act="gclose">닫기</button></div></div>` : '';
       return `<div class="tk-detail-top"><button type="button" class="small" data-tk-act="back">← 목록</button>${ptTicketEdit ? '' : '<button type="button" class="small primary" data-tk-act="edit">편집</button>'}</div>
         <div class="tk-item" data-id="${t.id}">${ptTicketEdit ? ptTkEditorHtml(t) : `<div class="tk-hit">${ptTkTicketHtml(t)}</div>`}</div>
-        ${ptTicketEdit ? '' : `<button type="button" class="tk-fold" data-tk-act="ddfold" aria-expanded="${t.ddFold ? 'false' : 'true'}">디데이<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button>${t.ddFold ? '' : `<div class="tk-dgrid">${ptTkDdCards(t)}</div>`}
+        ${ptTicketEdit ? '' : `${ptTkDates(t).length < 2 ? '' : `<button type="button" class="tk-fold" data-tk-act="ddfold" aria-expanded="${t.ddFold ? 'false' : 'true'}">디데이<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button>${t.ddFold ? '' : `<div class="tk-dgrid">${ptTkDdCards(t)}</div>`}`}
         <button type="button" class="tk-fold" data-tk-act="fold" aria-expanded="${t.introFold ? 'false' : 'true'}">소개<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button>${t.introFold ? '' : (t.intro ? `<p class="tk-intro">${ptTkEsc(t.intro)}</p>` : '<p class="tk-intro empty">소개가 없어요. 편집에서 적을 수 있어요.</p>')}
         <div class="tk-sec">사진 ${gal.length}</div>${big}
         ${gal.length ? `<div class="tk-gal">${gal.map(id => `<button type="button" data-tk-photo="${ptTkEsc(id)}" class="${id === ptTicketPhoto ? 'on' : ''}"><img data-img="${ptTkEsc(id)}" alt=""></button>`).join('')}</div>` : '<p class="tk-intro empty">아직 사진이 없어요.</p>'}
@@ -8332,8 +8366,9 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
             if (a === 'main') t.dmain = d.id;
             else if (a === 'up' && i > 0) [ds[i - 1], ds[i]] = [ds[i], ds[i - 1]];
             else if (a === 'down' && i < ds.length - 1) [ds[i + 1], ds[i]] = [ds[i], ds[i + 1]];
-            else if (a === 'del' && ds.length > 1) { if (!confirm(`“${d.name || '이 날짜'}”를 지울까요?`)) return; ds.splice(i, 1); }
-            else if (a === 'photo') d.photo = ddAct.dataset.ph || '';
+            else if (a === 'del' && ds.length > 1) { if (!confirm(`“${d.name || '이 날짜'}”를 지울까요?`)) return; ptTkDropPoster(t, d); ds.splice(i, 1); }
+            else if (a === 'photo') { ptTkDropPoster(t, d); d.photo = ddAct.dataset.ph || ''; }
+            else if (a === 'upload') { ptTkPosterFor = d.id; fileMode = 'poster'; file.multiple = false; file.click(); return; }
           }
           ptTkSyncDate(t); ptTkSave(); keepY(ptTicketRender); return;
         }
@@ -8352,7 +8387,7 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
         else if (act === 'close') { ptTicketEdit = false; ptTicketRender(); }
         else if (act === 'del') {
           if (!confirm('이 페어를 삭제할까요? 티켓 사진과 갤러리 사진도 함께 지워져요.')) return;
-          ptTkDrop(t.img); (t.gallery || []).forEach(ptTkDrop);
+          ptTkDrop(t.img); (t.gallery || []).forEach(ptTkDrop); ptTkDates(t).forEach(d => { if (d.photo && d.photo !== t.img && !(t.gallery || []).includes(d.photo)) ptTkDrop(d.photo); });
           ptTickets = ptTickets.filter(x => x !== t); ptTicketView = null; ptTicketEdit = false; ptTkSave(); ptTicketRender(); setStatus('페어를 삭제했어요.');
         }
         else if (act === 'img') { fileMode = 'cover'; file.multiple = false; file.click(); }
@@ -8369,6 +8404,27 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
           ptTicketPhoto = null; ptTkSave(); ptTicketRender();
         }
       });
+      // 사진 끌어서 옮기기 (편집 화면 위쪽 티켓의 사진 부분)
+      let drag = null;
+      list.addEventListener('pointerdown', e => {
+        const ph = e.target.closest('[data-tk-frame] .tk-ph'); const t = cur(); if (!ph || !t || !t.img) return;
+        const im = ph.querySelector('.tk-img'); if (!im || !im.naturalWidth) return;
+        const w = ph.clientWidth, h = ph.clientHeight, z = (t.zoom || 100) / 100;
+        const sc = Math.max(w / im.naturalWidth, h / im.naturalHeight);
+        const dx = (im.naturalWidth * sc - w) * z + (z - 1) * w, dy = (im.naturalHeight * sc - h) * z + (z - 1) * h;
+        drag = { id: e.pointerId, x: e.clientX, y: e.clientY, px: t.px ?? 50, py: t.py ?? 50, dx, dy, t };
+        ph.setPointerCapture?.(e.pointerId); e.preventDefault();
+      });
+      list.addEventListener('pointermove', e => {
+        if (!drag || e.pointerId !== drag.id) return;
+        const t = drag.t, cl = v => Math.max(0, Math.min(100, Math.round(v * 10) / 10));
+        if (drag.dx > 1) t.px = cl(drag.px - (e.clientX - drag.x) / drag.dx * 100);
+        if (drag.dy > 1) t.py = cl(drag.py - (e.clientY - drag.y) / drag.dy * 100);
+        ptTkRefreshTicket(t, true);
+        list.querySelectorAll('.tk-pos[data-k=px],.tk-pos[data-k=py]').forEach(r => { const v = Math.round(t[r.dataset.k]); r.value = v; r.nextElementSibling.textContent = v + '%'; });
+      });
+      const dragEnd = e => { if (!drag || e.pointerId !== drag.id) return; drag = null; ptTkSave(); };
+      list.addEventListener('pointerup', dragEnd); list.addEventListener('pointercancel', dragEnd);
       list.addEventListener('input', e => {
         const t = cur(); if (!t) return;
         if (e.target.classList.contains('tk-ddin')) {
@@ -8378,9 +8434,9 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
         if (e.target.classList.contains('tk-in')) {
           const k = e.target.dataset.k;
           if (e.target.classList.contains('tk-pos')) { t[k] = Number(e.target.value); e.target.nextElementSibling.textContent = e.target.value + (k === 'px' || k === 'py' ? '%' : 'px'); ptTkSave(); ptTkRefreshTicket(t, true); return; }
-          t[k] = (k === 'symSize' || k === 'zoom' || k === 'lineSize' || k === 'bandAlpha') ? Number(e.target.value) : e.target.value;
+          t[k] = (k === 'symSize' || k === 'zoom' || k === 'lineSize' || k === 'bandAlpha' || k === 'stampSize') ? Number(e.target.value) : e.target.value;
           if (k === 'bandAlpha') e.target.nextElementSibling.textContent = e.target.value + '%';
-          if (k === 'symSize' || k === 'lineSize') e.target.nextElementSibling.textContent = e.target.value + 'px';
+          if (k === 'symSize' || k === 'lineSize' || k === 'stampSize') e.target.nextElementSibling.textContent = e.target.value + 'px';
           if (k === 'zoom') { e.target.nextElementSibling.textContent = e.target.value + '%'; ptTkSave(); ptTkRefreshTicket(t, true); return; }
         } else if (e.target.classList.contains('tk-pick')) {
           t.color = e.target.value.toLowerCase(); const ed = e.target.closest('.tk-editor'); ed.querySelector('.tk-hex').value = t.color;
@@ -8408,6 +8464,11 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
         const files = [...(file.files || [])]; const t = cur(); const mode = fileMode; file.value = ''; if (!files.length || !t) return;
         try {
           setStatus('사진을 저장하는 중이에요…');
+          if (mode === 'poster') {
+            const d = ptTkDates(t).find(x => x.id === ptTkPosterFor); if (!d) return;
+            const id = await ptTkStore(files[0]); ptTkDropPoster(t, d); d.photo = id;
+            ptTkSave(); const y = window.scrollY; ptTicketRender(); window.scrollTo(0, y); setStatus('포스터 사진을 올렸어요.'); return;
+          }
           if (mode === 'cover') {
             const id = await ptTkStore(files[0]);
             if (t.img && !(t.gallery || []).includes(t.img)) ptTkDrop(t.img);
