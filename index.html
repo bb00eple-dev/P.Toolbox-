@@ -640,6 +640,84 @@ mask:radial-gradient(circle 7px at calc(100% - var(--stub)) 0,#0000 97%,#000),ra
 .lg .lg-line{border-top:1px solid var(--line);margin:12px 0 0;padding-top:10px;display:flex;justify-content:space-between;align-items:center;font-size:calc(12px * var(--fs,1))}
 .lg .lg-seg{flex:0 0 110px;margin:0}
 .lg .lg-login{width:100%;height:34px;font-size:calc(12.5px * var(--fs,1));margin-top:10px}
+
+/* ===== v18: 순서 바꾸기 ===== */
+.ver-head{display:flex;align-items:center;gap:2px;min-width:0}
+.ver-head .field-label{margin:0 4px 0 0}
+.oa{all:unset;box-sizing:border-box;cursor:pointer;width:18px;height:calc(22px * var(--fs,1));display:inline-grid;place-items:center;color:var(--muted);border-radius:4px}
+.oa:hover{color:var(--ink)}
+.oa:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.oa:disabled{opacity:.3;cursor:default}
+.oa svg{width:8px;height:8px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.blk-mv{display:inline-grid;place-items:center}
+.blk-mv svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.blk-mv:disabled{opacity:.35}
+.tk-add-row{gap:6px}
+.tk-ord-bar{display:flex;align-items:center;justify-content:space-between;margin:0 0 6px;font-size:calc(12px * var(--fs,1));color:var(--muted)}
+.tk-ord{display:grid;grid-template-columns:44px 1fr auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.tk-ord-th{width:44px;height:calc(30px * var(--fs,1));border-radius:4px;overflow:hidden;display:block}
+.tk-ord-th img{width:100%;height:100%;object-fit:cover;display:block}
+.tk-ord-tx{min-width:0;display:flex;flex-direction:column}
+.tk-ord-tx b{font-size:calc(13px * var(--fs,1));font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk-ord-tx small{font-size:calc(11px * var(--fs,1));color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ===== v18: 티켓 꾸밈 ===== */
+.tk-stamp{position:absolute;right:14px;bottom:12px;width:46px;height:46px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;transform:rotate(-14deg);color:#fff;z-index:3;pointer-events:none}
+.tk-stamp::before{content:"";position:absolute;inset:3px;border-radius:50%;border:.8px solid currentColor}
+.tk-stamp span{font-size:calc(10.5px * var(--fs,1));font-weight:700;line-height:1.05;text-align:center;letter-spacing:.04em;max-width:38px;overflow:hidden}
+.tk-stamp small{display:block;font-size:calc(5.5px * var(--fs,1));font-weight:500;letter-spacing:.08em;margin-top:2px;white-space:nowrap}
+.tk-stamp.at-stub{right:6px;bottom:6px;width:34px;height:34px;color:var(--tk-ink)}
+.tk-stamp.at-stub span{font-size:calc(8px * var(--fs,1));max-width:28px}
+.tk-stamp.at-stub small{font-size:calc(4.5px * var(--fs,1))}
+.tk-meta{position:absolute;top:9px;left:12px;right:12px;font-size:calc(7.5px * var(--fs,1));letter-spacing:.06em;color:rgba(255,255,255,.88);white-space:pre;overflow:hidden;text-overflow:ellipsis;z-index:3;pointer-events:none}
+.pt-ticket.noimg .tk-meta{color:rgba(43,33,37,.6)}
+.tk-line.vert{writing-mode:vertical-rl;left:14px;right:auto;max-height:calc(100% - 24px);letter-spacing:.22em;text-align:start}
+.tk-line.vert.right{left:auto;right:14px}
+.tk-punch{position:absolute;right:10px;top:10px;width:8px;height:8px;border-radius:50%;background:var(--paper);z-index:3}
+.tk-stub.han .tk-lb{letter-spacing:.2em}
+.tk-stub.han .tk-n{letter-spacing:.02em;font-weight:600}
+
+/* ===== v18: 디데이 편집 ===== */
+.tk-dd{padding:8px 0;border-bottom:1px solid var(--line)}
+.tk-dd-r1{display:grid;grid-template-columns:18px 1fr 124px;gap:6px;align-items:center}
+.tk-dd-r1 input{min-width:0;height:calc(30px * var(--fs,1));font-size:calc(12px * var(--fs,1))}
+.tk-dd-main{all:unset;box-sizing:border-box;width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line);cursor:pointer}
+.tk-dd-main.on{border-color:var(--accent);background:radial-gradient(circle,var(--accent) 0 3px,transparent 3.5px)}
+.tk-dd-r2{display:flex;align-items:center;gap:6px;margin-top:6px;padding-left:24px}
+.tk-dd-r2 .pt-seg{margin:0;flex:0 0 auto}
+.tk-dd-r2 .pt-seg button{padding:0 9px;font-size:calc(11px * var(--fs,1))}
+.tk-dd-mv{margin-left:auto;display:flex}
+.tk-dd-r3{display:flex;align-items:center;gap:8px;margin-top:6px;padding-left:24px;font-size:calc(11px * var(--fs,1));color:var(--muted)}
+.tk-dd-ph{display:flex;gap:4px;overflow-x:auto}
+.tk-dd-ph button{all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 auto;height:calc(30px * var(--fs,1));min-width:30px;padding:0 6px;border:1px solid var(--line);border-radius:4px;font-size:calc(10px * var(--fs,1));display:grid;place-items:center;overflow:hidden;color:var(--muted)}
+.tk-dd-ph button:has(img){padding:0;width:30px}
+.tk-dd-ph button img{width:100%;height:100%;object-fit:cover;display:block}
+.tk-dd-ph button.on{border:2px solid var(--accent);color:var(--accent-ink)}
+.tk-dd-add{display:flex;justify-content:flex-end;margin:8px 0 4px}
+
+/* ===== v18: 디데이 카드 ===== */
+.tk-dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:4px 0 6px;font-variant-numeric:tabular-nums}
+.tk-dgrid>*{aspect-ratio:3/4;position:relative;min-width:0}
+.tk-dc-w{filter:drop-shadow(0 0 .45px #c9b8bd) drop-shadow(0 0 .45px #c9b8bd)}
+.tk-dc-w>.tk-dc{height:100%}
+.tk-dc-rc{background:#fff;color:#2b2326;padding:6px 6px 9px;box-sizing:border-box;display:flex;flex-direction:column;
+  -webkit-mask:radial-gradient(3px at 50% 100%,#0000 98%,#000) 0 100%/6px 100% repeat-x;mask:radial-gradient(3px at 50% 100%,#0000 98%,#000) 0 100%/6px 100% repeat-x}
+.tk-dc-rc .h{display:flex;justify-content:space-between;font-size:calc(4.8px * var(--fs,1));color:#8a7d81}
+.tk-dc-rc hr{border:0;border-top:1px solid #2b2326;margin:4px 0 0}
+.tk-dc-rc .l{display:flex;justify-content:space-between;gap:4px;font-size:calc(7px * var(--fs,1));padding:4px 0 0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk-dc-rc .l.s{font-weight:400;padding-top:2px}
+.tk-dc-rc .l span{color:#8a7d81;font-size:calc(5.5px * var(--fs,1));font-weight:400}
+.tk-dc-rc .t{margin-top:auto;border-top:3px double #2b2326;padding-top:4px;display:flex;flex-direction:column;align-items:flex-end;gap:1px}
+.tk-dc-rc .t small{font-size:calc(5.5px * var(--fs,1));color:#8a7d81}
+.tk-dc-rc .t b{font-size:calc(13px * var(--fs,1));color:var(--c);letter-spacing:-.01em;line-height:1.1}
+.tk-dc-po{border-radius:3px;overflow:hidden;background:color-mix(in srgb,var(--c) 22%,#fff);color:#fff;box-shadow:0 0 0 .5px #c9b8bd}
+.tk-dc-po img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tk-dc-top{position:absolute;top:5px;left:6px;right:6px;font-size:calc(5px * var(--fs,1));text-shadow:0 0 5px rgba(0,0,0,.35)}
+.tk-dc-tx{position:absolute;left:0;right:0;bottom:0;background:var(--c);padding:4px 6px 5px}
+.tk-dc-tx small{display:block;font-size:calc(5.8px * var(--fs,1));opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk-dc-tx b{font-size:calc(13px * var(--fs,1));line-height:1.1;letter-spacing:-.01em}
+.tk-ph>.tk-stamp,.tk-ph>.tk-meta{position:absolute;z-index:3}
+.tk-stamp.at-stub{right:auto;bottom:auto;left:6px;top:6px}
 </style>
 </head>
 <body>
@@ -647,7 +725,7 @@ mask:radial-gradient(circle 7px at calc(100% - var(--stub)) 0,#0000 97%,#000),ra
     <header class="pt-header">
       <div class="pt-brand-wrap">
         <button class="pt-brand" type="button" data-route="home" aria-label="P. Toolbox 홈">TOOLBOX</button>
-        <button class="pt-ver" type="button" id="ptVersionBadge" aria-label="버전과 수정 내역 보기">v17</button>
+        <button class="pt-ver" type="button" id="ptVersionBadge" aria-label="버전과 수정 내역 보기">v18</button>
       </div>
       <div class="pt-header-actions">
         <button class="pt-link" type="button" id="ptThemeOpen" data-settings-open="theme">테마</button>
@@ -700,7 +778,7 @@ mask:radial-gradient(circle 7px at calc(100% - var(--stub)) 0,#0000 97%,#000),ra
       <section class="tab-panel" id="pairPanel">
         <div id="ptTicketHead">
           <header class="archive-head"><h2 class="archive-title">PAIR ROOM</h2><span class="archive-count" id="ptTicketCount">0 PAIRS</span></header>
-          <div class="tk-add-row"><button type="button" class="primary small" id="ptTicketAdd">페어 추가</button></div>
+          <div class="tk-add-row"><button type="button" class="small" id="ptTicketOrder">순서</button><button type="button" class="primary small" id="ptTicketAdd">페어 추가</button></div>
         </div>
         <div id="ptTicketList"></div>
         <input type="file" id="ptTicketFile" accept="image/*" hidden>
@@ -1083,7 +1161,7 @@ mask:radial-gradient(circle 7px at calc(100% - var(--stub)) 0,#0000 97%,#000),ra
 
                 <section class="version-box" aria-label="프롬프트 버전 관리">
                   <div class="block-head">
-                    <span class="field-label">프롬프트 버전</span>
+                    <div class="ver-head"><span class="field-label">프롬프트 버전</span><button class="oa" id="backupVerPrev" type="button" aria-label="고른 버전을 앞으로"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M6.5 1.5L3 5l3.5 3.5"/></svg></button><button class="oa" id="backupVerNext" type="button" aria-label="고른 버전을 뒤로"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 1.5L7 5 3.5 8.5"/></svg></button></div>
                     <div class="inline-actions">
                       <button class="small" id="backupAddVersion" type="button">+ 버전</button>
                       <button class="small" id="backupDeleteVersion" type="button">− 버전</button>
@@ -7779,8 +7857,16 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
     PT_FEMALE_LOOKS.forEach(look => look.style.forEach(s => PT_FLOOK_BY_STYLE.set(s.toLowerCase(), look)));
 
     // ===== 버전 · 수정 내역 =====
-    const PT_APP_VERSION = 'v17';
+    const PT_APP_VERSION = 'v18';
     const PT_CHANGELOG = [
+      { v: 'v18', date: '2026-12-20', items: [
+        '백업 프롬프트 버전 순서를 제목 옆 화살표로 바꿀 수 있어요.',
+        '프롬프트 블록마다 위·아래 버튼으로 순서를 바꿀 수 있어요.',
+        'PAIR 목록의 순서 버튼으로 페어 순서를 바꿀 수 있어요.',
+        '한 페어에 디데이를 여러 개 넣고, 티켓에 보일 날짜를 고를 수 있어요. 페어 화면에는 영수증·포스터 카드로 모아 보여요.',
+        '티켓 꾸밈: 도장, 표 번호 줄, 세로쓰기, 한자 날짜·숫자, 펀치 구멍.',
+        '중국어·한자·일본어·영문 글꼴을 추가했어요.'
+      ] },
       { v: 'v17', date: '2026-12-20', items: [
         '로그아웃하면 이 기기에서 계정 자료(글·사진·설정·페어)를 지움 — 저장 안 된 변경은 먼저 계정에 올리고, 다시 로그인하면 그대로 불러옴'
       ] },
@@ -7909,12 +7995,13 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
     const PT_TICKET_KEY = 'promptToolbox.pairs';
     const PT_TICKET_SWATCHES = ['#b0525f', '#f3e2e6', '#3b2a30', '#2f3550', '#6f7486', '#e6f1fb', '#e1f5ee', '#faeeda', '#ffffff', '#2c2c2c'];
     const PT_TEXT_SWATCHES = ['#ffffff', '#2b2125', '#b0525f', '#f2b8c3', '#8f7f83', '#d9c9a3'];
-    const PT_TEXT_COLORS = [['cName', '페어명'], ['cSub', '페어명 아래 작은 글'], ['cLine', '사진 위 문장'], ['cMemo', '디데이 위 글'], ['cSym', '기호'], ['cDay', 'DAY'], ['cNum', '일수'], ['cDate', '날짜']];
+    const PT_TEXT_COLORS = [['cName', '페어명'], ['cSub', '페어명 아래 작은 글'], ['cLine', '사진 위 문장'], ['cMemo', '디데이 위 글'], ['cSym', '기호'], ['cDay', 'DAY'], ['cNum', '일수'], ['cDate', '날짜'], ['cStamp', '도장'], ['cMeta', '표 번호 줄']];
     let ptTickets = loadStorage(PT_TICKET_KEY, null);
     if (!Array.isArray(ptTickets)) ptTickets = [];
     let ptTicketView = null;   // 열어 둔 페어 페이지
     let ptTicketEdit = false;  // 페어 페이지에서 편집 중인지
     let ptTicketPhoto = null;  // 크게 보는 갤러리 사진
+    let ptTicketOrder = false; // 페어 순서 바꾸는 중인지
     const PT_BANNER_KEY = 'promptToolbox.pairBanner';
     let ptBannerId = loadStorage(PT_BANNER_KEY, '') || '';
 
@@ -7989,6 +8076,40 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
       const l = (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
       return l < 0.6 ? ['#ffffff', 'rgba(255,255,255,.72)', '#ffffff'] : ['#2b2125', 'rgba(43,33,37,.55)', ''];
     }
+    // --- 디데이 여러 개 ---
+    function ptTkDates(t) {
+      if (!Array.isArray(t.dates) || !t.dates.length) {
+        t.dates = [{ id: 'd0', name: '시작일', date: t.date || '', mode: 'since', style: 'rc' }];
+        t.dmain = 'd0';
+      }
+      if (!t.dates.some(d => d.id === t.dmain)) t.dmain = t.dates[0].id;
+      return t.dates;
+    }
+    function ptTkMain(t) { const ds = ptTkDates(t); return ds.find(d => d.id === t.dmain) || ds[0]; }
+    function ptTkUntil(date) { // 매년 돌아오는 날까지 남은 날
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date || ''); if (!m) return null;
+      const now = new Date(); now.setHours(0, 0, 0, 0);
+      let next = new Date(now.getFullYear(), Number(m[2]) - 1, Number(m[3]));
+      if (next < now) next = new Date(now.getFullYear() + 1, Number(m[2]) - 1, Number(m[3]));
+      return Math.round((next - now) / 86400000);
+    }
+    function ptTkCount(d) { // [숫자, 단위, 설명]
+      if (d.mode === 'yearly') { const n = ptTkUntil(d.date); return n === null ? ['—', '', ''] : [n === 0 ? 'D-DAY' : 'D-' + n, '', '다음 기념일까지']; }
+      const days = ptTkDays(d.date);
+      if (days === null) return ['—', '', ''];
+      return days >= 1 ? [String(days), '일', '함께한 날'] : ['D-' + (1 - days), '', '남은 날'];
+    }
+    const ptTkFmt = d => d.date ? (d.mode === 'yearly' ? '매년 ' + d.date.slice(5).replace('-', '.') : d.date.replace(/-/g, '.')) : '';
+    // 한자 표기
+    const PT_HAN_DIGIT = '〇一二三四五六七八九';
+    const ptTkHanNum = v => String(v).replace(/\d/g, c => PT_HAN_DIGIT[c]);
+    const PT_HAN_MONTH = ['正月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '冬月', '臘月'];
+    function ptTkHanDate(y, m) {
+      const stem = '甲乙丙丁戊己庚辛壬癸'[((y - 4) % 10 + 10) % 10], branch = '子丑寅卯辰巳午未申酉戌亥'[((y - 4) % 12 + 12) % 12];
+      return `${stem}${branch} ${PT_HAN_MONTH[m - 1]}`;
+    }
+
+    function ptTkSyncDate(t) { const m = ptTkMain(t); if (m.mode !== 'yearly') t.date = m.date; } // 예전 저장 형식과 맞추기
     function ptTkSave() {
       try { localStorage.setItem(ROOM_STORAGE_PREFIX + PT_TICKET_KEY, JSON.stringify(ptTickets)); return true; }
       catch (e) { setStatus('저장하지 못했어요. 저장 공간을 확인해 주세요.'); return false; }
@@ -8010,18 +8131,27 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
     function ptTkTicketHtml(t) {
       const color = ptTkHex(t.color);
       const [ink, sub, num] = ptTkInk(color);
-      const days = ptTkDays(t.date);
-      const dayText = days === null ? '—' : (days >= 1 ? String(days) : `-${1 - days}`);
+      const md = ptTkMain(t);
+      const han = t.numStyle === 'han';
+      let dayText;
+      if (md.mode === 'yearly') { const n = ptTkUntil(md.date); dayText = n === null ? '—' : (n === 0 ? 'D-DAY' : 'D-' + n); }
+      else { const days = ptTkDays(md.date); dayText = days === null ? '—' : (days >= 1 ? String(days) : `-${1 - days}`); }
+      if (han) dayText = ptTkHanNum(dayText);
       const c = k => ptTkCol(t[k]) ? ` style="color:${t[k]}"` : '';
       const sym = t.sym ? `<span class="tk-sym" style="font-size:${Number(t.symSize) || 5.5}px${ptTkCol(t.cSym) ? ';color:' + t.cSym : ''}">${ptTkEsc(t.sym)}</span>` : '';
       const memo = t.memo ? `<div class="tk-memo${t.symAlign === 'left' ? ' left' : ''}"><div class="tk-mw">${sym}<span class="tk-mt"${c('cMemo')}>${ptTkEsc(t.memo)}</span></div></div>` : '';
-      const line = t.line ? `<div class="tk-line${t.lineAlign === 'right' ? ' right' : ''}" style="${ptTkFont(t.fSub)}${ptTkOff(t.lineDX, t.lineDY)}font-size:${Number(t.lineSize) || 9}px${ptTkCol(t.cLine) ? ';color:' + t.cLine : ''}">${ptTkEsc(t.line)}</div>` : '';
-      const start = t.date ? t.date.replace(/-/g, '.') : '';
+      const line = t.line ? `<div class="tk-line${t.lineAlign === 'right' ? ' right' : ''}${t.lineDir === 'v' ? ' vert' : ''}" style="${ptTkFont(t.fSub)}${ptTkOff(t.lineDX, t.lineDY)}font-size:${Number(t.lineSize) || 9}px${ptTkCol(t.cLine) ? ';color:' + t.cLine : ''}">${ptTkEsc(t.line)}</div>` : '';
+      let start = md.date ? (md.mode === 'yearly' ? md.date.slice(5).replace('-', '.') : md.date.replace(/-/g, '.')) : '';
+      let today = ptTkToday();
+      if (han && md.date) { const [y, m] = md.date.split('-').map(Number); start = md.mode === 'yearly' ? PT_HAN_MONTH[m - 1] + ' ' + ptTkHanNum(md.date.slice(8)) : ptTkHanDate(y, m); const n = new Date(); today = ptTkHanDate(n.getFullYear(), n.getMonth() + 1); }
+      const stampCol = ptTkCol(t.cStamp) ? `color:${t.cStamp};` : '';
+      const stamp = t.stamp ? `<div class="tk-stamp${t.stampAt === 'stub' ? ' at-stub' : ''}" style="${ptTkFont(t.fStamp)}${stampCol}"><span>${ptTkEsc(t.stamp)}${t.stampSub ? `<small>${ptTkEsc(t.stampSub)}</small>` : ''}</span></div>` : '';
+      const meta = t.meta ? `<div class="tk-meta" style="${ptTkFont(t.fStamp)}${ptTkCol(t.cMeta) ? 'color:' + t.cMeta : ''}">${ptTkEsc(t.meta)}</div>` : '';
       const back = ptTkCol(t.cBack) || (t.textBack === 'band' ? color : '#000000');
       const bandInk = ptTkInk(back)[0];
       return `<div class="pt-ticket${t.img ? '' : ' noimg'}${t.memo ? '' : ' nomemo'}${t.textBack ? ' tk-tb-' + t.textBack : ''}" style="--tk-back:${back};--tk-bink:${bandInk};--tk-alpha:${Math.max(0, Math.min(100, t.bandAlpha ?? 82))}%;--tk-c:${color};--tk-ink:${ink};--tk-sub:${sub};--tk-num:${num || 'var(--accent)'}">
-        <div class="tk-ph">${ptTkImgTag(t, 'tk-img')}${line}<div class="tk-nb" style="${ptTkOff(t.nameDX, t.nameDY)}"><div class="tk-pn" style="${ptTkFont(t.fName)}${ptTkCol(t.cName) ? 'color:' + t.cName : ''}">${ptTkEsc(t.name || '페어명')}</div>${t.sub ? `<div class="tk-sub" style="${ptTkFont(t.fSub)}${ptTkCol(t.cSub) ? 'color:' + t.cSub : ''}">${ptTkEsc(t.sub)}</div>` : ''}</div></div>
-        <div class="tk-stub" style="${ptTkFont(t.fStub)}">${memo}<div class="tk-ctr">${t.memo ? '' : sym}<div class="tk-lb"${c('cDay')}>DAY</div><div class="tk-n"${c('cNum')}>${dayText}</div>${start ? `<div class="tk-dt"${c('cDate')}><span class="d1">${start}</span><svg viewBox="0 0 6 12" aria-hidden="true"><line x1="6" y1="0" x2="0" y2="12"/></svg><span class="d2">${ptTkToday()}</span></div>` : ''}</div></div>
+        <div class="tk-ph">${ptTkImgTag(t, 'tk-img')}${meta}${line}${t.stampAt === 'stub' ? '' : stamp}<div class="tk-nb" style="${ptTkOff(t.nameDX, t.nameDY)}"><div class="tk-pn" style="${ptTkFont(t.fName)}${ptTkCol(t.cName) ? 'color:' + t.cName : ''}">${ptTkEsc(t.name || '페어명')}</div>${t.sub ? `<div class="tk-sub" style="${ptTkFont(t.fSub)}${ptTkCol(t.cSub) ? 'color:' + t.cSub : ''}">${ptTkEsc(t.sub)}</div>` : ''}</div></div>
+        <div class="tk-stub${han ? ' han' : ''}" style="${ptTkFont(t.fStub)}">${t.punch ? '<i class="tk-punch" aria-hidden="true"></i>' : ''}${t.stampAt === 'stub' ? stamp : ''}${memo}<div class="tk-ctr">${t.memo ? '' : sym}<div class="tk-lb"${c('cDay')}>${han ? '日' : 'DAY'}</div><div class="tk-n"${c('cNum')}>${dayText}</div>${start ? `<div class="tk-dt"${c('cDate')}><span class="d1">${start}</span><svg viewBox="0 0 6 12" aria-hidden="true"><line x1="6" y1="0" x2="0" y2="12"/></svg><span class="d2">${today}</span></div>` : ''}</div></div>
       </div>`;
     }
 
@@ -8035,6 +8165,28 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
       const ok = [...(t.img ? ['img'] : []), 'name', ...(t.line ? ['line'] : [])];
       if (!ok.includes(ptTkMoveTarget)) ptTkMoveTarget = ok[0];
       return ptTkMoveTarget;
+    }
+    const PT_DD_STYLES = [['rc', '영수증'], ['po', '포스터']];
+    function ptTkDatesEditor(t) {
+      const ds = ptTkDates(t); const gal = Array.isArray(t.gallery) ? t.gallery : [];
+      return `<div class="tk-sec">디데이 <span>동그라미를 누른 날짜가 티켓에 보여요</span></div>
+        ${ds.map((d, i) => `<div class="tk-dd" data-did="${ptTkEsc(d.id)}">
+          <div class="tk-dd-r1"><button type="button" class="tk-dd-main${d.id === t.dmain ? ' on' : ''}" data-dd-act="main" aria-label="티켓에 보이기"></button><input type="text" class="tk-ddin" data-dk="name" value="${ptTkEsc(d.name)}" placeholder="날짜 이름"><input type="date" class="tk-ddin" data-dk="date" value="${ptTkEsc(d.date)}"></div>
+          <div class="tk-dd-r2"><div class="pt-seg tk-seg" data-dd-seg="mode">${[['since', '지난 날'], ['yearly', '매년']].map(([v, l]) => `<button type="button" data-v="${v}" class="${(d.mode || 'since') === v ? 'active' : ''}">${l}</button>`).join('')}</div><div class="pt-seg tk-seg" data-dd-seg="style">${PT_DD_STYLES.map(([v, l]) => `<button type="button" data-v="${v}" class="${(d.style || 'rc') === v ? 'active' : ''}">${l}</button>`).join('')}</div><span class="tk-dd-mv"><button type="button" class="oa" data-dd-act="up" aria-label="위로"${i ? '' : ' disabled'}><svg viewBox="0 0 10 10"><path d="M1.5 6.5L5 3l3.5 3.5"/></svg></button><button type="button" class="oa" data-dd-act="down" aria-label="아래로"${i < ds.length - 1 ? '' : ' disabled'}><svg viewBox="0 0 10 10"><path d="M1.5 3.5L5 7l3.5-3.5"/></svg></button><button type="button" class="oa" data-dd-act="del" aria-label="지우기"${ds.length > 1 ? '' : ' disabled'}><svg viewBox="0 0 10 10"><path d="M2.5 2.5l5 5M7.5 2.5l-5 5"/></svg></button></span></div>
+          ${d.style === 'po' ? `<div class="tk-dd-r3"><span>포스터 사진</span><div class="tk-dd-ph">${[['', '티켓 사진'], ...gal.map((id, n) => [id, String(n + 1)])].map(([id, l]) => `<button type="button" data-dd-act="photo" data-ph="${ptTkEsc(id)}" class="${(d.photo || '') === id ? 'on' : ''}">${id ? `<img data-img="${ptTkEsc(id)}" alt="사진 ${l}">` : l}</button>`).join('')}</div></div>` : ''}
+        </div>`).join('')}
+        <div class="tk-dd-add"><button type="button" class="small" data-dd-act="add">+ 날짜 추가</button></div>`;
+    }
+    function ptTkDdCards(t) {
+      const ds = ptTkDates(t);
+      return ds.map((d, i) => {
+        const [num, unit, cap] = ptTkCount(d); const no = 'NO.' + String(i + 1).padStart(4, '0');
+        if (d.style === 'po') {
+          const ph = d.photo && (t.gallery || []).includes(d.photo) ? d.photo : t.img;
+          return `<div class="tk-dc tk-dc-po" style="--c:${ptTkHex(t.color)}">${ph ? `<img data-img="${ptTkEsc(ph)}" alt="">` : ''}<div class="tk-dc-top">${ptTkEsc(ptTkFmt(d))}</div><div class="tk-dc-tx" style="color:${ptTkInk(ptTkHex(t.color))[0]}"><small>${ptTkEsc(d.name || '날짜')}</small><b>${num}${unit}</b></div></div>`;
+        }
+        return `<div class="tk-dc-w"><div class="tk-dc tk-dc-rc" style="--c:${ptTkHex(t.color)}"><div class="h"><span>${no}</span><span>RECEIPT</span></div><hr><div class="l">${ptTkEsc(d.name || '날짜')}</div><div class="l s"><span>날짜</span><span>${ptTkEsc(ptTkFmt(d))}</span></div><div class="l s"><span>오늘</span><span>${ptTkToday()}</span></div><div class="t"><small>${cap}</small><b>${num}${unit}</b></div></div></div>`;
+      }).join('');
     }
     function ptTkEditorHtml(t) {
       const color = ptTkHex(t.color);
@@ -8057,7 +8209,7 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
         ${adj}
         <div class="theme-row"><label>페어명</label><input type="text" class="tk-in" data-k="name" value="${ptTkEsc(t.name)}" placeholder="페어명"></div>
         <div class="theme-row"><label>페어명 아래 작은 글</label><input type="text" class="tk-in" data-k="sub" value="${ptTkEsc(t.sub)}" placeholder="비워도 돼요"></div>
-        <div class="theme-row"><label>시작일</label><input type="date" class="tk-in" data-k="date" value="${ptTkEsc(t.date)}"></div>
+        ${ptTkDatesEditor(t)}
         <div class="theme-row"><label>티켓 사진</label><button type="button" class="small" data-tk-act="img">${t.img ? '바꾸기' : '올리기'}</button>${t.img ? '<button type="button" class="small" data-tk-act="imgdel">지우기</button>' : ''}</div>
         <div class="theme-row"><label>사진 위 글자 받침</label>${seg('textBack', t.textBack || '', [['', '기본'], ['shadow', '그림자'], ['outline', '테두리'], ['band', '띠']])}</div>
         ${t.textBack ? ptTkColorRow('cBack', t.textBack === 'band' ? '띠 색' : t.textBack === 'outline' ? '테두리 색' : '그림자 색', t.cBack, ['#000000', '#ffffff', '#2b2125', '#b0525f', '#f3e2e6', '#2f3550']) : ''}
@@ -8065,16 +8217,25 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
         <div class="theme-row"><label>사진 위 문장</label><input type="text" class="tk-in" data-k="line" value="${ptTkEsc(t.line)}" placeholder="비워도 돼요"></div>
         <div class="theme-row"><label>문장 크기</label><input type="range" class="tk-in" data-k="lineSize" min="5" max="14" step="0.5" value="${Number(t.lineSize) || 9}"><output>${Number(t.lineSize) || 9}px</output></div>
         <div class="theme-row"><label>문장 정렬</label>${seg('lineAlign', t.lineAlign, [['left', '왼쪽'], ['right', '오른쪽']])}</div>
+        <div class="theme-row"><label>문장 방향</label>${seg('lineDir', t.lineDir || 'h', [['h', '가로'], ['v', '세로']])}</div>
         <div class="theme-row"><label>디데이 위 글</label><input type="text" class="tk-in" data-k="memo" value="${ptTkEsc(t.memo)}" placeholder="비워도 돼요"></div>
         <div class="theme-row"><label>기호</label><input type="text" class="tk-in" data-k="sym" value="${ptTkEsc(t.sym)}" placeholder="✦ ♡ ⋆ 등"></div>
         <div class="theme-row"><label>기호 크기</label><input type="range" class="tk-in" data-k="symSize" min="4" max="12" step="0.5" value="${Number(t.symSize) || 5.5}"><output>${Number(t.symSize) || 5.5}px</output></div>
         <div class="theme-row"><label>기호 정렬</label>${seg('symAlign', t.symAlign, [['center', '가운데'], ['left', '왼쪽']])}</div>
         <div class="theme-row"><label>티켓 색</label><input type="color" class="tk-pick" value="${color}" aria-label="직접 색 고르기"><input type="text" class="tk-hex" value="${color}" aria-label="색 코드"></div>
         <div class="tk-swatches">${PT_TICKET_SWATCHES.map(c => `<button type="button" data-c="${c}" style="background:${c}" class="${c === color ? 'on' : ''}" aria-label="${c}"></button>`).join('')}</div>
+        <div class="tk-sec">꾸밈</div>
+        <div class="theme-row"><label>도장 글자</label><input type="text" class="tk-in" data-k="stamp" value="${ptTkEsc(t.stamp)}" placeholder="비우면 도장 없음"></div>
+        <div class="theme-row"><label>도장 작은 글</label><input type="text" class="tk-in" data-k="stampSub" value="${ptTkEsc(t.stampSub)}" placeholder="비워도 돼요"></div>
+        <div class="theme-row"><label>도장 자리</label>${seg('stampAt', t.stampAt || 'photo', [['photo', '사진'], ['stub', '날짜칸']])}</div>
+        <div class="theme-row"><label>표 번호 줄</label><input type="text" class="tk-in" data-k="meta" value="${ptTkEsc(t.meta)}" placeholder="NO. 0001  ROW A  SEAT 07"></div>
+        <div class="theme-row"><label>날짜칸 표기</label>${seg('numStyle', t.numStyle || 'num', [['num', '숫자'], ['han', '한자']])}</div>
+        <div class="theme-row"><label>펀치 구멍</label>${seg('punch', t.punch ? '1' : '0', [['0', '없음'], ['1', '있음']])}</div>
         <div class="tk-sec">글꼴 <span>설정 › 글꼴에서 불러온 눈누 글꼴도 골라져요</span></div>
         ${fontSel('fName', '페어명')}
         ${fontSel('fSub', '작은 글·사진 위 문장')}
         ${fontSel('fStub', '날짜칸')}
+        ${fontSel('fStamp', '도장·표 번호 줄')}
         <div class="tk-sec">글자 색 <span>비우면 자동</span></div>
         ${PT_TEXT_COLORS.map(([k, l]) => ptTkColorRow(k, l, t[k], PT_TEXT_SWATCHES)).join('')}
         <div class="tk-sec">소개</div>
@@ -8088,7 +8249,8 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
       const big = ptTicketPhoto && gal.includes(ptTicketPhoto) ? `<div class="tk-big"><img data-img="${ptTkEsc(ptTicketPhoto)}" alt=""><div class="tk-big-foot"><button type="button" class="small" data-tk-act="gdel">지우기</button><button type="button" class="small" data-tk-act="gcover">티켓 사진으로</button><button type="button" class="small" data-tk-act="gclose">닫기</button></div></div>` : '';
       return `<div class="tk-detail-top"><button type="button" class="small" data-tk-act="back">← 목록</button>${ptTicketEdit ? '' : '<button type="button" class="small primary" data-tk-act="edit">편집</button>'}</div>
         <div class="tk-item" data-id="${t.id}">${ptTicketEdit ? ptTkEditorHtml(t) : `<div class="tk-hit">${ptTkTicketHtml(t)}</div>`}</div>
-        ${ptTicketEdit ? '' : `<button type="button" class="tk-fold" data-tk-act="fold" aria-expanded="${t.introFold ? 'false' : 'true'}">소개<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button>${t.introFold ? '' : (t.intro ? `<p class="tk-intro">${ptTkEsc(t.intro)}</p>` : '<p class="tk-intro empty">소개가 없어요. 편집에서 적을 수 있어요.</p>')}
+        ${ptTicketEdit ? '' : `<button type="button" class="tk-fold" data-tk-act="ddfold" aria-expanded="${t.ddFold ? 'false' : 'true'}">디데이<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button>${t.ddFold ? '' : `<div class="tk-dgrid">${ptTkDdCards(t)}</div>`}
+        <button type="button" class="tk-fold" data-tk-act="fold" aria-expanded="${t.introFold ? 'false' : 'true'}">소개<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button>${t.introFold ? '' : (t.intro ? `<p class="tk-intro">${ptTkEsc(t.intro)}</p>` : '<p class="tk-intro empty">소개가 없어요. 편집에서 적을 수 있어요.</p>')}
         <div class="tk-sec">사진 ${gal.length}</div>${big}
         ${gal.length ? `<div class="tk-gal">${gal.map(id => `<button type="button" data-tk-photo="${ptTkEsc(id)}" class="${id === ptTicketPhoto ? 'on' : ''}"><img data-img="${ptTkEsc(id)}" alt=""></button>`).join('')}</div>` : '<p class="tk-intro empty">아직 사진이 없어요.</p>'}
         <div class="tk-gal-foot"><button type="button" class="small" data-tk-act="gadd">사진 추가</button></div>`}`;
@@ -8118,6 +8280,11 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
       if (t) { list.innerHTML = ptTkDetailHtml(t); ptTkFillImgs(list); return; }
       document.getElementById('ptTicketCount').textContent = `${ptTickets.length} ${ptTickets.length === 1 ? 'PAIR' : 'PAIRS'}`;
       if (!ptTickets.length) { list.innerHTML = '<p class="tk-empty">페어 추가를 눌러 첫 티켓을 만들어 보세요.</p>'; return; }
+      document.getElementById('ptTicketHead').querySelector('.tk-add-row').classList.toggle('hidden', ptTicketOrder);
+      if (ptTicketOrder) {
+        list.innerHTML = `<div class="tk-ord-bar"><span>화살표로 순서를 바꿔요</span><button type="button" class="small primary" data-tk-act="orderdone">완료</button></div>` + ptTickets.map((x, i) => `<div class="tk-ord" data-id="${x.id}"><span class="tk-ord-th" style="background:${ptTkHex(x.color)}">${x.img ? `<img data-img="${ptTkEsc(x.img)}" alt="">` : ''}</span><span class="tk-ord-tx"><b>${ptTkEsc(x.name || '페어명')}</b>${x.sub ? `<small>${ptTkEsc(x.sub)}</small>` : ''}</span><button type="button" class="small icon-button blk-mv" data-ord="-1" aria-label="위로"${i ? '' : ' disabled'}><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 6.5L5 3l3.5 3.5"/></svg></button><button type="button" class="small icon-button blk-mv" data-ord="1" aria-label="아래로"${i < ptTickets.length - 1 ? '' : ' disabled'}><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5"/></svg></button></div>`).join('');
+        ptTkFillImgs(list); return;
+      }
       list.innerHTML = ptTickets.map(x => `<div class="tk-item" data-id="${x.id}"><button type="button" class="tk-hit" data-tk-open aria-label="${ptTkEsc(x.name || '페어')} 열기">${ptTkTicketHtml(x)}</button></div>`).join('');
       ptTkFillImgs(list);
     }
@@ -8139,21 +8306,42 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
       let fileMode = null;
       const cur = () => ptTickets.find(x => x.id === ptTicketView);
       document.getElementById('ptTicketAdd').addEventListener('click', () => {
-        const t = { id: 'p' + Date.now().toString(36), name: '', sub: '', date: ptTkToday().replace(/\./g, '-'), color: '#b0525f', symSize: 5.5, gallery: [] };
-        ptTickets.unshift(t); ptTicketView = t.id; ptTicketEdit = true; ptTkSave(); ptTicketRender(); window.scrollTo(0, 0);
+        const t = { id: 'p' + Date.now().toString(36), name: '', sub: '', date: ptTkToday().replace(/\./g, '-'), color: '#b0525f', symSize: 5.5, gallery: [] }; ptTkDates(t);
+        ptTickets.unshift(t); ptTicketOrder = false; ptTicketView = t.id; ptTicketEdit = true; ptTkSave(); ptTicketRender(); window.scrollTo(0, 0);
       });
+      document.getElementById('ptTicketOrder')?.addEventListener('click', () => { if (ptTickets.length < 2) { setStatus('페어가 두 개 이상일 때 순서를 바꿀 수 있어요.'); return; } ptTicketOrder = true; ptTicketRender(); });
       const list = document.getElementById('ptTicketList');
       list.addEventListener('click', e => {
+        const ord = e.target.closest('[data-ord]');
+        if (ord) { const id = ord.closest('.tk-ord').dataset.id; const i = ptTickets.findIndex(x => x.id === id), j = i + Number(ord.dataset.ord); if (i < 0 || j < 0 || j >= ptTickets.length) return; [ptTickets[i], ptTickets[j]] = [ptTickets[j], ptTickets[i]]; ptTkSave(); ptTicketRender(); ptBannerRender(); return; }
+        if (e.target.closest('[data-tk-act="orderdone"]')) { ptTicketOrder = false; ptTicketRender(); return; }
         const open = e.target.closest('[data-tk-open]');
         if (open) { ptTicketView = open.closest('.tk-item').dataset.id; ptTicketEdit = false; ptTicketPhoto = null; ptTicketRender(); window.scrollTo(0, 0); return; }
         const t = cur(); if (!t) return;
         const ph = e.target.closest('[data-tk-photo]');
         if (ph) { ptTicketPhoto = ptTicketPhoto === ph.dataset.tkPhoto ? null : ph.dataset.tkPhoto; ptTicketRender(); return; }
+        const keepY = fn => { const y = window.scrollY; fn(); window.scrollTo(0, y); };
+        const ddSeg = e.target.closest('[data-dd-seg] button');
+        const ddAct = e.target.closest('[data-dd-act]');
+        if (ddSeg || ddAct) {
+          const ds = ptTkDates(t);
+          if (ddAct && ddAct.dataset.ddAct === 'add') { const d = { id: 'd' + Date.now().toString(36), name: '', date: ptTkToday().replace(/\./g, '-'), mode: 'since', style: 'rc' }; ds.push(d); ptTkSave(); keepY(ptTicketRender); return; }
+          const box = (ddSeg || ddAct).closest('.tk-dd'); const i = ds.findIndex(d => d.id === box.dataset.did); if (i < 0) return; const d = ds[i];
+          if (ddSeg) d[ddSeg.parentElement.dataset.ddSeg] = ddSeg.dataset.v;
+          else { const a = ddAct.dataset.ddAct;
+            if (a === 'main') t.dmain = d.id;
+            else if (a === 'up' && i > 0) [ds[i - 1], ds[i]] = [ds[i], ds[i - 1]];
+            else if (a === 'down' && i < ds.length - 1) [ds[i + 1], ds[i]] = [ds[i], ds[i + 1]];
+            else if (a === 'del' && ds.length > 1) { if (!confirm(`“${d.name || '이 날짜'}”를 지울까요?`)) return; ds.splice(i, 1); }
+            else if (a === 'photo') d.photo = ddAct.dataset.ph || '';
+          }
+          ptTkSyncDate(t); ptTkSave(); keepY(ptTicketRender); return;
+        }
         const mvBtn = e.target.closest('[data-tk-move] button');
         if (mvBtn) { ptTkMoveTarget = mvBtn.dataset.v; const y = window.scrollY; ptTicketRender(); window.scrollTo(0, y); return; }
         const segBtn = e.target.closest('[data-tk-seg] button');
         if (segBtn && segBtn.parentElement.dataset.tkSeg === 'textBack') { t.textBack = segBtn.dataset.v; ptTkSave(); const y = window.scrollY; ptTicketRender(); window.scrollTo(0, y); return; }
-        if (segBtn) { const seg = segBtn.parentElement; t[seg.dataset.tkSeg] = segBtn.dataset.v; seg.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === segBtn)); ptTkSave(); ptTkRefreshTicket(t); return; }
+        if (segBtn) { const seg = segBtn.parentElement; t[seg.dataset.tkSeg] = seg.dataset.tkSeg === 'punch' ? segBtn.dataset.v === '1' : segBtn.dataset.v; seg.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === segBtn)); ptTkSave(); ptTkRefreshTicket(t); return; }
         const mini = e.target.closest('.tk-mini button');
         if (mini) { const k = mini.dataset.ck; t[k] = t[k] === mini.dataset.c ? '' : mini.dataset.c; ptTkSave(); const row = mini.closest('.tk-crow'); row.querySelectorAll('.tk-mini button').forEach(b => b.classList.toggle('on', b.dataset.c === t[k])); row.querySelector('.tk-chex').value = t[k]; if (t[k]) row.querySelector('.tk-cpick').value = t[k]; ptTkRefreshTicket(t); return; }
         const sw = e.target.closest('.tk-swatches button');
@@ -8170,6 +8358,7 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
         else if (act === 'img') { fileMode = 'cover'; file.multiple = false; file.click(); }
         else if (act === 'imgdel') { if (!(t.gallery || []).includes(t.img)) ptTkDrop(t.img); delete t.img; ptTkSave(); ptTicketRender(); }
         else if (act === 'reset') { const mv = ptTkMove(t); if (mv === 'img') { t.px = 50; t.py = 50; t.zoom = 100; } else if (mv === 'line') { t.lineDX = 0; t.lineDY = 0; } else { t.nameDX = 0; t.nameDY = 0; } ptTkSave(); ptTicketRender(); }
+        else if (act === 'ddfold') { t.ddFold = !t.ddFold; ptTkSave(); keepY(ptTicketRender); }
         else if (act === 'fold') { t.introFold = !t.introFold; ptTkSave(); ptTicketRender(); }
         else if (act === 'gadd') { fileMode = 'gallery'; file.multiple = true; file.click(); }
         else if (act === 'gclose') { ptTicketPhoto = null; ptTicketRender(); }
@@ -8182,6 +8371,10 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
       });
       list.addEventListener('input', e => {
         const t = cur(); if (!t) return;
+        if (e.target.classList.contains('tk-ddin')) {
+          const d = ptTkDates(t).find(x => x.id === e.target.closest('.tk-dd').dataset.did); if (!d) return;
+          d[e.target.dataset.dk] = e.target.value; ptTkSyncDate(t); ptTkSave(); ptTkRefreshTicket(t); return;
+        }
         if (e.target.classList.contains('tk-in')) {
           const k = e.target.dataset.k;
           if (e.target.classList.contains('tk-pos')) { t[k] = Number(e.target.value); e.target.nextElementSibling.textContent = e.target.value + (k === 'px' || k === 'py' ? '%' : 'px'); ptTkSave(); ptTkRefreshTicket(t, true); return; }
@@ -9387,7 +9580,8 @@ function applyBackupTemplate(template) {
           backupDraftBlocks = backupDraftBlocks.filter(entry => entry.id !== block.id);
           renderBackupDraftBlocks();
         });
-        top.append(label, copy, remove);
+        const ptMv = (dir, txt, tip) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'small icon-button blk-mv'; b.innerHTML = dir < 0 ? '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 6.5L5 3l3.5 3.5"/></svg>' : '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5"/></svg>'; b.title = tip; b.setAttribute('aria-label', tip); b.disabled = dir < 0 ? index === 0 : index === backupDraftBlocks.length - 1; b.addEventListener('click', () => { const j = index + dir; if (j < 0 || j >= backupDraftBlocks.length) return; const tmp = backupDraftBlocks[index]; backupDraftBlocks[index] = backupDraftBlocks[j]; backupDraftBlocks[j] = tmp; renderBackupDraftBlocks(); }); return b; };
+        top.append(label, ptMv(-1, '↑', '블록을 위로'), ptMv(1, '↓', '블록을 아래로'), copy, remove);
 
         const text = document.createElement('textarea');
         text.rows = 3;
@@ -10366,6 +10560,9 @@ function backupGetEntryVersions(entry) {
       });
 
       document.getElementById('backupAddVersion').addEventListener('click',backupAddVersion);
+      const ptVerMove=dir=>{backupSyncActiveVersion();const i=backupDraftVersions.findIndex(v=>String(v.id)===String(backupActiveVersionId));const j=i+dir;if(i<0||j<0||j>=backupDraftVersions.length)return;const tmp=backupDraftVersions[i];backupDraftVersions[i]=backupDraftVersions[j];backupDraftVersions[j]=tmp;backupRenderVersionTabs();};
+      document.getElementById('backupVerPrev')?.addEventListener('click',()=>ptVerMove(-1));
+      document.getElementById('backupVerNext')?.addEventListener('click',()=>ptVerMove(1));
       document.getElementById('backupDeleteVersion').addEventListener('click',backupDeleteActiveVersion);
       document.getElementById('backupVersionName').addEventListener('input',()=>{const active=backupDraftVersions.find(item=>item.id===backupActiveVersionId);if(active){active.name=document.getElementById('backupVersionName').value;const tab=[...document.querySelectorAll('#backupVersionTabs button')].find(button=>button.classList.contains('active'));if(tab)tab.textContent=active.name||'이름 없는 버전';}});
       document.getElementById('backupAddPromptBlock').addEventListener('click', () => {
@@ -10812,6 +11009,19 @@ function backupGetEntryVersions(entry) {
       ['notoserif','본명조 (Noto Serif KR)',"'Noto Serif KR'",'Noto+Serif+KR:wght@400;500;600;700'],
       ['gowunbatang','고운바탕',"'Gowun Batang'",'Gowun+Batang:wght@400;700'],
       ['hahmlet','함렛',"'Hahmlet'",'Hahmlet:wght@400;500;600;700'],
+      ['notoserifsc','중국어 · 본명조 SC (Noto Serif SC)',"'Noto Serif SC'",'Noto+Serif+SC:wght@400;600;700'],
+      ['mashanzheng','중국어 · 마산정 붓글씨 (Ma Shan Zheng)',"'Ma Shan Zheng'",'Ma+Shan+Zheng'],
+      ['longcang','중국어 · 룽창 손글씨 (Long Cang)',"'Long Cang'",'Long+Cang'],
+      ['zcoolxiaowei','중국어 · ZCOOL 샤오웨이 (ZCOOL XiaoWei)',"'ZCOOL XiaoWei'",'ZCOOL+XiaoWei'],
+      ['notoseriftc','한자 · 본명조 TC (Noto Serif TC)',"'Noto Serif TC'",'Noto+Serif+TC:wght@400;600;700'],
+      ['lxgwwenkaitc','한자 · 샤우원카이 TC (LXGW WenKai TC)',"'LXGW WenKai TC'",'LXGW+WenKai+TC:wght@400;700'],
+      ['shipporimincho','일본어 · 시포리 명조 (Shippori Mincho)',"'Shippori Mincho'",'Shippori+Mincho:wght@400;600;700'],
+      ['zenoldmincho','일본어 · 젠 올드 명조 (Zen Old Mincho)',"'Zen Old Mincho'",'Zen+Old+Mincho:wght@400;700'],
+      ['yujisyuku','일본어 · 유지 슈쿠 붓글씨 (Yuji Syuku)',"'Yuji Syuku'",'Yuji+Syuku'],
+      ['cormorant','영문 · 코모런트 가라몬드 (Cormorant Garamond)',"'Cormorant Garamond'",'Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400'],
+      ['bodonimoda','영문 · 보도니 모다 (Bodoni Moda)',"'Bodoni Moda'",'Bodoni+Moda:wght@400;600;700'],
+      ['cinzel','영문 · 시네젤 (Cinzel)',"'Cinzel'",'Cinzel:wght@400;600;700'],
+      ['greatvibes','영문 · 그레이트 바이브스 필기체 (Great Vibes)',"'Great Vibes'",'Great+Vibes'],
       ['system','기기 기본 글꼴','system-ui','']
     ];
     let ptFontState = loadStorage('promptToolbox.fontSettings', null);
