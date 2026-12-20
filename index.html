@@ -620,6 +620,26 @@ mask:radial-gradient(circle 7px at calc(100% - var(--stub)) 0,#0000 97%,#000),ra
 .tk-fold[aria-expanded="false"] svg{transform:rotate(-90deg)}
 .tk-frame .pt-ticket{cursor:default}
 .tk-adj .tk-move{margin:6px 0 2px}
+/* 사진 위 글자 받침 */
+.tk-seg[data-tk-seg="textBack"]{flex:0 0 200px}
+.pt-ticket.tk-tb-shadow .tk-pn,.pt-ticket.tk-tb-shadow .tk-sub,.pt-ticket.tk-tb-shadow .tk-line{text-shadow:0 1px 4px color-mix(in srgb,var(--tk-back) 65%,transparent),0 0 2px color-mix(in srgb,var(--tk-back) 50%,transparent)}
+.pt-ticket.tk-tb-outline .tk-pn,.pt-ticket.tk-tb-outline .tk-sub,.pt-ticket.tk-tb-outline .tk-line{text-shadow:none;-webkit-text-stroke:2px color-mix(in srgb,var(--tk-back) 70%,transparent);paint-order:stroke fill}
+.pt-ticket.tk-tb-band .tk-pn,.pt-ticket.tk-tb-band .tk-sub,.pt-ticket.tk-tb-band .tk-line{text-shadow:none;color:var(--tk-bink);opacity:1}
+.pt-ticket.tk-tb-band .tk-nb{align-self:flex-start;background:color-mix(in srgb,var(--tk-back) var(--tk-alpha),transparent);padding:5px 8px 6px;border-radius:4px;max-width:100%}
+.pt-ticket.tk-tb-band .tk-line{right:auto;max-width:calc(100% - 28px);background:color-mix(in srgb,var(--tk-back) var(--tk-alpha),transparent);padding:2px 6px;border-radius:3px}
+.pt-ticket.tk-tb-band .tk-line.right{left:auto;right:14px}
+.backup-cover-cat{position:absolute;left:6px;top:27px;background:var(--paper);color:var(--accent-ink);font-size:calc(9px * var(--fs,1));padding:1px 5px;border-radius:3px;opacity:.92}
+.backup-gallery-card.is-boutique .backup-cover-cat{top:6px}
+/* v16 로그인 (L1) */
+.lg .lg-acc{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:2px}
+.lg .lg-mail{font-size:calc(13px * var(--fs,1));font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.lg .lg-sub{font-size:calc(11px * var(--fs,1));color:var(--muted);margin-top:3px}
+.lg .lg-out{border:0;background:none;padding:0;height:auto;color:var(--muted);font-size:calc(11px * var(--fs,1));text-decoration:underline;text-underline-offset:2px;flex:none}
+.lg .lg-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
+.lg .lg-btns button{height:calc(30px * var(--fs,1));font-size:calc(12px * var(--fs,1))}
+.lg .lg-line{border-top:1px solid var(--line);margin:12px 0 0;padding-top:10px;display:flex;justify-content:space-between;align-items:center;font-size:calc(12px * var(--fs,1))}
+.lg .lg-seg{flex:0 0 110px;margin:0}
+.lg .lg-login{width:100%;height:34px;font-size:calc(12.5px * var(--fs,1));margin-top:10px}
 </style>
 </head>
 <body>
@@ -627,7 +647,7 @@ mask:radial-gradient(circle 7px at calc(100% - var(--stub)) 0,#0000 97%,#000),ra
     <header class="pt-header">
       <div class="pt-brand-wrap">
         <button class="pt-brand" type="button" data-route="home" aria-label="P. Toolbox 홈">TOOLBOX</button>
-        <button class="pt-ver" type="button" id="ptVersionBadge" aria-label="버전과 수정 내역 보기">v14</button>
+        <button class="pt-ver" type="button" id="ptVersionBadge" aria-label="버전과 수정 내역 보기">v16</button>
       </div>
       <div class="pt-header-actions">
         <button class="pt-link" type="button" id="ptThemeOpen" data-settings-open="theme">테마</button>
@@ -1244,6 +1264,11 @@ mask:radial-gradient(circle 7px at calc(100% - var(--stub)) 0,#0000 97%,#000),ra
           <div class="font-row"><input type="text" id="ptFontCustom" placeholder="구글 폰트 이름 · 예: Hahmlet" aria-label="구글 폰트 이름"><button type="button" id="ptFontAdd">추가</button></div>
           <p class="tiny-note">fonts.google.com에 있는 글꼴 이름을 그대로 적으면 불러와요.</p>
           <div class="font-preview" id="ptFontPreview">비 오는 골목, 우산 하나를 같이 쓰는 두 사람 · Aa 123</div>
+        </section>
+
+        <section class="settings-card lg" id="settingsCloud">
+          <h2 class="settings-title">로그인</h2>
+          <div id="ptCloudBody"></div>
         </section>
 
         <section class="settings-card" id="settingsData">
@@ -7196,6 +7221,19 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
         legwear: ['white crew socks', 'dress socks', 'no-show socks', 'ribbed crew socks'],
         footwear: ['minimal white sneakers', 'minimal leather sneakers', 'clean white leather sneakers', 'suede loafers', 'derby shoes', 'chelsea boots', 'black leather loafers', 'three-eye leather derby shoes'],
         bag: ['crossbody camera bag', 'laptop sleeve', 'compact crossbody bag', 'nylon crossbody bag', 'nylon tote bag', 'structured leather tote'] },
+      { name: '데일리 캐주얼',
+        style: ['korean oversized daily look', 'korean street casual', 'Pinterest-inspired casual fashion'],
+        top: ['oversized button-up shirt', 'boxy heavyweight tee', 'crewneck sweatshirt', 'oversized hoodie', 'striped long-sleeve tee', 'half-zip knit', 'plain white tee', 'oxford shirt worn untucked', 'quarter-zip sweatshirt', 'oversized knit cardigan'],
+        bottom: ['wide-leg jeans', 'straight-leg jeans', 'wide pleated slacks', 'cream chinos', 'balloon pants', 'dark indigo wide denim', 'tapered drawstring trousers'],
+        outerwear: ['MA-1 bomber jacket', 'boxy wool blouson', 'knit zip-up cardigan', 'oversized single-breasted coat', 'short padding jacket', 'harrington jacket', 'oversized trench coat', 'no additional outer layer, clean silhouette'],
+        fabric: ['matte cotton', 'washed cotton jersey', 'washed denim', 'soft cashmere knit'],
+        palette: ['heather gray and faded blue denim palette', 'beige tonal layering', 'all-black monochrome', 'navy and cream palette', 'olive green and ecru palette', 'charcoal gray and cool white palette'],
+        detail: ['rolled-up sleeves', 'untucked shirt', 'layered hem'],
+        headwear: ['unstructured six-panel cap', 'washed bucket hat', 'knit beanie', 'no headwear, clean hair silhouette'],
+        accessory: ['silver chain bracelet', 'ball chain necklace', 'leather watch with a slim dial', 'black square-frame glasses', 'wired earphones', 'crossbody phone pouch'],
+        legwear: ['white crew socks', 'ribbed crew socks', 'slouch socks'],
+        footwear: ['minimal white sneakers', 'new balance style dad sneakers', 'canvas low-tops', 'suede sneakers', 'clean white leather sneakers', 'suede loafers', 'gray retro running sneakers'],
+        bag: ['crossbody camera bag', 'nylon crossbody bag', 'eco bag over the shoulder', 'canvas tote bag', 'sling bag'] },
       { name: '남친룩·니트',
         style: ['korean boyfriend look', 'soft boy casual', 'pinterest boyfriend knit look', 'soft layered knit look for men', 'pinterest menswear daily look', 'layered knit casual', 'campus casual', 'Pinterest-inspired casual fashion'],
         top: ['cable-knit crewneck sweater', 'oversized chunky knit sweater', 'button-front knit cardigan', 'knit polo', 'striped knit sweater', 'oxford shirt worn untucked', 'striped poplin shirt', 'crisp white button-down shirt', 'striped long-sleeve tee', 'half-zip knit', 'fine-gauge crewneck knit', 'shawl-collar cardigan', 'corduroy overshirt', 'casual knit setup'],
@@ -7210,7 +7248,7 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
         footwear: ['white canvas sneakers with crew socks', 'retro court sneakers', 'suede loafers', 'black loafers paired with white crew socks', 'canvas low-tops', 'new balance style dad sneakers', 'suede sneakers'],
         bag: ['canvas tote bag', 'eco bag over the shoulder', 'messenger bag', 'canvas rucksack', 'crossbody camera bag', 'canvas tote with a keyring'] },
       { name: '오버핏 스트리트',
-        style: ['streetwear aesthetic', 'streetwear oversized', 'korean street casual', 'korean oversized daily look', 'skater casual', 'y2k fashion', 'Y2K pop', 'monochrome pattern-mix street style'],
+        style: ['streetwear aesthetic', 'streetwear oversized', 'skater casual', 'y2k fashion', 'Y2K pop', 'monochrome pattern-mix street style'],
         top: ['oversized graphic tee', 'oversized hoodie', 'zip-up hoodie', 'crewneck sweatshirt', 'faded vintage sweatshirt', 'layered long-sleeve under a short-sleeve tee', 'washed vintage band tee', 'oversized button-up shirt', 'boxy heavyweight tee', 'quarter-zip sweatshirt', 'basketball jersey'],
         bottom: ['wide-leg jeans', 'baggy jeans', 'cargo pants', 'parachute pants', 'balloon pants', 'jogger pants', 'distressed straight jeans', 'carpenter jeans', 'dark indigo wide denim', 'double-knee work pants'],
         outerwear: ['MA-1 bomber jacket', 'coach jacket', 'oversized varsity jacket', 'hooded varsity zip-up', 'oversized denim jacket', 'washed denim jacket', 'short padding jacket', 'windbreaker', 'oversized suede jacket', 'no additional outer layer, clean silhouette', 'zip-up work blouson'],
@@ -7236,17 +7274,17 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
         footwear: ['new balance style dad sneakers', 'gray retro running sneakers', 'suede clogs', 'sandals worn with socks', 'canvas low-tops', 'three-eye leather derby shoes', 'retro court sneakers'],
         bag: ['canvas tote bag', 'eco bag over the shoulder', 'large canvas tote bag', 'nylon messenger bag', 'compact sling pouch', 'canvas rucksack', 'nylon tote bag'] },
       { name: '아메카지·워크웨어',
-        style: ['amekaji workwear', 'japanese vintage americana', 'japanese workwear casual', 'military utility', 'western cowboy'],
+        style: ['amekaji workwear', 'japanese vintage americana', 'japanese workwear casual', 'military utility'],
         top: ['flannel check shirt', 'denim shirt', 'waffle-knit henley', 'pocket tee', 'washed vintage band tee', 'nordic pattern knit sweater', 'ringer tee', 'chambray work shirt', 'waffle-knit long-sleeve tee', 'denim overalls over a striped tee'],
         bottom: ['raw selvedge denim', 'carpenter jeans', 'fatigue pants', 'painter pants', 'straight-leg jeans', 'cargo pants', 'double-knee work pants'],
         outerwear: ['chore coat', 'work jacket with patch pockets', 'cropped work jacket', 'denim trucker jacket', 'military field jacket', 'shearling aviator jacket', 'suede trucker jacket', 'short shearling jacket', 'brushed buffalo check wool jacket', 'harrington jacket', 'waxed cotton field jacket', 'deck jacket'],
         fabric: ['heavyweight denim', 'washed denim', 'soft flannel', 'suede', 'corduroy', 'matte cotton'],
         palette: ['rust orange and dark brown palette', 'earth tones', 'olive green and ecru palette', 'forest green and camel', 'washed black and vintage indigo palette', 'denim blue tones', 'rust and olive', 'chocolate brown and cream palette'],
         detail: ['visible stitching', 'contrast topstitching', 'rolled-up sleeves', 'distressed rips', 'contrast stitching'],
-        headwear: ['wool watch cap', 'newsboy cap', 'trucker hat', 'vintage baseball cap', 'bandana', 'flat cap', 'cowboy hat'],
+        headwear: ['wool watch cap', 'newsboy cap', 'trucker hat', 'vintage baseball cap', 'bandana', 'flat cap'],
         accessory: ['leather bracelet', 'canvas watch strap', 'wallet chain', 'printed bandana scarf', 'western buckle belt', 'carabiner keychain on belt loop', 'dog tag necklace', 'bandana tied around the neck'],
         legwear: ['white crew socks', 'athletic crew socks', 'wool boot socks'],
-        footwear: ['work boots', 'engineer boots', 'desert boots', 'three-eye leather derby shoes', 'canvas high-tops', 'leather hiking boots', 'cowboy boots'],
+        footwear: ['work boots', 'engineer boots', 'desert boots', 'three-eye leather derby shoes', 'canvas high-tops', 'leather hiking boots'],
         bag: ['canvas rucksack', 'duffel bag', 'leather messenger bag', 'canvas tote bag', 'waxed canvas tote'] },
       { name: '고프코어',
         style: ['gorpcore fashion', 'gorpcore outdoor', 'gorpcore city look for men'],
@@ -7420,17 +7458,28 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
     ];
     const PT_LOOK_BY_STYLE = new Map();
     PT_MALE_LOOKS.forEach(look => look.style.forEach(s => PT_LOOK_BY_STYLE.set(s.toLowerCase(), look)));
-    function ptMaleMode(){
-      if (ptOutfitGender === 'm') return true;
-      if (ptOutfitGender !== 'all') return false;
+    // 이번 뽑기를 남캐 룩으로 할지 여캐 룩으로 할지
+    let ptDrawGender = Math.random() < 0.5 ? 'f' : 'm';
+    function ptLookGender(){
+      if (ptOutfitGender === 'm' || ptOutfitGender === 'f') return ptOutfitGender;
       const style = ptOutfitStyleItem();
-      if (style && ptMeta(style[0])[0] === 'm') return true;
+      const sg = style ? ptMeta(style[0])[0] : 'u';
+      if (sg === 'm' || sg === 'f') return sg;
+      if (style) {
+        const key = String(style[0]).toLowerCase();
+        const inM = PT_LOOK_BY_STYLE.has(key), inF = PT_FLOOK_BY_STYLE.has(key);
+        if (inM && !inF) return 'm';
+        if (inF && !inM) return 'f';
+      }
       const top = ptOutfitSelected('top');
-      return !!top && ptMeta(top[0])[0] === 'm';
+      const tg = top ? ptMeta(top[0])[0] : 'u';
+      if (tg === 'm' || tg === 'f') return tg;
+      return ptDrawGender;
     }
-    function ptMaleLook(){
-      const style = ptOutfitStyleItem();
-      return style ? PT_LOOK_BY_STYLE.get(String(style[0]).toLowerCase()) || null : null;
+    function ptLookFor(g){
+      const style = ptOutfitStyleItem(); if (!style) return null;
+      const key = String(style[0]).toLowerCase();
+      return (g === 'm' ? PT_LOOK_BY_STYLE : PT_FLOOK_BY_STYLE).get(key) || null;
     }
     const ptOutfitFilterLooks = ptOutfitFilter;
     ptOutfitFilter = function(id, list){
@@ -7443,15 +7492,17 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
         if (pair) { const only = list.filter(item => pair.includes(item[0])); if (only.length) return only; }
         source = list.filter(item => !PT_SETUP_ONLY.has(item[0]));
       }
-      if (!ptMaleMode() && !(id === 'style' && ptOutfitGender === 'm')) return ptOutfitFilterLooks(id, source);
       if (id === 'style') {
-        const own = source.filter(item => PT_LOOK_BY_STYLE.has(String(item[0]).toLowerCase()));
-        return own.length ? own : ptOutfitFilterLooks(id, source);
+        const maps = ptOutfitGender === 'm' ? [PT_LOOK_BY_STYLE] : ptOutfitGender === 'f' ? [PT_FLOOK_BY_STYLE] : [PT_LOOK_BY_STYLE, PT_FLOOK_BY_STYLE];
+        const own = source.filter(item => maps.some(m => m.has(String(item[0]).toLowerCase())));
+        return own.length ? ptOutfitFilterLooks(id, own) : ptOutfitFilterLooks(id, source);
       }
-      source = source.filter(item => (id === 'footwear' || !PT_MALE_BLOCK_RX.test(item[0])) && ptMeta(item[0])[0] !== 'f');
-      const look = ptMaleLook();
+      const g = ptLookGender();
+      const other = g === 'm' ? 'f' : 'm';
+      source = source.filter(item => ptMeta(item[0])[0] !== other && (g !== 'm' || id === 'footwear' || !PT_MALE_BLOCK_RX.test(item[0])));
+      const look = ptLookFor(g);
       if (look && look[id]) {
-        const want = new Set(look[id].map(s => s.toLowerCase()));
+        const want = new Set(look[id].map(x => x.toLowerCase()));
         const only = source.filter(item => want.has(String(item[0]).toLowerCase()));
         if (only.length) return only;
       }
@@ -7460,6 +7511,7 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
     // 원피스·한 벌(제복 포함)을 뽑으면 이전 하의가 화면에 남지 않게 비움
     const ptRandomizeOutfitLooks = randomizeOutfit;
     randomizeOutfit = function(opts = {}){
+      if (!opts.onlyEmpty) ptDrawGender = Math.random() < 0.5 ? 'f' : 'm';
       const out = ptRandomizeOutfitLooks(opts);
       if (ptTopIsOnePiece() && !outfitLocked.has('bottom')) {
         const select = ptOutfitCard('bottom')?.querySelector('.outfit-select');
@@ -7467,10 +7519,280 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
       }
       return out;
     };
+    // ===== v15: 여캐 룩 묶음 (남캐와 같은 방식) =====
+    const PT_GORP_SHARE = ['outerwear', 'fabric', 'palette', 'detail', 'headwear', 'accessory', 'legwear', 'footwear', 'bag'];
+    const PT_FEMALE_LOOKS = [
+      { name: '클린걸·미니멀',
+        style: ['clean girl aesthetic', 'clean girl minimal', 'modern minimalism', 'Scandinavian minimalism', 'scandinavian minimal', 'quiet luxury fashion', '90s minimal fashion', '1990s minimal', 'normcore', 'normcore fashion', 'model-off-duty style'],
+        top: ['fitted ribbed knit top', 'plain white tee', 'plain black tee', 'mock-neck tee', 'turtleneck sweater', 'crisp white button-down shirt', 'satin camisole', 'fine-gauge crewneck knit', 'fitted baby tee', 'black knit mini dress', 'turtleneck knit dress', 'satin slip dress', 'matching knit set'],
+        bottom: ['high-waisted trousers', 'straight slacks', 'wide pleated slacks', 'straight-leg jeans', 'satin midi skirt', 'black slacks', 'wide-leg jeans'],
+        outerwear: ['long wool coat worn open', 'single-breasted overcoat', 'lightweight trench coat', 'oversized wool blazer', 'soft cashmere cardigan', 'no additional outer layer, clean silhouette', 'mac coat', 'cropped trench jacket'],
+        fabric: ['soft cashmere knit', 'fine ribbed knit', 'matte cotton', 'crisp poplin', 'cashmere blend wool', 'matte satin', 'silk charmeuse'],
+        palette: ['all-black monochrome', 'all-white monochrome', 'beige tonal layering', 'oatmeal beige, cream and espresso palette', 'black, ivory and silver palette', 'charcoal gray and cool white palette', 'camel and warm ivory palette', 'butter cream and soft taupe palette'],
+        detail: ['clean minimal seams', 'side slit', 'tucked-in shirt', 'rolled-up sleeves'],
+        headwear: ['no headwear, clean hair silhouette', 'minimal metal hair barrette', 'claw clip'],
+        accessory: ['minimal gold jewelry', 'hoop earrings', 'slim oval sunglasses', 'leather watch with a slim dial', 'stacked thin rings', 'no additional jewelry', 'layered fine necklaces'],
+        legwear: ['bare legs', 'no-show socks', 'white crew socks', 'sheer black tights'],
+        footwear: ['pointed-toe kitten heels', 'ballet flats', 'minimal white sneakers', 'square-toe mules', 'leather mules', 'sleek ankle boots', 'minimal leather sandals', 'square-toe ankle boots'],
+        bag: ['minimal baguette bag', 'small structured leather shoulder bag', 'soft leather tote bag', 'crescent hobo bag', 'compact crossbody bag'] },
+      { name: '오피스',
+        style: ['office siren aesthetic', 'office siren', 'business formal fashion', 'classic elegance'],
+        top: ['silk blouse', 'crisp white button-down shirt', 'fitted ribbed knit top', 'turtleneck sweater', 'tailored waistcoat', 'fine-gauge crewneck knit'],
+        bottom: ['pencil skirt', 'high-waisted trousers', 'straight slacks', 'wide pleated slacks', 'black slacks', 'A-line skirt'],
+        outerwear: ['open-front tailored blazer', 'oversized wool blazer', 'structured waistcoat', 'cropped tweed jacket', 'single-breasted overcoat', 'camel chesterfield coat', 'lightweight trench coat'],
+        fabric: ['matte wool gabardine', 'crisp poplin', 'silk charmeuse', 'cashmere blend wool', 'pinstripe'],
+        palette: ['black, ivory and silver palette', 'charcoal gray and cool white palette', 'navy and cream palette', 'monochrome black palette', 'camel and warm ivory palette', 'burgundy, charcoal and silver palette'],
+        detail: ['tucked-in shirt', 'top button undone', 'side slit', 'peak lapels', 'clean minimal seams', 'double pleated trousers'],
+        headwear: ['no headwear, clean hair silhouette', 'minimal metal hair barrette', 'claw clip'],
+        accessory: ['thin-frame glasses', 'minimal gold jewelry', 'pearl drop earrings', 'dress watch with a leather strap', 'slim leather belt'],
+        legwear: ['sheer black tights', 'sheer gray tights', 'bare legs', 'opaque black tights'],
+        footwear: ['pointed-toe pumps', 'slingback kitten heels', 'pointed-toe kitten heels', 'heeled loafers', 'sleek ankle boots', 'stiletto pumps'],
+        bag: ['mini top-handle bag', 'soft leather tote bag', 'top-handle bag', 'small structured leather shoulder bag'] },
+      { name: '프렌치·코스탈',
+        style: ['French girl style', 'french girl chic', 'coastal grandmother style', 'old money aesthetic', 'old money preppy'],
+        top: ['striped long-sleeve tee', 'striped knit sweater', 'crisp white button-down shirt', 'cable-knit crewneck sweater', 'linen shirt dress', 'silk blouse', 'soft wrap cardigan', 'knit polo'],
+        bottom: ['straight-leg jeans', 'linen drawstring pants', 'A-line skirt', 'satin midi skirt', 'cream chinos', 'tailored bermuda shorts', 'high-waisted trousers'],
+        outerwear: ['lightweight trench coat', 'soft cashmere cardigan', 'double-breasted peacoat', 'cropped trench jacket', 'worn-open striped knit cardigan', 'oversized wool blazer', 'no additional outer layer, clean silhouette'],
+        fabric: ['linen', 'linen blend', 'soft cashmere knit', 'cable knit', 'crisp poplin', 'matte cotton'],
+        palette: ['navy and white nautical', 'navy and cream palette', 'beige tonal layering', 'camel and warm ivory palette', 'cream and chocolate brown', 'red and charcoal palette', 'sage and oatmeal'],
+        detail: ['rolled-up sleeves', 'tucked-in shirt', 'top button undone', 'untucked shirt'],
+        headwear: ['no headwear, clean hair silhouette', 'french beret with a short ribbon', 'silk headscarf', 'straw sun hat'],
+        accessory: ['silk neck scarf', 'tortoiseshell sunglasses', 'minimal gold jewelry', 'pearl drop earrings', 'leather watch', 'silk scarf tied at the neck'],
+        legwear: ['bare legs', 'no-show socks'],
+        footwear: ['ballet flats', 'two-tone slingback flats', 'leather mules', 'fisherman sandals', 'minimal leather sandals', 'black leather loafers', 'boat shoes'],
+        bag: ['woven straw bag', 'canvas tote bag', 'small structured leather shoulder bag', 'soft leather tote bag', 'top-handle bag'] },
+      { name: '소프트 데일리',
+        style: ['soft girl fashion', 'Pinterest-inspired casual fashion', 'campus casual', 'layered knit casual', 'korean street casual'],
+        top: ['cropped cardigan', 'button-front knit cardigan', 'fitted baby tee', 'puff-sleeve blouse', 'oversized chunky knit sweater', 'striped long-sleeve tee', 'knit polo', 'off-shoulder knit top', 'oversized button-up shirt', 'matching knit set'],
+        bottom: ['wide-leg jeans', 'pleated mini skirt', 'A-line skirt', 'denim mini skirt', 'long denim skirt', 'cream chinos', 'knit mini skirt', 'satin midi skirt'],
+        outerwear: ['oversized knit cardigan', 'cropped trench jacket', 'soft cashmere cardigan', 'oversized denim jacket', 'cropped tweed jacket', 'duffle coat with toggles', 'no additional outer layer, clean silhouette'],
+        fabric: ['soft cashmere knit', 'fine ribbed knit', 'cable knit', 'washed denim', 'matte cotton', 'brushed mohair knit'],
+        palette: ['cream and chocolate brown', 'powder pink and cocoa brown palette', 'baby pink and gray', 'butter cream and soft taupe palette', 'sage and oatmeal', 'powder blue and ivory palette', 'lavender and lilac', 'mint and cream'],
+        detail: ['contrast rib-knit trim', 'pearl button details', 'puff sleeves', 'layered hem'],
+        headwear: ['claw clip', 'hair ribbon', 'headband with a bow', 'pearl hair clips', 'no headwear, clean hair silhouette', 'ribbed knit beanie'],
+        accessory: ['layered fine necklaces', 'charm bracelet', 'hair scrunchie on the wrist', 'round wire-frame glasses', 'wired earphones', 'beaded phone strap'],
+        legwear: ['white ankle socks', 'white crew socks', 'ribbed cream knee socks', 'sheer black tights'],
+        footwear: ['classic mary jane shoes', 'ballet flats', 'white canvas sneakers with crew socks', 'minimal white sneakers', 'chunky penny loafers', 'canvas low-tops', 'double-strap mary jane flats'],
+        bag: ['canvas tote bag', 'mini backpack', 'eco bag over the shoulder', 'mini shoulder bag', 'crossbody camera bag', 'nylon shoulder bag'] },
+      { name: '코케트',
+        style: ['coquette aesthetic'],
+        top: ['puff-sleeve blouse', 'ruffled blouse', 'lace-trim camisole', 'cropped cardigan', 'corset top', 'high-neck lace blouse', 'off-shoulder knit top', 'puff-sleeve mini dress', 'floral midi dress', 'satin slip dress'],
+        bottom: ['pleated mini skirt', 'tulle skirt', 'satin midi skirt', 'A-line skirt', 'knit mini skirt'],
+        outerwear: ['short velvet bolero', 'cropped bolero', 'soft wrap cardigan', 'sheer organza overlayer', 'no additional outer layer, clean silhouette'],
+        fabric: ['glossy satin', 'fine floral lace', 'soft chiffon', 'layered tulle', 'translucent organza', 'matte satin'],
+        palette: ['pastel pink and butter yellow palette', 'dusty rose and soft gray palette', 'powder pink and cocoa brown palette', 'baby pink and gray', 'lavender and pearl white palette', 'white and pale gold palette', 'ivory, champagne and warm beige palette'],
+        detail: ['oversized satin ribbon bow', 'double-bow accents', 'pearl button details', 'scalloped lace trim', 'delicate lace collar', 'puff sleeves', 'ribbon-tied cuffs', 'sweetheart neckline'],
+        headwear: ['oversized satin hair bow', 'velvet ribbon hair bow', 'pearl hairband', 'hair ribbon', 'headband with a bow', 'pearl hair clips'],
+        accessory: ['delicate pearl choker', 'pearl drop earrings', 'pearl and ribbon accessory set', 'satin wrist ribbons', 'charm bracelet', 'layered fine necklaces'],
+        legwear: ['frilly ankle socks', 'ivory lace knee socks', 'lace-trim crew socks', 'sheer black tights', 'white ankle socks'],
+        footwear: ['classic mary jane shoes', 'bow-detail ballet flats', 'ballet flats with ribbons', 'mary jane shoes paired with frilled ankle socks', 'pointed-toe kitten heels', 'double-strap mary jane flats'],
+        bag: ['heart-shaped bag', 'mini top-handle bag', 'beaded mini bag', 'quilted chain bag', 'mini shoulder bag'] },
+      { name: '발레코어',
+        style: ['balletcore fashion', 'balletcore'],
+        top: ['soft wrap cardigan', 'fitted ribbed knit top', 'lace-trim camisole', 'off-shoulder knit top', 'cropped cardigan'],
+        bottom: ['tulle skirt', 'satin midi skirt', 'leggings', 'knit mini skirt'],
+        outerwear: ['soft wrap cardigan', 'soft cashmere cardigan', 'cropped bolero', 'no additional outer layer, clean silhouette'],
+        fabric: ['fine ribbed knit', 'layered tulle', 'soft chiffon', 'matte satin'],
+        palette: ['dusty rose and soft gray palette', 'baby pink and gray', 'ivory, champagne and warm beige palette', 'lavender and pearl white palette', 'powder pink and cocoa brown palette'],
+        detail: ['ribbon-tied cuffs', 'double-bow accents', 'oversized satin ribbon bow', 'soft draped waist sash'],
+        headwear: ['velvet ribbon hair bow', 'hair ribbon', 'oversized satin hair bow', 'no headwear, clean hair silhouette'],
+        accessory: ['satin wrist ribbons', 'pearl drop earrings', 'delicate pearl choker', 'minimal gold jewelry'],
+        legwear: ['leg warmers', 'sheer socks', 'ribbed cream knee socks', 'white ankle socks'],
+        footwear: ['ballet flats', 'ballet flats with ribbons', 'bow-detail ballet flats', 'ballet sneakers with ribbon laces', 'metallic ballet flats'],
+        bag: ['mini shoulder bag', 'soft leather tote bag', 'nylon shoulder bag'] },
+      { name: '프레피·아카데미아',
+        style: ['preppy fashion', 'preppy casual outfit', 'ivy league prep', 'light academia', 'dark academia fashion', 'dark academia tailoring', 'romantic academia fashion'],
+        top: ['crisp white button-down shirt', 'cable-knit crewneck sweater', 'knit sweater vest', 'argyle sweater', 'sailor collar blouse', 'polo shirt', 'knit polo', 'school uniform shirt with a ribbon tie', 'turtleneck sweater', 'pinafore dress over a blouse'],
+        bottom: ['plaid pleated skirt', 'pleated mini skirt', 'A-line skirt', 'high-waisted trousers', 'corduroy pants', 'cream chinos', 'suspender skirt'],
+        outerwear: ['open-front tailored blazer', 'oversized wool blazer', 'duffle coat with toggles', 'cropped tweed jacket', 'long wool coat worn open', 'soft cashmere cardigan', 'corduroy jacket'],
+        fabric: ['textured tweed', 'tartan plaid', 'cable knit', 'corduroy', 'matte wool gabardine', 'cashmere blend wool'],
+        palette: ['navy and cream palette', 'forest green and muted brown palette', 'chocolate brown and cream palette', 'burgundy and antique gold palette', 'cream and chocolate brown', 'forest green and camel'],
+        detail: ['tucked-in shirt', 'double pleated trousers', 'contrast rib-knit trim', 'fine pleated panels'],
+        headwear: ['black velvet beret', 'headband with a bow', 'wide padded headband', 'no headwear, clean hair silhouette', 'hair ribbon'],
+        accessory: ['round wire-frame glasses', 'wool scarf', 'knit muffler', 'leather watch', 'bow tie', 'minimal gold jewelry'],
+        legwear: ['opaque black tights', 'charcoal ribbed knee socks', 'navy ribbed knee-high socks', 'ribbed cream knee socks', 'opaque navy tights', 'argyle socks'],
+        footwear: ['black leather loafers', 'chunky penny loafers', 'oxford shoes paired with ribbed knee socks', 'classic mary jane shoes', 'chunky loafers paired with ruffled socks', 'oxford dress shoes'],
+        bag: ['school satchel', 'leather messenger bag', 'canvas tote bag', 'small structured leather shoulder bag'] },
+      { name: 'Y2K·스트리트',
+        style: ['y2k fashion', 'Y2K pop', 'streetwear aesthetic', 'streetwear oversized', 'city girl street style', 'downtown girl aesthetic', 'skater casual', 'harajuku decora'],
+        top: ['boxy cropped tee', 'fitted baby tee', 'cropped zip-up hoodie', 'oversized graphic tee', 'oversized hoodie', 'halter-neck top', 'tube top', 'ribbed tank top', 'washed vintage band tee'],
+        bottom: ['low-rise wide jeans', 'baggy jeans', 'cargo pants', 'cargo mini skirt', 'denim mini skirt', 'parachute pants', 'wide-leg jeans', 'biker shorts'],
+        outerwear: ['cropped bomber jacket', 'oversized varsity jacket', 'cropped leather biker jacket', 'oversized denim jacket', 'MA-1 bomber jacket', 'short padding jacket', 'no additional outer layer, clean silhouette'],
+        fabric: ['washed denim', 'washed cotton jersey', 'metallic woven fabric', 'vinyl', 'fine ribbed knit'],
+        palette: ['all-black monochrome', 'washed black and vintage indigo palette', 'neon accents on black', 'denim blue tones', 'silver and icy blue', 'baby pink and gray', 'cherry red and washed black palette'],
+        detail: ['distressed rips', 'zip details', 'layered hem', 'decorative chain accents'],
+        headwear: ['ball cap worn backwards', 'bucket hat', 'claw clip', 'snapback cap', 'short beanie', 'bandana'],
+        accessory: ['chunky gold hoop earrings', 'layered silver chain bracelet', 'oversized black sunglasses', 'chain belt with charms', 'silver chain necklace', 'layered charm keychain on bag'],
+        legwear: ['white crew socks', 'slouch socks', 'athletic crew socks', 'fishnet tights'],
+        footwear: ['platform sneakers', 'chunky white sneakers', 'canvas high-top sneakers', 'skate shoes', 'chunky combat boots'],
+        bag: ['nylon shoulder bag', 'belt bag', 'sling bag', 'mini backpack', 'crescent hobo bag'] },
+      { name: '스포티',
+        style: ['sporty casual fashion', 'sporty chic fashion', 'sportswear athleisure', 'tennis club'],
+        top: ['cropped zip-up hoodie', 'polo shirt', 'track jacket', 'crewneck sweatshirt', 'soccer jersey', 'fitted baby tee', 'ribbed tank top', 'tracksuit set'],
+        bottom: ['tennis skirt', 'leggings', 'biker shorts', 'jogger pants', 'nylon track pants', 'sweat shorts', 'pleated mini skirt'],
+        outerwear: ['fitted zip-up track jacket', 'windbreaker', 'cropped bomber jacket', 'varsity letterman jacket', 'no additional outer layer, clean silhouette'],
+        fabric: ['washed cotton jersey', 'mesh', 'quilted nylon'],
+        palette: ['navy and white nautical', 'all-white monochrome', 'cobalt blue and black palette', 'heather gray and faded blue denim palette', 'baby pink and gray', 'mint and cream'],
+        detail: ['contrast piping', 'contrast rib-knit trim', 'zip details', 'drawstring waist'],
+        headwear: ['baseball cap', 'washed cotton cap', 'claw clip', 'no headwear, clean hair silhouette', 'headphones around the neck'],
+        accessory: ['digital wristwatch', 'tennis bracelet', 'slim oval sunglasses', 'hair scrunchie on the wrist', 'wired earphones'],
+        legwear: ['white crew socks', 'athletic crew socks', 'striped sport socks', 'white ankle socks'],
+        footwear: ['retro running sneakers', 'retro court sneakers', 'chunky white sneakers', 'running sneakers', 'minimal white sneakers'],
+        bag: ['gym bag', 'sporty crescent sling bag', 'nylon crossbody bag', 'belt bag'] },
+      { name: '고프코어', share: '고프코어',
+        style: ['gorpcore fashion', 'gorpcore outdoor'],
+        top: ['fleece half-zip pullover', 'cropped zip-up hoodie', 'crewneck sweatshirt', 'plain black tee', 'fitted baby tee', 'puffer vest', 'utility vest'],
+        bottom: ['cargo pants', 'nylon track pants', 'biker shorts', 'leggings', 'cargo mini skirt', 'jogger pants'] },
+      { name: '테크웨어', share: '테크웨어',
+        style: ['techwear utility', 'cyberpunk techwear', 'cyberpunk fashion'],
+        top: ['plain black tee', 'cropped zip-up hoodie', 'utility vest', 'zip-up hoodie', 'mock-neck tee', 'ribbed tank top'],
+        bottom: ['cargo pants', 'parachute pants', 'cargo mini skirt', 'biker shorts', 'jogger pants'] },
+      { name: '보헤미안·코티지',
+        style: ['bohemian fashion', 'boho chic', 'cottagecore fashion', 'mori girl natural'],
+        top: ['puff-sleeve blouse', 'floral midi dress', 'linen shirt dress', 'pinafore dress over a blouse', 'soft wrap cardigan', 'lace-trim camisole', 'linen wrap top', 'ruffled blouse'],
+        bottom: ['tiered maxi skirt', 'long denim skirt', 'linen drawstring pants', 'A-line skirt'],
+        outerwear: ['soft cashmere cardigan', 'draped shawl', 'oversized knit cardigan', 'short shearling jacket', 'no additional outer layer, clean silhouette'],
+        fabric: ['linen', 'crochet', 'floral print', 'soft chiffon', 'linen blend'],
+        palette: ['sage and oatmeal', 'earth tones', 'rust and olive', 'forest green and camel', 'cream and chocolate brown', 'butter cream and soft taupe palette', 'olive green and ecru palette'],
+        detail: ['embroidered floral motifs', 'smocked bodice', 'ruffled tiers', 'puff sleeves', 'layered ruffle hem', 'fringe trim'],
+        headwear: ['straw sun hat', 'flower crown', 'wide-brim felt hat', 'silk headscarf', 'floral silk headband'],
+        accessory: ['layered gold necklaces', 'beaded bracelet', 'layered fine necklaces', 'charm bracelet'],
+        legwear: ['bare legs', 'white ankle socks', 'frilly ankle socks'],
+        footwear: ['clogs with a wooden sole', 'fisherman sandals', 'strappy flat sandals', 'western leather boots', 'suede ankle boots', 'ballet flats'],
+        bag: ['woven straw bag', 'western suede fringe bag', 'canvas tote bag', 'slouchy suede shoulder bag', 'small drawstring pouch bag'] },
+      { name: '고딕·로리타',
+        style: ['gothic lolita fashion', 'gothic lolita', 'classic lolita fashion', 'lolita fashion', 'Victorian fashion'],
+        top: ['gothic lolita dress', 'high-neck lace blouse', 'ruffled blouse', 'corset top', 'pinafore dress over a blouse', 'velvet mini dress', 'corset bodice dress with a tulle skirt', 'puff-sleeve mini dress'],
+        bottom: ['tulle skirt', 'tiered maxi skirt', 'suspender skirt', 'A-line skirt'],
+        outerwear: ['short velvet bolero', 'cropped bolero', 'short cape jacket', 'cape coat', 'no additional outer layer, clean silhouette'],
+        fabric: ['black velvet', 'fine floral lace', 'layered tulle', 'glossy satin', 'jacquard brocade'],
+        palette: ['monochrome black palette', 'all-black monochrome', 'black, ivory and silver palette', 'burgundy and antique gold palette', 'emerald and black palette', 'lavender and pearl white palette', 'dusty rose and soft gray palette'],
+        detail: ['delicate lace collar', 'structured corset lacing', 'layered ruffle hem', 'scalloped lace trim', 'oversized satin ribbon bow', 'bishop sleeves', 'lace-up back detail', 'ruffled tiers'],
+        headwear: ['lace bonnet', 'bonnet with ribbons', 'oversized satin hair bow', 'small decorative mini hat', 'velvet ribbon hair bow', 'headband with a bow'],
+        accessory: ['lace gloves', 'sheer lace gloves', 'delicate pearl choker', 'ornate floral brooch', 'lace wrist cuffs', 'decorative brooch cluster', 'choker with a pendant'],
+        legwear: ['ivory lace knee socks', 'opaque black tights', 'patterned lace tights', 'over-the-knee socks', 'delicate lace stockings'],
+        footwear: ['patent leather platform mary janes', 'platform mary janes paired with lace knee socks', 'classic mary jane shoes', 'platform lace-up boots', 'lace-up boots paired with patterned tights'],
+        bag: ['heart-shaped bag', 'beaded mini bag', 'mini top-handle bag', 'quilted chain bag'] },
+      { name: '펑크·그런지',
+        style: ['punk fashion', 'grunge revival', 'rocker leather', 'indie sleaze', 'indie sleaze fashion', 'visual kei'],
+        top: ['washed vintage band tee', 'plain black tee', 'corset top', 'ribbed tank top', 'flannel check shirt', 'off-shoulder knit top'],
+        bottom: ['black skinny jeans', 'distressed straight jeans', 'plaid pleated skirt', 'leather pants', 'denim mini skirt', 'cargo mini skirt'],
+        outerwear: ['leather rider jacket', 'cropped leather biker jacket', 'fitted leather jacket', 'oversized denim jacket', 'boxy cropped leather blazer'],
+        fabric: ['smooth leather', 'distressed denim', 'leather-effect coated fabric', 'fine mesh fabric', 'black velvet'],
+        palette: ['all-black monochrome', 'washed black and vintage indigo palette', 'cherry red and washed black palette', 'charcoal and red accent', 'neon accents on black'],
+        detail: ['distressed rips', 'metal grommet details', 'chain straps', 'buckle straps', 'decorative chain accents', 'lace-up side panels'],
+        headwear: ['short beanie', 'bandana', 'no headwear, clean hair silhouette', 'claw clip'],
+        accessory: ['choker with a pendant', 'silver ear cuffs', 'chunky silver rings', 'wallet chain', 'harness belt', 'fingerless gloves', 'chain belt', 'leather bracelet'],
+        legwear: ['fishnet tights', 'fine fishnet tights', 'opaque black tights', 'sheer black tights'],
+        footwear: ['chunky combat boots', 'platform lace-up boots', 'buckle-detail biker boots', 'platform creepers', 'combat boots', 'canvas high-tops'],
+        bag: ['mini backpack', 'messenger bag', 'sling bag'] },
+      { name: '동양풍',
+        style: ['hanbok-inspired fashion', 'kimono-inspired fashion', 'modern traditional fusion', 'modern hanbok casual', 'chinese-style modern casual'],
+        top: ['hanbok with a full skirt', 'qipao midi dress', 'modern hanbok jeogori top', 'linen wrap top', 'chinese knot button jacket', 'kimono with hakama'],
+        bottom: ['linen drawstring pants', 'A-line skirt', 'wide pleated slacks', 'hakama trousers', 'tiered maxi skirt'],
+        outerwear: ['embroidered kimono jacket', 'kimono-style haori', 'haori jacket', 'chinese mandarin collar jacket', 'draped shawl', 'no additional outer layer, clean silhouette'],
+        fabric: ['jacquard brocade', 'embroidered brocade', 'silk charmeuse', 'linen', 'glossy satin'],
+        palette: ['burgundy and antique gold palette', 'emerald and black palette', 'ivory, champagne and warm beige palette', 'white and pale gold palette', 'navy and cream palette', 'dusty rose and soft gray palette'],
+        detail: ['mandarin collar', 'chinese knot buttons', 'wrap closure', 'embroidered floral motifs', 'side slit'],
+        headwear: ['ornamental hair comb', 'no headwear, clean hair silhouette', 'delicate crystal hairpins'],
+        accessory: ['jade bead bracelet', 'red string bracelet', 'pearl drop earrings', 'minimal gold jewelry'],
+        legwear: ['bare legs', 'sheer socks', 'white ankle socks'],
+        footwear: ['embroidered traditional shoes', 'embroidered silk slippers', 'tabi shoes', 'ballet flats', 'traditional geta sandals'],
+        bag: ['small drawstring pouch bag', 'clutch purse', 'mini top-handle bag'] },
+      { name: '리조트',
+        style: ['resort wear', 'resort vacation'],
+        top: ['linen shirt dress', 'halter-neck top', 'satin camisole', 'floral midi dress', 'striped knit sweater', 'linen wrap top', 'tube top', 'lace-trim camisole'],
+        bottom: ['linen drawstring pants', 'tailored bermuda shorts', 'denim shorts', 'tiered maxi skirt', 'satin midi skirt'],
+        outerwear: ['no additional outer layer, clean silhouette', 'draped shawl', 'soft cashmere cardigan'],
+        fabric: ['linen', 'crochet', 'seersucker', 'linen blend', 'floral print'],
+        palette: ['navy and white nautical', 'butter yellow and sky blue', 'mint and cream', 'sage and oatmeal', 'all-white monochrome', 'pastel pink and butter yellow palette'],
+        detail: ['side slit', 'rolled-up sleeves', 'soft draped waist sash', 'fringe trim'],
+        headwear: ['straw sun hat', 'silk headscarf', 'no headwear, clean hair silhouette', 'claw clip'],
+        accessory: ['tortoiseshell sunglasses', 'cat-eye sunglasses', 'layered gold necklaces', 'beaded bracelet', 'hoop earrings', 'anklet'],
+        legwear: ['bare legs'],
+        footwear: ['strappy flat sandals', 'platform sandals', 'fisherman sandals', 'slide sandals', 'strappy sandals', 'minimal leather sandals'],
+        bag: ['woven straw bag', 'canvas tote bag', 'large canvas tote bag'] },
+      { name: '글래머',
+        style: ['mob wife aesthetic', 'mob wife glamour', '1970s disco'],
+        top: ['satin slip dress', 'corset top', 'silk blouse', 'black knit mini dress', 'velvet mini dress', 'one-shoulder evening gown', 'fitted jumpsuit'],
+        bottom: ['leather pants', 'pencil skirt', 'high-waisted trousers', 'satin midi skirt'],
+        outerwear: ['faux fur coat', 'fur-trimmed short jacket', 'fitted leather jacket', 'long wool coat worn open'],
+        fabric: ['smooth leather', 'black velvet', 'leopard print', 'glossy satin', 'faux fur trim', 'sequins'],
+        palette: ['monochrome black palette', 'burgundy and gold', 'all-black monochrome', 'cherry red and black', 'emerald and black palette'],
+        detail: ['side slit', 'sweetheart neckline', 'decorative metal buttons'],
+        headwear: ['no headwear, clean hair silhouette', 'claw clip'],
+        accessory: ['chunky gold hoop earrings', 'layered gold necklaces', 'oversized black sunglasses', 'leather gloves', 'decorative brooch cluster'],
+        legwear: ['sheer black tights', 'bare legs', 'sheer brown tights'],
+        footwear: ['stiletto pumps', 'pointed-toe pumps', 'knee-high leather boots', 'heeled sock boots', 'ankle-strap heels'],
+        bag: ['quilted chain bag', 'mini top-handle bag', 'top-handle bag', 'clutch purse'] },
+      { name: '레트로 핀업',
+        style: ['1950s retro pin-up'],
+        top: ['floral midi dress', 'wrap dress', 'puff-sleeve blouse', 'halter-neck top', 'puff-sleeve mini dress'],
+        bottom: ['A-line skirt', 'high-waisted trousers', 'pencil skirt'],
+        outerwear: ['short velvet bolero', 'cropped bolero', 'no additional outer layer, clean silhouette'],
+        fabric: ['gingham check', 'polka dot', 'floral print', 'matte cotton'],
+        palette: ['cherry red and black', 'red and charcoal palette', 'mint and cream', 'pastel pink and butter yellow palette'],
+        detail: ['sweetheart neckline', 'puff sleeves', 'double-bow accents'],
+        headwear: ['polka-dot scarf headband', 'headband with a bow', 'silk headscarf'],
+        accessory: ['cat-eye sunglasses', 'pearl drop earrings', 'sheer polka-dot gloves'],
+        legwear: ['bare legs', 'frilly ankle socks', 'sheer socks'],
+        footwear: ['pointed-toe pumps', 'classic mary jane shoes', 'ankle-strap heels', 'kitten heels'],
+        bag: ['top-handle bag', 'mini top-handle bag'] },
+      { name: '판타지 드레스',
+        style: ['fantasy couture', 'celestial fantasy fashion', 'romantic bridal fashion', 'baroque-inspired fashion', 'romantic vintage fashion', 'steampunk fashion'],
+        top: ['one-shoulder evening gown', 'corset bodice dress with a tulle skirt', 'satin slip dress', 'high-neck lace blouse', 'corset top', 'velvet mini dress'],
+        bottom: ['tulle skirt', 'tiered maxi skirt', 'satin midi skirt'],
+        outerwear: ['sheer organza overlayer', 'cape coat', 'short cape jacket', 'draped shawl', 'short velvet bolero', 'no additional outer layer, clean silhouette'],
+        fabric: ['layered tulle', 'sheer embroidered tulle', 'iridescent jacquard', 'translucent organza', 'fine floral lace', 'glossy satin'],
+        palette: ['iridescent blue, lavender and pearl palette', 'white and pale gold palette', 'lavender and pearl white palette', 'icy blue and silver palette', 'ivory, champagne and warm beige palette', 'burgundy and antique gold palette'],
+        detail: ['crystal embroidery', 'beaded embellishment', 'feather trim', 'scalloped lace trim', 'corset lacing', 'bishop sleeves', 'sweetheart neckline'],
+        headwear: ['tiara', 'flower crown', 'long trailing cathedral veil', 'short birdcage veil', 'decorative head chain', 'delicate crystal hairpins', 'small feather fascinator'],
+        accessory: ['gemstone pendant', 'delicate pearl choker', 'pearl drop earrings', 'lace gloves', 'crystal hair ornament'],
+        legwear: ['bare legs', 'delicate lace stockings', 'sheer socks'],
+        footwear: ['strappy heeled sandals', 'pointed-toe pumps', 'ballet flats with ribbons', 'metallic pointed boots', 'ankle-strap heels'],
+        bag: ['beaded evening clutch', 'satin evening clutch', 'clutch purse'] },
+      { name: '겨울 레이어드',
+        style: ['cozy oversized winter layering', 'fuzzy winter pattern layering', 'monochrome pattern-mix street style'],
+        top: ['oversized chunky knit sweater', 'fuzzy mohair sweater', 'turtleneck knit dress', 'cropped cardigan', 'nordic pattern knit sweater', 'cable-knit crewneck sweater'],
+        bottom: ['knit mini skirt', 'wide-leg jeans', 'long denim skirt', 'corduroy pants', 'plaid pleated skirt'],
+        outerwear: ['fluffy houndstooth cropped jacket', 'oversized fuzzy gingham check jacket with frayed edges and large metal buttons', 'teddy fleece jacket', 'faux fur coat', 'long padded coat', 'big-button wool jacket with patch pockets', 'fuzzy mohair check cardigan', 'oversized checkered fleece jacket'],
+        fabric: ['mohair knit', 'brushed gingham wool', 'dalmatian spot fleece', 'faux fur trim', 'fleece'],
+        palette: ['black, white and navy pattern palette', 'monochrome black and white with a pink accent', 'cream and chocolate brown', 'oatmeal beige, cream and espresso palette'],
+        detail: ['contrast rib-knit trim', 'layered hem'],
+        headwear: ['fuzzy polka-dot knit kerchief hat', 'fuzzy knit headscarf', 'dalmatian-spot fleece beanie', 'earmuffs', 'fleece beanie'],
+        accessory: ['matching polka-dot long scarf', 'dalmatian-print fuzzy scarf', 'gingham check scarf', 'fingerless knit gloves', 'pink-tinted round glasses'],
+        legwear: ['ribbed knit tights', 'charcoal ribbed knee socks', 'over-the-knee ribbed socks', 'opaque black tights'],
+        footwear: ['shaggy faux-fur boots paired with ribbed knee socks', 'fluffy faux-fur boots', 'furry leg-warmer boots', 'suede shearling ankle boots'],
+        bag: ['fuzzy polka-dot shoulder bag', 'gingham check tote bag'] },
+      { name: '홈웨어', share: '홈웨어',
+        style: ['cozy homewear'],
+        top: ['silk pajama set', 'crewneck sweatshirt', 'plain white tee', 'oversized hoodie', 'soft wrap cardigan'],
+        bottom: ['pajama pants', 'gray sweatpants', 'sweat shorts', 'leggings'] }
+    ];
+    // share: 같은 이름의 남캐 룩에서 나머지 칸(겉옷·소품 등)을 빌려 씀
+    PT_FEMALE_LOOKS.forEach(look => {
+      if (!look.share) return;
+      const male = PT_MALE_LOOKS.find(m => m.name === look.share); if (!male) return;
+      PT_GORP_SHARE.forEach(k => { if (!look[k]) look[k] = male[k]; });
+    });
+    const PT_FLOOK_BY_STYLE = new Map();
+    PT_FEMALE_LOOKS.forEach(look => look.style.forEach(s => PT_FLOOK_BY_STYLE.set(s.toLowerCase(), look)));
 
     // ===== 버전 · 수정 내역 =====
-    const PT_APP_VERSION = 'v14';
+    const PT_APP_VERSION = 'v16';
     const PT_CHANGELOG = [
+      { v: 'v16', date: '2026-12-20', items: [
+        '설정 › 로그인: 구글 계정으로 로그인하면 글·사진·설정·페어를 계정에 저장하고 다른 기기에서 불러오기',
+        '자동 저장(바뀌고 몇 초 뒤, 앱을 닫을 때) 켜기·끄기, 지금 저장·불러오기',
+        '사진은 계정에 올릴 때 줄여서 저장, 로그인한 본인 자료만 읽고 쓸 수 있음'
+      ] },
+      { v: 'v15', date: '2026-12-20', items: [
+        '페어 글꼴을 골라도 적용되지 않던 문제 고침',
+        '페어 사진 위 글자 받침: 기본·그림자·테두리·띠 (받침 색 지정, 띠 불투명도 조절)',
+        '여캐·합쳐서 옷 뽑기도 룩 21가지로 묶어 어울리는 옷끼리만 (오피스·프렌치·소프트 데일리·코케트·발레코어·프레피·Y2K·고딕·펑크·동양풍·리조트·글래머 등)',
+        '남캐 데일리 캐주얼 룩을 따로 나눠 일상복에 스케이트화 같은 신발이 안 나오게',
+        '백업 카드에 카테고리 표시 (사진 왼쪽 위 번호 아래 + 아래칸 오른쪽)'
+      ] },
       { v: 'v14', date: '2026-12-20', items: [
         '남캐 옷 뽑기를 룩 18가지(클린 미니멀·남친룩·스트리트·시티보이·아메카지·고프코어·스포티·프레피·다크 아카데미아·테일러링·동양풍 등)로 묶어서 스타일에 맞는 옷끼리만 나오게',
         '남캐에서 리본·레이스·시스루·핸드백 같은 여캐 느낌 공용 옷은 빼기 (신발은 그대로)',
@@ -7692,7 +8014,9 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
       const memo = t.memo ? `<div class="tk-memo${t.symAlign === 'left' ? ' left' : ''}"><div class="tk-mw">${sym}<span class="tk-mt"${c('cMemo')}>${ptTkEsc(t.memo)}</span></div></div>` : '';
       const line = t.line ? `<div class="tk-line${t.lineAlign === 'right' ? ' right' : ''}" style="${ptTkFont(t.fSub)}${ptTkOff(t.lineDX, t.lineDY)}font-size:${Number(t.lineSize) || 9}px${ptTkCol(t.cLine) ? ';color:' + t.cLine : ''}">${ptTkEsc(t.line)}</div>` : '';
       const start = t.date ? t.date.replace(/-/g, '.') : '';
-      return `<div class="pt-ticket${t.img ? '' : ' noimg'}${t.memo ? '' : ' nomemo'}" style="--tk-c:${color};--tk-ink:${ink};--tk-sub:${sub};--tk-num:${num || 'var(--accent)'}">
+      const back = ptTkCol(t.cBack) || (t.textBack === 'band' ? color : '#000000');
+      const bandInk = ptTkInk(back)[0];
+      return `<div class="pt-ticket${t.img ? '' : ' noimg'}${t.memo ? '' : ' nomemo'}${t.textBack ? ' tk-tb-' + t.textBack : ''}" style="--tk-back:${back};--tk-bink:${bandInk};--tk-alpha:${Math.max(0, Math.min(100, t.bandAlpha ?? 82))}%;--tk-c:${color};--tk-ink:${ink};--tk-sub:${sub};--tk-num:${num || 'var(--accent)'}">
         <div class="tk-ph">${ptTkImgTag(t, 'tk-img')}${line}<div class="tk-nb" style="${ptTkOff(t.nameDX, t.nameDY)}"><div class="tk-pn" style="${ptTkFont(t.fName)}${ptTkCol(t.cName) ? 'color:' + t.cName : ''}">${ptTkEsc(t.name || '페어명')}</div>${t.sub ? `<div class="tk-sub" style="${ptTkFont(t.fSub)}${ptTkCol(t.cSub) ? 'color:' + t.cSub : ''}">${ptTkEsc(t.sub)}</div>` : ''}</div></div>
         <div class="tk-stub" style="${ptTkFont(t.fStub)}">${memo}<div class="tk-ctr">${t.memo ? '' : sym}<div class="tk-lb"${c('cDay')}>DAY</div><div class="tk-n"${c('cNum')}>${dayText}</div>${start ? `<div class="tk-dt"${c('cDate')}><span class="d1">${start}</span><svg viewBox="0 0 6 12" aria-hidden="true"><line x1="6" y1="0" x2="0" y2="12"/></svg><span class="d2">${ptTkToday()}</span></div>` : ''}</div></div>
       </div>`;
@@ -7732,6 +8056,9 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
         <div class="theme-row"><label>페어명 아래 작은 글</label><input type="text" class="tk-in" data-k="sub" value="${ptTkEsc(t.sub)}" placeholder="비워도 돼요"></div>
         <div class="theme-row"><label>시작일</label><input type="date" class="tk-in" data-k="date" value="${ptTkEsc(t.date)}"></div>
         <div class="theme-row"><label>티켓 사진</label><button type="button" class="small" data-tk-act="img">${t.img ? '바꾸기' : '올리기'}</button>${t.img ? '<button type="button" class="small" data-tk-act="imgdel">지우기</button>' : ''}</div>
+        <div class="theme-row"><label>사진 위 글자 받침</label>${seg('textBack', t.textBack || '', [['', '기본'], ['shadow', '그림자'], ['outline', '테두리'], ['band', '띠']])}</div>
+        ${t.textBack ? ptTkColorRow('cBack', t.textBack === 'band' ? '띠 색' : t.textBack === 'outline' ? '테두리 색' : '그림자 색', t.cBack, ['#000000', '#ffffff', '#2b2125', '#b0525f', '#f3e2e6', '#2f3550']) : ''}
+        ${t.textBack === 'band' ? `<div class="theme-row"><label>띠 불투명도</label><input type="range" class="tk-in" data-k="bandAlpha" min="0" max="100" step="5" value="${t.bandAlpha ?? 82}"><output>${t.bandAlpha ?? 82}%</output></div>` : ''}
         <div class="theme-row"><label>사진 위 문장</label><input type="text" class="tk-in" data-k="line" value="${ptTkEsc(t.line)}" placeholder="비워도 돼요"></div>
         <div class="theme-row"><label>문장 크기</label><input type="range" class="tk-in" data-k="lineSize" min="5" max="14" step="0.5" value="${Number(t.lineSize) || 9}"><output>${Number(t.lineSize) || 9}px</output></div>
         <div class="theme-row"><label>문장 정렬</label>${seg('lineAlign', t.lineAlign, [['left', '왼쪽'], ['right', '오른쪽']])}</div>
@@ -7822,6 +8149,7 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
         const mvBtn = e.target.closest('[data-tk-move] button');
         if (mvBtn) { ptTkMoveTarget = mvBtn.dataset.v; const y = window.scrollY; ptTicketRender(); window.scrollTo(0, y); return; }
         const segBtn = e.target.closest('[data-tk-seg] button');
+        if (segBtn && segBtn.parentElement.dataset.tkSeg === 'textBack') { t.textBack = segBtn.dataset.v; ptTkSave(); const y = window.scrollY; ptTicketRender(); window.scrollTo(0, y); return; }
         if (segBtn) { const seg = segBtn.parentElement; t[seg.dataset.tkSeg] = segBtn.dataset.v; seg.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === segBtn)); ptTkSave(); ptTkRefreshTicket(t); return; }
         const mini = e.target.closest('.tk-mini button');
         if (mini) { const k = mini.dataset.ck; t[k] = t[k] === mini.dataset.c ? '' : mini.dataset.c; ptTkSave(); const row = mini.closest('.tk-crow'); row.querySelectorAll('.tk-mini button').forEach(b => b.classList.toggle('on', b.dataset.c === t[k])); row.querySelector('.tk-chex').value = t[k]; if (t[k]) row.querySelector('.tk-cpick').value = t[k]; ptTkRefreshTicket(t); return; }
@@ -7854,7 +8182,8 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
         if (e.target.classList.contains('tk-in')) {
           const k = e.target.dataset.k;
           if (e.target.classList.contains('tk-pos')) { t[k] = Number(e.target.value); e.target.nextElementSibling.textContent = e.target.value + (k === 'px' || k === 'py' ? '%' : 'px'); ptTkSave(); ptTkRefreshTicket(t, true); return; }
-          t[k] = (k === 'symSize' || k === 'zoom' || k === 'lineSize') ? Number(e.target.value) : e.target.value;
+          t[k] = (k === 'symSize' || k === 'zoom' || k === 'lineSize' || k === 'bandAlpha') ? Number(e.target.value) : e.target.value;
+          if (k === 'bandAlpha') e.target.nextElementSibling.textContent = e.target.value + '%';
           if (k === 'symSize' || k === 'lineSize') e.target.nextElementSibling.textContent = e.target.value + 'px';
           if (k === 'zoom') { e.target.nextElementSibling.textContent = e.target.value + '%'; ptTkSave(); ptTkRefreshTicket(t, true); return; }
         } else if (e.target.classList.contains('tk-pick')) {
@@ -7868,6 +8197,7 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
       });
       list.addEventListener('change', e => {
         const t = cur(); if (!t) return;
+        if (e.target.classList.contains('tk-font')) { t[e.target.dataset.k] = e.target.value; ptTkSave(); ptTkRefreshTicket(t); return; }
         if (e.target.classList.contains('tk-hex')) {
           let v = e.target.value.trim(); if (!v.startsWith('#')) v = '#' + v;
           if (/^#[0-9a-f]{6}$/i.test(v)) { t.color = v.toLowerCase(); ptTkSave(); ptTicketRender(); } else e.target.value = ptTkHex(t.color);
@@ -7908,6 +8238,302 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
         document.querySelector('#appRoutebar [data-route=pair]')?.click(); ptTicketRender(); window.scrollTo(0, 0);
       });
       ptTicketRender();
+    }
+    // ===== 로그인 · 기기 간 저장 (Firebase: 구글 로그인 + Firestore) =====
+    const PT_FB_CONFIG = {
+      apiKey: 'AIzaSyBIjLAp4VE0Pm-Mq7dgFxNxnLunmk-ziDk',
+      authDomain: 'ptooxbox.firebaseapp.com',
+      projectId: 'ptooxbox',
+      storageBucket: 'ptooxbox.firebasestorage.app',
+      messagingSenderId: '600438956320',
+      appId: '1:600438956320:web:7cfd8c014f707d99aa7745'
+    };
+    const PT_FB_VER = '10.14.1';
+    const PT_CLOUD_META_KEY = 'pToolbox.cloud';           // 동기화 안 하는 이 기기 전용 기록
+    const PT_CLOUD_SKIP = new Set([ROOM_STORAGE_PREFIX + 'lastView']);
+    const PT_PART = 900000;                               // 문서 1MiB 제한보다 작게 나눠 저장
+    const ptStoreSet = Storage.prototype.setItem, ptStoreRemove = Storage.prototype.removeItem;
+    let ptCloud = (() => { try { return JSON.parse(localStorage.getItem(PT_CLOUD_META_KEY) || '{}'); } catch (e) { return {}; } })();
+    ptCloud = Object.assign({ auto: true, lastPull: 0, lastSave: 0, kvT: {}, entT: {}, tkT: {}, imgUp: {}, alias: {}, dirtyKv: {}, dirtyEnt: {}, dirtyTk: {}, signedIn: false, email: '' }, ptCloud);
+    let ptCloudBooting = true;
+    window.addEventListener('load', () => setTimeout(() => { ptCloudBooting = false; }, 1500));
+    let ptFb = null, ptCloudUser = null, ptCloudBusy = false, ptCloudTimer = 0, ptCloudApplying = false;
+    function ptCloudSaveMeta(){ try { ptStoreSet.call(localStorage, PT_CLOUD_META_KEY, JSON.stringify(ptCloud)); } catch (e) {} }
+
+    // --- 바뀐 것 표시 ---
+    function ptCloudDirty(kind, key){
+      if (ptCloudApplying) return;
+      const now = Date.now();
+      // 앱이 켜지면서 저절로 쓰는 값은 낮은 순서로 둬서, 다른 기기에서 바꾼 값을 덮지 않게
+      if (kind === 'kv' && ptCloudBooting) { if (!ptCloud.kvT[key]) ptCloud.kvT[key] = 1; ptCloud.dirtyKv[key] = 1; ptCloudSaveMeta(); return; }
+      if (kind === 'kv') { ptCloud.kvT[key] = now; ptCloud.dirtyKv[key] = 1; }
+      else if (kind === 'ent') { ptCloud.entT[key] = now; ptCloud.dirtyEnt[key] = 1; }
+      else { ptCloud.tkT[key] = now; ptCloud.dirtyTk[key] = 1; }
+      ptCloudSaveMeta();
+      if (ptCloudUser && ptCloud.auto) { clearTimeout(ptCloudTimer); ptCloudTimer = setTimeout(() => ptCloudPush(), 4000); }
+    }
+    const ptCloudKvOk = k => typeof k === 'string' && k.startsWith(ROOM_STORAGE_PREFIX) && !PT_CLOUD_SKIP.has(k);
+    Storage.prototype.setItem = function(k, v){ ptStoreSet.call(this, k, v); if (this === window.localStorage && ptCloudKvOk(k)) ptCloudDirty('kv', k); };
+    Storage.prototype.removeItem = function(k){ ptStoreRemove.call(this, k); if (this === window.localStorage && ptCloudKvOk(k)) ptCloudDirty('kv', k); };
+    const ptBackupDBRequestRaw = backupDBRequest;
+    backupDBRequest = async function(mode, action, value){
+      const out = await ptBackupDBRequestRaw(mode, action, value);
+      if (action === 'put' && value && value.id) ptCloudDirty('ent', value.id);
+      else if (action === 'delete' && value) ptCloudDirty('ent', value);
+      return out;
+    };
+    const ptTkImgRaw = ptTkImg;
+    ptTkImg = async function(mode, action, key, value){
+      const out = await ptTkImgRaw(mode, action, key, value);
+      if (action === 'put' || action === 'delete') ptCloudDirty('tk', key);
+      return out;
+    };
+
+    // --- Firebase 불러오기 ---
+    async function ptFbLoad(){
+      if (ptFb) return ptFb;
+      const base = `https://www.gstatic.com/firebasejs/${PT_FB_VER}/`;
+      const [appM, authM, fsM] = await Promise.all([import(base + 'firebase-app.js'), import(base + 'firebase-auth.js'), import(base + 'firebase-firestore.js')]);
+      const app = appM.initializeApp(PT_FB_CONFIG);
+      const auth = authM.getAuth(app);
+      ptFb = { au: authM, fs: fsM, auth, db: fsM.getFirestore(app) };
+      authM.onAuthStateChanged(auth, user => {
+        ptCloudUser = user || null;
+        ptCloud.signedIn = !!user; ptCloud.email = user?.email || ''; ptCloudSaveMeta();
+        ptCloudRender();
+        if (user) ptCloudSync({ quiet: true });
+      });
+      return ptFb;
+    }
+    const ptCol = name => ptFb.fs.collection(ptFb.db, 'users', ptCloudUser.uid, name);
+    const ptDocRef = (name, id) => ptFb.fs.doc(ptFb.db, 'users', ptCloudUser.uid, name, id);
+    const ptKvId = k => encodeURIComponent(k).replace(/\./g, '%2E');
+
+    // --- 사진: 클라우드에는 줄인 JPEG로 ---
+    async function ptCloudHash(data){
+      const buf = data instanceof Blob ? await data.arrayBuffer() : new TextEncoder().encode(String(data));
+      const h = await crypto.subtle.digest('SHA-256', buf);
+      return [...new Uint8Array(h)].slice(0, 16).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+    function ptBlobToDataUrl(blob){ return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.onerror = () => rej(r.error); r.readAsDataURL(blob); }); }
+    async function ptCloudShrink(src){
+      const blob = src instanceof Blob ? src : await (await fetch(src)).blob();
+      const url = URL.createObjectURL(blob);
+      try {
+        const im = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+        let scale = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight));
+        for (let i = 0; i < 6; i++) {
+          const cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(im.naturalWidth * scale)); cv.height = Math.max(1, Math.round(im.naturalHeight * scale));
+          cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+          const d = cv.toDataURL('image/jpeg', 0.85);
+          if (d.length < 950000) return d;
+          scale *= 0.78;
+        }
+      } catch (e) {
+        const d = await ptBlobToDataUrl(blob); if (d.length < 950000) return d;
+      } finally { URL.revokeObjectURL(url); }
+      return '';
+    }
+    async function ptCloudPutImg(data){
+      let id = await ptCloudHash(data);
+      if (ptCloud.alias[id]) id = ptCloud.alias[id];
+      if (!ptCloud.imgUp[id]) {
+        const d = await ptCloudShrink(data);
+        if (!d) throw new Error('사진 하나가 너무 커서 올리지 못했어요.');
+        await ptFb.fs.setDoc(ptDocRef('img', id), { d, ts: ptFb.fs.serverTimestamp() });
+        ptCloud.imgUp[id] = 1;
+      }
+      return id;
+    }
+    async function ptCloudGetImg(id, cache){
+      if (cache.has(id)) return cache.get(id);
+      const snap = await ptFb.fs.getDoc(ptDocRef('img', id));
+      const d = snap.exists() ? snap.data().d : '';
+      const blob = d ? await (await fetch(d)).blob() : null;
+      if (blob) { ptCloud.alias[await ptCloudHash(blob)] = id; ptCloud.imgUp[id] = 1; }
+      cache.set(id, blob); return blob;
+    }
+    // 백업 글 안의 사진(Blob·큰 dataUrl)을 사진 문서로 빼고 자리에 번호만 남김
+    async function ptCloudPack(value){
+      if (value instanceof Blob) return { __img: await ptCloudPutImg(value) };
+      if (typeof value === 'string' && value.startsWith('data:image') && value.length > 50000) return { __imgUrl: await ptCloudPutImg(value) };
+      if (Array.isArray(value)) { const out = []; for (const v of value) out.push(await ptCloudPack(v)); return out; }
+      if (value && typeof value === 'object') { const out = {}; for (const [k, v] of Object.entries(value)) out[k] = await ptCloudPack(v); return out; }
+      return value;
+    }
+    async function ptCloudUnpack(value, cache){
+      if (Array.isArray(value)) { const out = []; for (const v of value) out.push(await ptCloudUnpack(v, cache)); return out; }
+      if (value && typeof value === 'object') {
+        if (value.__img) return await ptCloudGetImg(value.__img, cache);
+        if (value.__imgUrl) { const b = await ptCloudGetImg(value.__imgUrl, cache); return b ? await ptBlobToDataUrl(b) : ''; }
+        const out = {}; for (const [k, v] of Object.entries(value)) out[k] = await ptCloudUnpack(v, cache); return out;
+      }
+      return value;
+    }
+
+    // --- 올리기 ---
+    async function ptCloudPush(){
+      if (!ptCloudUser || ptCloudBusy) return false;
+      const kv = Object.keys(ptCloud.dirtyKv), ent = Object.keys(ptCloud.dirtyEnt), tk = Object.keys(ptCloud.dirtyTk);
+      if (!kv.length && !ent.length && !tk.length) { ptCloud.lastSave = Date.now(); ptCloudSaveMeta(); ptCloudRender(); return true; }
+      ptCloudBusy = true; ptCloudRender('저장하는 중이에요…');
+      const { fs } = ptFb; const ts = fs.serverTimestamp();
+      try {
+        for (const key of kv) {
+          const t = ptCloud.kvT[key] || Date.now();
+          const v = localStorage.getItem(key);
+          if (v === null) await fs.setDoc(ptDocRef('kv', ptKvId(key)), { k: key, del: true, t, ts });
+          else {
+            const parts = []; for (let i = 0; i < v.length; i += PT_PART) parts.push(v.slice(i, i + PT_PART));
+            for (let i = 1; i < parts.length; i++) await fs.setDoc(ptDocRef('kvp', `${ptKvId(key)}~${i}`), { v: parts[i], t });
+            await fs.setDoc(ptDocRef('kv', ptKvId(key)), { k: key, v: parts[0] || '', n: parts.length || 1, t, ts });
+          }
+          delete ptCloud.dirtyKv[key];
+        }
+        if (ent.length) {
+          const all = await ptBackupDBRequestRaw('readonly', 'getAll');
+          const byId = new Map((all || []).map(e => [String(e.id), e]));
+          for (const id of ent) {
+            const t = ptCloud.entT[id] || Date.now();
+            const rec = byId.get(String(id));
+            if (!rec) await fs.setDoc(ptDocRef('entries', String(id)), { del: true, t, ts });
+            else {
+              const j = JSON.stringify(await ptCloudPack(rec));
+              if (j.length > 1000000) throw new Error('글 하나가 너무 길어서 올리지 못했어요.');
+              await fs.setDoc(ptDocRef('entries', String(id)), { j, t, ts });
+            }
+            delete ptCloud.dirtyEnt[id];
+          }
+        }
+        for (const id of tk) {
+          const t = ptCloud.tkT[id] || Date.now();
+          const blob = await ptTkImgRaw('readonly', 'get', id);
+          if (!blob) await fs.setDoc(ptDocRef('tkimg', id), { del: true, t, ts });
+          else { const d = await ptCloudShrink(blob); if (d) await fs.setDoc(ptDocRef('tkimg', id), { d, t, ts }); }
+          delete ptCloud.dirtyTk[id];
+        }
+        ptCloud.lastSave = Date.now(); ptCloudSaveMeta(); ptCloudBusy = false; ptCloudRender();
+        return true;
+      } catch (e) {
+        ptCloudSaveMeta(); ptCloudBusy = false; ptCloudRender(); ptCloudError(e); return false;
+      }
+    }
+
+    // --- 내려받기 (지난번 이후 바뀐 것만) ---
+    async function ptCloudPull(){
+      if (!ptCloudUser) return 0;
+      const { fs } = ptFb; const since = fs.Timestamp.fromMillis(ptCloud.lastPull || 0);
+      const q = name => fs.getDocs(fs.query(ptCol(name), fs.where('ts', '>', since)));
+      const [kvSnap, entSnap, tkSnap] = await Promise.all([q('kv'), q('entries'), q('tkimg')]);
+      let changed = 0, maxTs = ptCloud.lastPull || 0;
+      const seen = d => { const ms = d.ts?.toMillis?.() || 0; if (ms > maxTs) maxTs = ms; };
+      ptCloudApplying = true;
+      try {
+        for (const docSnap of kvSnap.docs) {
+          const d = docSnap.data(); seen(d);
+          const key = d.k; if (!ptCloudKvOk(key)) continue;
+          if ((ptCloud.kvT[key] || 0) >= (d.t || 0)) continue;
+          if (d.del) ptStoreRemove.call(localStorage, key);
+          else {
+            let v = d.v || '';
+            for (let i = 1; i < (d.n || 1); i++) { const p = await fs.getDoc(ptDocRef('kvp', `${ptKvId(key)}~${i}`)); v += p.exists() ? p.data().v : ''; }
+            ptStoreSet.call(localStorage, key, v);
+          }
+          ptCloud.kvT[key] = d.t; delete ptCloud.dirtyKv[key]; changed++;
+        }
+        const cache = new Map();
+        for (const docSnap of entSnap.docs) {
+          const d = docSnap.data(); seen(d); const id = docSnap.id;
+          if ((ptCloud.entT[id] || 0) >= (d.t || 0)) continue;
+          if (d.del) await ptBackupDBRequestRaw('readwrite', 'delete', isNaN(Number(id)) ? id : (await ptBackupDBRequestRaw('readonly', 'getAll')).find(e => String(e.id) === id)?.id ?? id);
+          else await ptBackupDBRequestRaw('readwrite', 'put', await ptCloudUnpack(JSON.parse(d.j), cache));
+          ptCloud.entT[id] = d.t; delete ptCloud.dirtyEnt[id]; changed++;
+        }
+        for (const docSnap of tkSnap.docs) {
+          const d = docSnap.data(); seen(d); const id = docSnap.id;
+          if ((ptCloud.tkT[id] || 0) >= (d.t || 0)) continue;
+          if (d.del) await ptTkImgRaw('readwrite', 'delete', id);
+          else await ptTkImgRaw('readwrite', 'put', id, await (await fetch(d.d)).blob());
+          ptCloud.tkT[id] = d.t; delete ptCloud.dirtyTk[id]; changed++;
+        }
+      } finally { ptCloudApplying = false; }
+      ptCloud.lastPull = maxTs; ptCloudSaveMeta();
+      return changed;
+    }
+    // 이 기기에만 있고 아직 한 번도 안 올린 것 표시
+    async function ptCloudMarkUnsynced(){
+      for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (ptCloudKvOk(k) && !ptCloud.kvT[k]) { ptCloud.kvT[k] = 1; ptCloud.dirtyKv[k] = 1; } }
+      try { (await ptBackupDBRequestRaw('readonly', 'getAll') || []).forEach(e => { const id = String(e.id); if (!ptCloud.entT[id]) { ptCloud.entT[id] = 1; ptCloud.dirtyEnt[id] = 1; } }); } catch (e) {}
+      ptTickets.forEach(t => [t.img, ...(t.gallery || [])].forEach(id => { if (id && !id.startsWith('data:') && !ptCloud.tkT[id]) { ptCloud.tkT[id] = 1; ptCloud.dirtyTk[id] = 1; } }));
+      ptCloudSaveMeta();
+    }
+    async function ptCloudSync({ quiet = false } = {}){
+      if (!ptCloudUser || ptCloudBusy) return;
+      ptCloudBusy = true; ptCloudRender('불러오는 중이에요…');
+      let changed = 0;
+      try { changed = await ptCloudPull(); }
+      catch (e) { ptCloudBusy = false; ptCloudRender(); ptCloudError(e); return; }
+      ptCloudBusy = false;
+      await ptCloudMarkUnsynced();
+      await ptCloudPush();
+      if (changed) { setStatus('다른 기기에서 바뀐 내용을 불러왔어요. 화면을 새로 고칠게요.'); setTimeout(() => location.reload(), 900); }
+      else if (!quiet) setStatus('불러올 새 내용이 없어요.');
+    }
+
+    function ptCloudError(e){
+      const code = e?.code || '';
+      const msg = code.includes('popup-closed') || code.includes('cancelled-popup') ? '로그인 창을 닫았어요.'
+        : code.includes('popup-blocked') ? '브라우저가 로그인 창을 막았어요. 팝업을 허용하고 다시 눌러 주세요.'
+        : code.includes('unauthorized-domain') ? 'Firebase의 승인된 도메인에 이 사이트 주소가 없어요. 인증 › 설정 › 승인된 도메인에 추가해 주세요.'
+        : code.includes('permission-denied') ? '저장 권한이 없어요. Firestore 규칙을 게시했는지 확인해 주세요.'
+        : code.includes('resource-exhausted') ? '오늘 무료 사용량을 다 써서 저장이 멈췄어요. 내일 다시 저장돼요.'
+        : code.includes('unavailable') || code.includes('network') ? '인터넷 연결이 없어서 저장하지 못했어요. 연결되면 다시 저장해요.'
+        : (e?.message || '로그인 저장 중 문제가 생겼어요.');
+      setStatus(msg);
+    }
+
+    // --- 화면 (설정 › 로그인, L1) ---
+    function ptCloudWhen(ms){
+      if (!ms) return '아직 저장하지 않았어요';
+      const d = new Date(ms), now = new Date();
+      const hm = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+      const day = d.toDateString() === now.toDateString() ? '오늘' : `${d.getMonth() + 1}월 ${d.getDate()}일`;
+      return `${day} ${hm}에 저장했어요`;
+    }
+    function ptCloudRender(busy){
+      const box = document.getElementById('ptCloudBody'); if (!box) return;
+      if (!ptCloudUser) {
+        box.innerHTML = `<p class="tiny-note" style="margin:0">로그인하면 글·사진·설정이 계정에 저장돼서 기기를 바꿔도 그대로 불러올 수 있어요.</p><button type="button" class="primary lg-login" data-cloud="in"${busy ? ' disabled' : ''}>${busy ? '불러오는 중이에요…' : 'Google 계정으로 로그인'}</button>`;
+        return;
+      }
+      box.innerHTML = `<div class="lg-acc"><span class="lg-mail">${escapeHtml(ptCloudUser.email || ptCloud.email || '')}</span><button type="button" class="lg-out" data-cloud="out">로그아웃</button></div>
+        <div class="lg-sub">${busy || ptCloudWhen(ptCloud.lastSave)}</div>
+        <div class="lg-btns"><button type="button" class="primary" data-cloud="save"${ptCloudBusy ? ' disabled' : ''}>지금 저장</button><button type="button" data-cloud="load"${ptCloudBusy ? ' disabled' : ''}>불러오기</button></div>
+        <div class="lg-line"><span>자동 저장</span><div class="pt-seg lg-seg"><button type="button" data-cloud="auto-on" class="${ptCloud.auto ? 'active' : ''}">켜기</button><button type="button" data-cloud="auto-off" class="${ptCloud.auto ? '' : 'active'}">끄기</button></div></div>`;
+    }
+    function ptCloudInit(){
+      const box = document.getElementById('ptCloudBody'); if (!box) return;
+      ptCloudRender();
+      box.addEventListener('click', async e => {
+        const act = e.target.closest('[data-cloud]')?.dataset.cloud; if (!act) return;
+        try {
+          if (act === 'in') {
+            ptCloudRender(true);
+            const fb = await ptFbLoad();
+            await fb.au.signInWithPopup(fb.auth, new fb.au.GoogleAuthProvider());
+          } else if (act === 'out') {
+            if (!confirm('로그아웃할까요? 이 기기에 있는 자료는 그대로 남아요.')) return;
+            await ptFb.au.signOut(ptFb.auth);
+            ptCloud = Object.assign(ptCloud, { signedIn: false, email: '', lastPull: 0, kvT: {}, entT: {}, tkT: {}, dirtyKv: {}, dirtyEnt: {}, dirtyTk: {}, imgUp: {}, alias: {} }); ptCloudSaveMeta();
+            setStatus('로그아웃했어요.');
+          } else if (act === 'save') { if (await ptCloudPush()) setStatus('계정에 저장했어요.'); }
+          else if (act === 'load') await ptCloudSync();
+          else if (act === 'auto-on' || act === 'auto-off') { ptCloud.auto = act === 'auto-on'; ptCloudSaveMeta(); ptCloudRender(); if (ptCloud.auto) ptCloudPush(); }
+        } catch (err) { ptCloudRender(); ptCloudError(err); }
+      });
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && ptCloudUser && ptCloud.auto) ptCloudPush(); });
+      window.addEventListener('online', () => { if (ptCloudUser && ptCloud.auto) ptCloudPush(); });
+      if (ptCloud.signedIn) ptFbLoad().catch(err => ptCloudError(err));
     }
 
     const outfitCategoryOrder = Object.keys(outfitData);
@@ -8144,6 +8770,7 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
       ptOutfitSetsInit();
       ptVersionInit();
       ptTicketInit();
+      ptCloudInit();
     }
     initOutfitDesigner();
 
@@ -8985,6 +9612,7 @@ function applyBackupTemplate(template) {
         indexLabel.className = 'backup-cover-index';
         indexLabel.textContent = ptIsLook ? (ptBoutique ? `LOOK ${String(++ptLookNo).padStart(2, '0')}` : 'LOOK BOOK') : `NO. ${String(index + 1).padStart(2, '0')}`;
         cover.appendChild(indexLabel);
+        if (entry.category) { const catLabel = document.createElement('span'); catLabel.className = 'backup-cover-cat'; catLabel.textContent = entry.category; cover.appendChild(catLabel); }
         cover.addEventListener('click', () => openBackupEntry(entry.id));
         card.appendChild(cover);
 
@@ -9012,7 +9640,7 @@ function applyBackupTemplate(template) {
         tagLine.textContent = (entry.tags || []).slice(0, 3).map(tag => `#${tag}`).join(' ');
         const kind = document.createElement('span');
         kind.className = 'backup-gallery-kind';
-        kind.textContent = getAllBackupBoards().find(board => board.id === getEntryBoard(entry))?.name || entry.category || 'POST';
+        kind.textContent = entry.category || getAllBackupBoards().find(board => board.id === getEntryBoard(entry))?.name || 'POST';
         subline.append(tagLine, kind);
         caption.append(titleRow, subline);
         if (ptBoutique) {
