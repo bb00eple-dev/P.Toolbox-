@@ -647,7 +647,7 @@ mask:radial-gradient(circle 7px at calc(100% - var(--stub)) 0,#0000 97%,#000),ra
     <header class="pt-header">
       <div class="pt-brand-wrap">
         <button class="pt-brand" type="button" data-route="home" aria-label="P. Toolbox 홈">TOOLBOX</button>
-        <button class="pt-ver" type="button" id="ptVersionBadge" aria-label="버전과 수정 내역 보기">v16</button>
+        <button class="pt-ver" type="button" id="ptVersionBadge" aria-label="버전과 수정 내역 보기">v17</button>
       </div>
       <div class="pt-header-actions">
         <button class="pt-link" type="button" id="ptThemeOpen" data-settings-open="theme">테마</button>
@@ -7779,8 +7779,11 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
     PT_FEMALE_LOOKS.forEach(look => look.style.forEach(s => PT_FLOOK_BY_STYLE.set(s.toLowerCase(), look)));
 
     // ===== 버전 · 수정 내역 =====
-    const PT_APP_VERSION = 'v16';
+    const PT_APP_VERSION = 'v17';
     const PT_CHANGELOG = [
+      { v: 'v17', date: '2026-12-20', items: [
+        '로그아웃하면 이 기기에서 계정 자료(글·사진·설정·페어)를 지움 — 저장 안 된 변경은 먼저 계정에 올리고, 다시 로그인하면 그대로 불러옴'
+      ] },
       { v: 'v16', date: '2026-12-20', items: [
         '설정 › 로그인: 구글 계정으로 로그인하면 글·사진·설정·페어를 계정에 저장하고 다른 기기에서 불러오기',
         '자동 저장(바뀌고 몇 초 뒤, 앱을 닫을 때) 켜기·끄기, 지금 저장·불러오기',
@@ -8480,6 +8483,18 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
       else if (!quiet) setStatus('불러올 새 내용이 없어요.');
     }
 
+    // 로그아웃: 이 기기에 내려받은 계정 자료를 지움 (다시 로그인하면 계정에서 불러옴)
+    async function ptCloudWipeLocal(){
+      ptCloudApplying = true;
+      try {
+        const keys = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (ptCloudKvOk(k)) keys.push(k); }
+        keys.forEach(k => ptStoreRemove.call(localStorage, k));
+        try { for (const e of (await ptBackupDBRequestRaw('readonly', 'getAll') || [])) await ptBackupDBRequestRaw('readwrite', 'delete', e.id); } catch (e) {}
+        try { const db = await ptTkDB(); await new Promise((res, rej) => { const tx = db.transaction('imgs', 'readwrite'); tx.objectStore('imgs').clear(); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); } catch (e) {}
+      } finally { ptCloudApplying = false; }
+      ptCloud = { auto: ptCloud.auto, lastPull: 0, lastSave: 0, kvT: {}, entT: {}, tkT: {}, imgUp: {}, alias: {}, dirtyKv: {}, dirtyEnt: {}, dirtyTk: {}, signedIn: false, email: '' };
+      ptCloudSaveMeta();
+    }
     function ptCloudError(e){
       const code = e?.code || '';
       const msg = code.includes('popup-closed') || code.includes('cancelled-popup') ? '로그인 창을 닫았어요.'
@@ -8522,10 +8537,13 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
             const fb = await ptFbLoad();
             await fb.au.signInWithPopup(fb.auth, new fb.au.GoogleAuthProvider());
           } else if (act === 'out') {
-            if (!confirm('로그아웃할까요? 이 기기에 있는 자료는 그대로 남아요.')) return;
+            if (!confirm('로그아웃할까요? 이 기기에서는 계정 자료가 모두 지워지고, 다시 로그인하면 그대로 불러와요.')) return;
+            const pending = Object.keys(ptCloud.dirtyKv).length + Object.keys(ptCloud.dirtyEnt).length + Object.keys(ptCloud.dirtyTk).length;
+            if (pending && !(await ptCloudPush()) && !confirm('아직 계정에 저장하지 못한 변경이 있어요. 그래도 로그아웃하면 그 변경은 사라져요. 로그아웃할까요?')) return;
             await ptFb.au.signOut(ptFb.auth);
-            ptCloud = Object.assign(ptCloud, { signedIn: false, email: '', lastPull: 0, kvT: {}, entT: {}, tkT: {}, dirtyKv: {}, dirtyEnt: {}, dirtyTk: {}, imgUp: {}, alias: {} }); ptCloudSaveMeta();
+            await ptCloudWipeLocal();
             setStatus('로그아웃했어요.');
+            setTimeout(() => location.reload(), 400);
           } else if (act === 'save') { if (await ptCloudPush()) setStatus('계정에 저장했어요.'); }
           else if (act === 'load') await ptCloudSync();
           else if (act === 'auto-on' || act === 'auto-off') { ptCloud.auto = act === 'auto-on'; ptCloudSaveMeta(); ptCloudRender(); if (ptCloud.auto) ptCloudPush(); }
