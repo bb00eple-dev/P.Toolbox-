@@ -789,6 +789,81 @@ html.tk-full-lock,html.tk-full-lock body{overflow:hidden}
 .tk-full-nav.prev{left:2px}.tk-full-nav.next{right:2px}
 .tk-full-nav svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .tk-full button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+
+/* ===== v21 ===== */
+/* 사진 아래 버튼: 흐린 글자 */
+.pt-acts{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;margin-top:8px;padding:0 2px}
+.pt-acts button{all:unset;cursor:pointer;font-size:calc(10.5px * var(--fs,1));color:var(--muted);padding:3px 0}
+.pt-acts button:hover{color:var(--ink)}
+.pt-acts button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+.pt-acts button:last-child{margin-left:auto}
+.tk-big-full{display:none}
+/* 작게 펼치기 */
+.pt-cmp{display:grid;grid-template-columns:42% 1fr;gap:12px;align-items:start;padding:2px 0 12px;border-bottom:1px solid var(--line);margin:0 0 10px}
+.pt-cmp-im .tk-big-img,.pt-cmp-im .pa-open{display:block;border-radius:4px;overflow:hidden;background:var(--soft)}
+.pt-cmp-im img{display:block;width:100%;max-height:200px;object-fit:cover;border-radius:0}
+.pt-cmp-tx{min-width:0}
+.pt-cmp-tx .pa-t{font-size:calc(13px * var(--fs,1))}
+.pt-cmp-tx p{margin:0 0 6px;font-size:calc(11.5px * var(--fs,1));line-height:1.55;white-space:pre-wrap;word-break:keep-all}
+.pt-cmp .pt-acts{margin-top:10px;padding:0}
+.pt-cmp .pt-acts button:last-child{margin-left:0}
+/* 페이지 넘김 */
+.pt-gal-swap{position:relative;overflow:hidden}
+.pt-gal-swap>.pt-gal-layer{position:absolute;left:0;right:0;top:0}
+.tk-gal,.pa-grid{touch-action:pan-y}
+/* 전체 화면: 확대 */
+.tk-full{display:block;touch-action:none}
+.tk-full-stage{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;touch-action:none}
+.tk-full-img{max-width:100%;max-height:100%;transform-origin:center center;will-change:transform}
+.tk-full.zoomed .tk-full-nav,.tk-full.zoomed .tk-full-cap{opacity:0;pointer-events:none}
+.tk-full-bar,.tk-full-nav{z-index:2}
+.tk-full-cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:16px 16px calc(env(safe-area-inset-bottom) + 14px);background:rgba(0,0,0,.55);color:#fff;transition:opacity .15s}
+.tk-full-cap .tk-full-t{display:block;font-size:calc(14px * var(--fs,1));margin-bottom:3px}
+.tk-full-cap p{margin:0 0 6px;font-size:calc(12px * var(--fs,1));line-height:1.55;opacity:.9;white-space:pre-wrap}
+.tk-full-cap .tk-cap-meta{color:rgba(255,255,255,.7)}
+.tk-full-cap .tk-cap-meta a{color:#fff}
+.tk-full-acts{display:flex;gap:16px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.2)}
+.tk-full-acts button{all:unset;cursor:pointer;font-size:calc(11.5px * var(--fs,1));color:rgba(255,255,255,.85)}
+/* PHOTO 탭 */
+#photoArchiveGrid.pa-wrap{display:block}
+.pa-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 4px}
+.pa-it{all:unset;cursor:pointer;min-width:0;display:block}
+.pa-im{display:block;aspect-ratio:1;border-radius:4px;overflow:hidden;background:var(--soft)}
+.pa-im img{width:100%;height:100%;object-fit:cover;display:block}
+.pa-it.on .pa-im{outline:2px solid var(--accent);outline-offset:1px}
+.pa-it:focus-visible .pa-im{outline:2px solid var(--ink);outline-offset:1px}
+.pa-tt{display:block;font-size:calc(10.5px * var(--fs,1));color:var(--ink);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-sel.tk-big{margin:0 0 12px}
+.pa-open{all:unset;cursor:zoom-in;display:block;width:100%}
+.pa-frame{display:block;border-radius:6px;overflow:hidden;background:var(--soft)}
+.pa-frame img{display:block;width:100%;height:100%;object-fit:cover}
+.pa-t{display:block;font-size:calc(14px * var(--fs,1));font-weight:600;margin:0 0 3px}
+.tk-cap .pa-t{margin-top:2px}
+/* 플레이리스트 */
+.pl-card{font-variant-numeric:tabular-nums;border-radius:10px;box-shadow:0 0 0 1px var(--line);padding:14px 14px 4px;background:var(--paper)}
+.pl-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1.5px solid var(--ink)}
+.pl-h b{font-size:calc(15px * var(--fs,1));font-weight:700;letter-spacing:-.01em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl-h span{font-size:calc(10.5px * var(--fs,1));color:var(--muted);flex:0 0 auto}
+.pl-r{display:grid;grid-template-columns:40px 1fr 26px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.pl-r:last-child{border-bottom:0}
+.pl-th{width:40px;height:40px;border-radius:4px;overflow:hidden;position:relative;display:block}
+.pl-th img{width:100%;height:100%;object-fit:cover;display:block}
+.pl-th em{position:absolute;left:3px;top:2px;font-style:normal;font-size:calc(8.5px * var(--fs,1));font-weight:700;color:#fff;text-shadow:0 0 4px rgba(0,0,0,.45)}
+.pl-tx{min-width:0}
+.pl-tx b{display:flex;align-items:center;gap:6px;font-size:calc(12.5px * var(--fs,1));font-weight:600;min-width:0}
+.pl-tx b span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl-tx b u{text-decoration:none;font-size:calc(9px * var(--fs,1));font-weight:600;color:var(--c);border:1px solid var(--c);border-radius:20px;padding:0 6px;line-height:15px;flex:0 0 auto}
+.pl-tx small{display:block;font-size:calc(10.5px * var(--fs,1));color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl-pb{width:26px;height:calc(26px * var(--fs,1));border-radius:50%;box-shadow:0 0 0 1px var(--line);display:grid;place-items:center;color:var(--ink)}
+.pl-pb svg{width:8px;height:8px;fill:currentColor}
+.pl-pb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tk-se{padding:8px 0;border-bottom:1px solid var(--line)}
+.tk-se-r{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;align-items:center}
+.tk-se input{min-width:0;height:calc(30px * var(--fs,1));font-size:calc(12px * var(--fs,1));box-sizing:border-box}
+.tk-se-link{width:100%;margin-top:6px}
+.tk-se-note{font-size:calc(10.5px * var(--fs,1));color:var(--muted);margin-top:6px}
+.tk-se-pk{padding-left:0;align-items:center}
+.tk-se-lb{font-size:calc(10.5px * var(--fs,1));color:var(--muted);margin-right:2px;flex:0 0 auto}
 </style>
 </head>
 <body>
@@ -796,7 +871,7 @@ html.tk-full-lock,html.tk-full-lock body{overflow:hidden}
     <header class="pt-header">
       <div class="pt-brand-wrap">
         <button class="pt-brand" type="button" data-route="home" aria-label="P. Toolbox 홈">TOOLBOX</button>
-        <button class="pt-ver" type="button" id="ptVersionBadge" aria-label="버전과 수정 내역 보기">v20</button>
+        <button class="pt-ver" type="button" id="ptVersionBadge" aria-label="버전과 수정 내역 보기">v21</button>
       </div>
       <div class="pt-header-actions">
         <button class="pt-link" type="button" id="ptThemeOpen" data-settings-open="theme">테마</button>
@@ -1395,6 +1470,16 @@ html.tk-full-lock,html.tk-full-lock body{overflow:hidden}
           <h2 class="settings-title">홈 배너</h2>
           <div class="theme-row"><label for="ptBannerPick">올릴 페어</label>
             <select id="ptBannerPick" aria-label="홈 배너에 올릴 페어"><option value="">올리지 않음</option></select>
+          </div>
+        </section>
+
+        <section class="settings-card" id="settingsPhotoView">
+          <h2 class="settings-title">사진 보기</h2>
+          <div class="theme-row"><label for="ptPhotoViewPick">사진 누르면</label>
+            <select id="ptPhotoViewPick" aria-label="사진을 눌렀을 때 보이는 방식"><option value="inline">원래대로 (크게 펼치기)</option><option value="compact">작게 펼치기</option><option value="full">바로 전체 화면</option></select>
+          </div>
+          <div class="theme-row"><label for="ptPageAnimPick">페이지 넘김</label>
+            <select id="ptPageAnimPick" aria-label="사진 페이지 넘김 방식"><option value="slide">밀기</option><option value="fade">제자리 교체</option></select>
           </div>
         </section>
 
@@ -7928,8 +8013,16 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
     PT_FEMALE_LOOKS.forEach(look => look.style.forEach(s => PT_FLOOK_BY_STYLE.set(s.toLowerCase(), look)));
 
     // ===== 버전 · 수정 내역 =====
-    const PT_APP_VERSION = 'v20';
+    const PT_APP_VERSION = 'v21';
     const PT_CHANGELOG = [
+      { v: 'v21', date: '2026-12-21', items: [
+        '백업 PHOTO 탭을 페어 사진처럼 바꿨어요. 모든 사진을 한 격자에서 보고, 사진마다 제목·카테고리·설명·출처·링크를 적어요.',
+        '사진은 누를 때만 전체 화면으로 열리고, 두 손가락으로 확대하거나 두 번 탭해서 확대할 수 있어요.',
+        '사진 페이지 넘김이 부드러워졌어요. 밀기와 제자리 교체 중 설정에서 골라요. 손가락으로 밀어도 넘어가요.',
+        '사진 보는 방식(원래대로·작게 펼치기·바로 전체 화면)을 설정에서 골라요.',
+        '사진 아래 버튼을 작은 글자로 바꿨어요.',
+        '페어에 플레이리스트(테마곡)를 적을 수 있어요.'
+      ] },
       { v: 'v20', date: '2026-12-21', items: [
         '페어 소개를 여러 개 적을 수 있어요. 페어 화면에서는 제목을 눌러 넘겨 봐요.',
         '페어 사진에 카테고리·설명·출처·링크를 적을 수 있어요. 설명과 출처는 적었을 때만 보여요.',
@@ -8087,7 +8180,7 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
     let ptTicketEdit = false;  // 페어 페이지에서 편집 중인지
     let ptTicketPhoto = null;  // 크게 보는 갤러리 사진
     let ptTicketOrder = false; // 페어 순서 바꾸는 중인지
-    let ptIntroTab = 0, ptGalCat = '', ptGalPage = 0, ptGalEdit = false, ptFull = null; // 소개 탭·사진 카테고리·페이지·정보 수정·전체 화면
+    let ptIntroTab = 0, ptGalCat = '', ptGalPage = 0, ptGalEdit = false; // 소개 탭·사진 카테고리·페이지·정보 수정
     const PT_GAL_PER = 9;
     const PT_BANNER_KEY = 'promptToolbox.pairBanner';
     let ptBannerId = loadStorage(PT_BANNER_KEY, '') || '';
@@ -8343,13 +8436,20 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
         <div class="tk-sec">소개 <span>제목이 탭이 돼요</span></div>
         ${ptTkIntros(t).map((it, i, all) => `<div class="tk-ie" data-iid="${ptTkEsc(it.id)}"><div class="tk-ie-r"><input type="text" class="tk-iin" data-ik="title" value="${ptTkEsc(it.title)}" placeholder="제목"><span class="tk-dd-mv"><button type="button" class="oa" data-ia="up" aria-label="위로"${i ? '' : ' disabled'}><svg viewBox="0 0 10 10"><path d="M1.5 6.5L5 3l3.5 3.5"/></svg></button><button type="button" class="oa" data-ia="down" aria-label="아래로"${i < all.length - 1 ? '' : ' disabled'}><svg viewBox="0 0 10 10"><path d="M1.5 3.5L5 7l3.5-3.5"/></svg></button><button type="button" class="oa" data-ia="del" aria-label="지우기"><svg viewBox="0 0 10 10"><path d="M2.5 2.5l5 5M7.5 2.5l-5 5"/></svg></button></span></div><textarea class="tk-iin tk-intro-in" data-ik="text" rows="3" placeholder="내용">${ptTkEsc(it.text)}</textarea></div>`).join('')}
         <div class="tk-dd-add"><button type="button" class="small" data-ia="add">+ 소개 추가</button></div>
+        <div class="tk-sec">플레이리스트 <span>첫 곡이 테마곡이 돼요</span></div>
+        <div class="theme-row"><label>플레이리스트 제목</label><input type="text" class="tk-in" data-k="plTitle" value="${ptTkEsc(t.plTitle)}" placeholder="예: 둘의 여름"></div>
+        ${(Array.isArray(t.songs) ? t.songs : []).map((g, i, all) => `<div class="tk-se" data-sid="${ptTkEsc(g.id)}">
+          <div class="tk-se-r"><input type="text" class="tk-sin" data-sk="title" value="${ptTkEsc(g.title)}" placeholder="곡명"><input type="text" class="tk-sin" data-sk="artist" value="${ptTkEsc(g.artist)}" placeholder="가수"><span class="tk-dd-mv"><button type="button" class="oa" data-sa="up" aria-label="위로"${i ? '' : ' disabled'}><svg viewBox="0 0 10 10"><path d="M1.5 6.5L5 3l3.5 3.5"/></svg></button><button type="button" class="oa" data-sa="down" aria-label="아래로"${i < all.length - 1 ? '' : ' disabled'}><svg viewBox="0 0 10 10"><path d="M1.5 3.5L5 7l3.5-3.5"/></svg></button><button type="button" class="oa" data-sa="del" aria-label="지우기"><svg viewBox="0 0 10 10"><path d="M2.5 2.5l5 5M7.5 2.5l-5 5"/></svg></button></span></div>
+          <input type="url" class="tk-sin tk-se-link" data-sk="link" value="${ptTkEsc(g.link)}" placeholder="링크 (유튜브·멜론·스포티파이 등)">
+          ${ptTkYt(g.link) ? '<div class="tk-se-note">표지는 유튜브 썸네일로 나와요.</div>' : `<div class="tk-pk tk-se-pk"><span class="tk-se-lb">표지</span>${[['', '티켓'], ...(t.gallery || []).map(id => [id, ''])].map(([id, lab]) => `<button type="button" data-sa="cover" data-ph="${ptTkEsc(id)}" class="${(g.cover || '') === id ? 'on' : ''}" aria-label="${lab ? '티켓 사진' : '갤러리 사진'}">${id || t.img ? `<img data-img="${ptTkEsc(id || t.img)}" alt="">` : ''}${lab ? `<i>${lab}</i>` : ''}</button>`).join('')}</div>`}
+        </div>`).join('')}
+        <div class="tk-dd-add"><button type="button" class="small" data-sa="add">+ 곡 추가</button></div>
         <div class="tk-editor-foot"><button type="button" class="small" data-tk-act="del">페어 삭제</button><button type="button" class="small primary" data-tk-act="close">완료</button></div>
       </div>`;
     }
 
     function ptTkBigHtml(t) {
       const id = ptTicketPhoto; const m = (t.gmeta || {})[id] || {};
-      const expand = `<button type="button" class="tk-big-full" data-tk-act="gfull" aria-label="전체 화면으로 보기"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4.5v-3h3M7.5 1.5h3v3M10.5 7.5v3h-3M4.5 10.5h-3v-3"/></svg></button>`;
       if (ptGalEdit) {
         const cats = ptTkCats(t);
         return `<div class="tk-big"><div class="tk-big-ph"><img data-img="${ptTkEsc(id)}" alt=""></div><div class="tk-gi">
@@ -8363,7 +8463,22 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
       const src = m.src || link ? `<span>출처 · ${link ? `<a href="${ptTkEsc(link)}" target="_blank" rel="noopener noreferrer">${ptTkEsc(m.src || link.replace(/^https?:\/\//, ''))}</a>` : ptTkEsc(m.src)}</span>` : '';
       const metaLine = m.cat || src ? `<div class="tk-cap-meta">${m.cat ? `<span>${ptTkEsc(m.cat)}</span>` : ''}${src}</div>` : '';
       const cap = m.desc || metaLine ? `<div class="tk-cap">${m.desc ? `<p>${ptTkEsc(m.desc)}</p>` : ''}${metaLine}</div>` : '';
-      return `<div class="tk-big"><div class="tk-big-ph"><button type="button" class="tk-big-img" data-tk-act="gfull" aria-label="전체 화면으로 보기"><img data-img="${ptTkEsc(id)}" alt=""></button>${expand}</div>${cap}<div class="tk-big-foot"><button type="button" class="small" data-tk-act="gedit">정보 수정</button><button type="button" class="small" data-tk-act="gdel">지우기</button><button type="button" class="small" data-tk-act="gcover">티켓 사진으로</button><button type="button" class="small" data-tk-act="gclose">닫기</button></div></div>`;
+      const acts = `<div class="pt-acts"><button type="button" data-tk-act="gedit">정보 수정</button><button type="button" data-tk-act="gdel">지우기</button><button type="button" data-tk-act="gcover">티켓 사진으로</button><button type="button" data-tk-act="gclose">닫기</button></div>`;
+      const im = `<button type="button" class="tk-big-img" data-tk-act="gfull" aria-label="전체 화면으로 보기"><img data-img="${ptTkEsc(id)}" alt=""></button>`;
+      if (ptPhotoView() === 'compact') return `<div class="tk-big pt-cmp"><div class="pt-cmp-im">${im}</div><div class="pt-cmp-tx">${ptTkCaption(t, id)}${acts}</div></div>`;
+      return `<div class="tk-big"><div class="tk-big-ph">${im}</div>${cap}${acts}</div>`;
+    }
+    function ptTkYt(u) { const m = /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/.exec(String(u || '')); return m ? m[1] : ''; }
+    function ptTkPlayHtml(t) {
+      const songs = (Array.isArray(t.songs) ? t.songs : []).filter(g => (g.title || '').trim() || (g.artist || '').trim());
+      if (!songs.length) return '';
+      const rows = songs.map((g, i) => {
+        const yt = ptTkYt(g.link), link = ptTkLink(g.link);
+        const cv = yt ? `<img src="https://i.ytimg.com/vi/${yt}/mqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : (g.cover || t.img ? `<img data-img="${ptTkEsc(g.cover || t.img)}" alt="">` : '');
+        const play = link ? `<a class="pl-pb" href="${ptTkEsc(link)}" target="_blank" rel="noopener noreferrer" aria-label="${ptTkEsc(g.title || '곡')} 듣기"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 2l5 3-5 3z"/></svg></a>` : '<span></span>';
+        return `<div class="pl-r"><span class="pl-th" style="background:${ptTkHex(t.color)}">${cv}<em>${i + 1}</em></span><span class="pl-tx"><b><span>${ptTkEsc(g.title || '제목 없음')}</span>${i ? '' : '<u>테마곡</u>'}</b>${g.artist ? `<small>${ptTkEsc(g.artist)}</small>` : ''}</span>${play}</div>`;
+      }).join('');
+      return `<button type="button" class="tk-fold" data-tk-act="plfold" aria-expanded="${t.plFold ? 'false' : 'true'}">플레이리스트<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button>${t.plFold ? '' : `<div class="pl-card" style="--c:${ptTkHex(t.color)}"><div class="pl-h"><b>${ptTkEsc(t.plTitle || '플레이리스트')}</b><span>${songs.length}곡</span></div>${rows}</div>`}`;
     }
     function ptTkIntroHtml(t) {
       const its = ptTkIntros(t).filter(x => (x.title || '').trim() || (x.text || '').trim());
@@ -8379,52 +8494,45 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
       if (ptGalPage >= pages) ptGalPage = pages - 1;
       const cnt = c => gal.filter(id => ((t.gmeta || {})[id] || {}).cat === c).length;
       const tabs = cats.length ? `<div class="tk-gcat">${[['', '전체', gal.length], ...cats.map(c => [c, c, cnt(c)])].map(([v, l, n]) => `<button type="button" data-gtab="${ptTkEsc(v)}" class="${ptGalCat === v ? 'on' : ''}">${ptTkEsc(l)}<small>${n}</small></button>`).join('')}</div>` : '';
-      const big = ptTicketPhoto && gal.includes(ptTicketPhoto) ? ptTkBigHtml(t) : '';
+      const big = ptTicketPhoto && gal.includes(ptTicketPhoto) && (ptPhotoView() !== 'full' || ptGalEdit) ? ptTkBigHtml(t) : '';
       const pageIds = list.slice(ptGalPage * PT_GAL_PER, ptGalPage * PT_GAL_PER + PT_GAL_PER);
-      const pager = pages > 1 ? `<div class="tk-pg"><button type="button" data-gpg="-1" aria-label="이전 페이지"${ptGalPage ? '' : ' disabled'}><svg viewBox="0 0 10 10"><path d="M6.5 1.5L3 5l3.5 3.5"/></svg></button><span><b>${ptGalPage + 1}</b> / ${pages}</span><button type="button" data-gpg="1" aria-label="다음 페이지"${ptGalPage < pages - 1 ? '' : ' disabled'}><svg viewBox="0 0 10 10"><path d="M3.5 1.5L7 5 3.5 8.5"/></svg></button></div>` : '';
-      return `${tabs}${big}<div class="tk-gal">${pageIds.map(id => `<button type="button" data-tk-photo="${ptTkEsc(id)}" class="${id === ptTicketPhoto ? 'on' : ''}"><img data-img="${ptTkEsc(id)}" alt=""></button>`).join('')}</div>${pager}`;
+      const pager = ptTkPagerHtml(pages);
+      return `${tabs}${big}${ptTkGridHtml(pageIds)}${pager}`;
     }
-    // --- 사진 전체 화면 ---
+    // --- 사진 전체 화면 (공통 ptFullOpen 사용) ---
+    function ptTkCaption(t, id, dark) {
+      const m = (t.gmeta || {})[id] || {}; const link = ptTkLink(m.link);
+      const src = m.src || link ? `<span>출처 · ${link ? `<a href="${ptTkEsc(link)}" target="_blank" rel="noopener noreferrer">${ptTkEsc(m.src || link.replace(/^https?:\/\//, ''))}</a>` : ptTkEsc(m.src)}</span>` : '';
+      const meta = m.cat || src ? `<div class="tk-cap-meta">${m.cat ? `<span>${ptTkEsc(m.cat)}</span>` : ''}${src}</div>` : '';
+      return (m.desc ? `<p>${ptTkEsc(m.desc)}</p>` : '') + meta;
+    }
     function ptTkFullOpen(t, ids, idx) {
-      if (!ids.length) return;
-      ptTkFullClose();
-      const box = document.createElement('div'); box.className = 'tk-full'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', '사진 전체 화면');
-      box.innerHTML = `<img class="tk-full-img" alt=""><div class="tk-full-bar"><span class="tk-full-n"></span><button type="button" data-fa="save">저장</button><button type="button" data-fa="close" aria-label="닫기"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg></button></div><button type="button" class="tk-full-nav prev" data-fa="prev" aria-label="이전 사진"><svg viewBox="0 0 10 10"><path d="M6.5 1.5L3 5l3.5 3.5"/></svg></button><button type="button" class="tk-full-nav next" data-fa="next" aria-label="다음 사진"><svg viewBox="0 0 10 10"><path d="M3.5 1.5L7 5 3.5 8.5"/></svg></button>`;
-      document.body.appendChild(box); document.documentElement.classList.add('tk-full-lock');
-      ptFull = { t, ids, idx, box };
-      const show = async () => {
-        const f = ptFull; if (!f) return; const id = f.ids[f.idx];
-        f.box.querySelector('.tk-full-n').textContent = f.ids.length > 1 ? `${f.idx + 1} / ${f.ids.length}` : '';
-        f.box.querySelector('.prev').hidden = f.box.querySelector('.next').hidden = f.ids.length < 2;
-        const u = await ptTkUrl(id); if (ptFull === f && f.ids[f.idx] === id && u) f.box.querySelector('.tk-full-img').src = u;
-      };
-      const go = d => { const f = ptFull; if (!f || f.ids.length < 2) return; f.idx = (f.idx + d + f.ids.length) % f.ids.length; show(); };
-      box.addEventListener('click', async e => {
-        const a = e.target.closest('[data-fa]'); if (!a) return;
-        if (a.dataset.fa === 'close') ptTkFullClose();
-        else if (a.dataset.fa === 'prev') go(-1);
-        else if (a.dataset.fa === 'next') go(1);
-        else if (a.dataset.fa === 'save') {
-          const f = ptFull; const id = f.ids[f.idx]; const u = await ptTkUrl(id); if (!u) return;
-          const link = document.createElement('a'); link.href = u;
-          link.download = `${(f.t.name || 'pair').replace(/[\\/:*?"<>|]/g, '').trim() || 'pair'}_${f.idx + 1}.jpg`;
-          document.body.appendChild(link); link.click(); link.remove(); setStatus('사진을 저장했어요.');
-        }
+      const full = ptPhotoView() === 'full';
+      ptFullOpen(ids.map((id, n) => ({ url: () => ptTkUrl(id), name: `${t.name || 'pair'}_${n + 1}`, caption: full ? ptTkCaption(t, id, true) : '', actions: full ? [['gedit', '정보 수정'], ['gdel', '지우기'], ['gcover', '티켓 사진으로']] : [] })), idx, {
+        onAction: (k, it, n) => { ptTicketPhoto = ids[n]; const btn = document.createElement('button'); btn.dataset.tkAct = k; btn.hidden = true; document.getElementById('ptTicketList').appendChild(btn); btn.click(); btn.remove(); }
       });
-      let sx = null, sy = 0;
-      box.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; sx = e.clientX; sy = e.clientY; });
-      box.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx, dy = e.clientY - sy; sx = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1); });
-      show(); box.querySelector('[data-fa=close]').focus();
     }
-    function ptTkFullClose() { if (!ptFull) return; ptFull.box.remove(); ptFull = null; document.documentElement.classList.remove('tk-full-lock'); }
-    document.addEventListener('keydown', e => { if (!ptFull) return; if (e.key === 'Escape') ptTkFullClose(); else if (e.key === 'ArrowLeft') ptFull.box.querySelector('[data-fa=prev]').click(); else if (e.key === 'ArrowRight') ptFull.box.querySelector('[data-fa=next]').click(); });
 
+    function ptTkGridHtml(ids) { return `<div class="tk-gal">${ids.map(id => `<button type="button" data-tk-photo="${ptTkEsc(id)}" class="${id === ptTicketPhoto ? 'on' : ''}"><img data-img="${ptTkEsc(id)}" alt=""></button>`).join('')}</div>`; }
+    async function ptTkTurn(t, dir) {
+      const list = ptTkGalList(t); const pages = Math.max(1, Math.ceil(list.length / PT_GAL_PER));
+      const np = ptGalPage + dir; if (np < 0 || np >= pages) return;
+      ptGalPage = np; ptTicketPhoto = null; ptGalEdit = false;
+      const root = document.getElementById('ptTicketList'); root.querySelector('.tk-big')?.remove();
+      const old = root.querySelector('.tk-gal'); const ids = list.slice(np * PT_GAL_PER, np * PT_GAL_PER + PT_GAL_PER);
+      const tmp = document.createElement('div'); tmp.innerHTML = ptTkGridHtml(ids); const neu = tmp.firstElementChild;
+      await Promise.all([...neu.querySelectorAll('img[data-img]')].map(async im => { const u = await ptTkUrl(im.dataset.img); if (u) im.src = u; }));
+      const pg = root.querySelector('.tk-pg'); if (pg) { const t2 = document.createElement('div'); t2.innerHTML = ptTkPagerHtml(pages); pg.replaceWith(t2.firstElementChild); }
+      if (old) await ptGalSwap(old, neu, dir); else ptTicketRender();
+    }
+    const ptTkPagerHtml = pages => pages > 1 ? `<div class="tk-pg"><button type="button" data-gpg="-1" aria-label="이전 페이지"${ptGalPage ? '' : ' disabled'}><svg viewBox="0 0 10 10"><path d="M6.5 1.5L3 5l3.5 3.5"/></svg></button><span><b>${ptGalPage + 1}</b> / ${pages}</span><button type="button" data-gpg="1" aria-label="다음 페이지"${ptGalPage < pages - 1 ? '' : ' disabled'}><svg viewBox="0 0 10 10"><path d="M3.5 1.5L7 5 3.5 8.5"/></svg></button></div>` : '';
     function ptTkDetailHtml(t) {
       const gal = Array.isArray(t.gallery) ? t.gallery : [];
       return `<div class="tk-detail-top"><button type="button" class="small" data-tk-act="back">← 목록</button>${ptTicketEdit ? '' : '<button type="button" class="small primary" data-tk-act="edit">편집</button>'}</div>
         <div class="tk-item" data-id="${t.id}">${ptTicketEdit ? ptTkEditorHtml(t) : `<div class="tk-hit">${ptTkTicketHtml(t)}</div>`}</div>
         ${ptTicketEdit ? '' : `${ptTkDates(t).length < 2 ? '' : `<button type="button" class="tk-fold" data-tk-act="ddfold" aria-expanded="${t.ddFold ? 'false' : 'true'}">디데이<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button>${t.ddFold ? '' : `<div class="tk-dgrid">${ptTkDdCards(t)}</div>`}`}
         <button type="button" class="tk-fold" data-tk-act="fold" aria-expanded="${t.introFold ? 'false' : 'true'}">소개<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button>${t.introFold ? '' : ptTkIntroHtml(t)}
+        ${ptTkPlayHtml(t)}
         <div class="tk-sec">사진 ${gal.length}</div>
         ${ptTkGalHtml(t)}
         <div class="tk-gal-foot"><button type="button" class="small" data-tk-act="gadd">사진 추가</button></div>`}`;
@@ -8485,6 +8593,7 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
       });
       document.getElementById('ptTicketOrder')?.addEventListener('click', () => { if (ptTickets.length < 2) { setStatus('페어가 두 개 이상일 때 순서를 바꿀 수 있어요.'); return; } ptTicketOrder = true; ptTicketRender(); });
       const list = document.getElementById('ptTicketList');
+      ptGalSwipe(list, '.tk-gal', d => { const t = cur(); if (t && !ptTicketEdit) ptTkTurn(t, d); });
       list.addEventListener('click', e => {
         const ord = e.target.closest('[data-ord]');
         if (ord) { const id = ord.closest('.tk-ord').dataset.id; const i = ptTickets.findIndex(x => x.id === id), j = i + Number(ord.dataset.ord); if (i < 0 || j < 0 || j >= ptTickets.length) return; [ptTickets[i], ptTickets[j]] = [ptTickets[j], ptTickets[i]]; ptTkSave(); ptTicketRender(); ptBannerRender(); return; }
@@ -8494,11 +8603,25 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
         const t = cur(); if (!t) return;
         const ph = e.target.closest('[data-tk-photo]');
         const keepY = fn => { const y = window.scrollY; fn(); window.scrollTo(0, y); };
-        if (ph) { ptTicketPhoto = ptTicketPhoto === ph.dataset.tkPhoto ? null : ph.dataset.tkPhoto; ptGalEdit = false; keepY(ptTicketRender); return; }
+        if (ph) {
+          if (ptPhotoView() === 'full') { const ids = ptTkGalList(t); ptTicketPhoto = ph.dataset.tkPhoto; ptGalEdit = false; ptTkFullOpen(t, ids, Math.max(0, ids.indexOf(ph.dataset.tkPhoto))); return; }
+          ptTicketPhoto = ptTicketPhoto === ph.dataset.tkPhoto ? null : ph.dataset.tkPhoto; ptGalEdit = false; keepY(ptTicketRender); return;
+        }
         const itab = e.target.closest('[data-itab]'); if (itab) { ptIntroTab = Number(itab.dataset.itab); keepY(ptTicketRender); return; }
         const gtab = e.target.closest('[data-gtab]'); if (gtab) { ptGalCat = gtab.dataset.gtab; ptGalPage = 0; ptTicketPhoto = null; ptGalEdit = false; keepY(ptTicketRender); return; }
-        const gpg = e.target.closest('[data-gpg]'); if (gpg) { ptGalPage += Number(gpg.dataset.gpg); ptTicketPhoto = null; ptGalEdit = false; keepY(ptTicketRender); return; }
+        const gpg = e.target.closest('[data-gpg]'); if (gpg) { ptTkTurn(t, Number(gpg.dataset.gpg)); return; }
         const gcat = e.target.closest('[data-gcat]'); if (gcat) { const m = ptTkMeta(t, ptTicketPhoto); m.cat = m.cat === gcat.dataset.gcat ? '' : gcat.dataset.gcat; ptTkSave(); keepY(ptTicketRender); return; }
+        const sa = e.target.closest('[data-sa]');
+        if (sa) {
+          t.songs = Array.isArray(t.songs) ? t.songs : []; const ss = t.songs; const a = sa.dataset.sa;
+          if (a === 'add') ss.push({ id: 's' + Date.now().toString(36), title: '', artist: '', link: '' });
+          else { const i = ss.findIndex(x => x.id === sa.closest('.tk-se').dataset.sid); if (i < 0) return;
+            if (a === 'up' && i > 0) [ss[i - 1], ss[i]] = [ss[i], ss[i - 1]];
+            else if (a === 'down' && i < ss.length - 1) [ss[i + 1], ss[i]] = [ss[i], ss[i + 1]];
+            else if (a === 'del') { if ((ss[i].title || ss[i].link) && !confirm(`“${ss[i].title || '이 곡'}”을 지울까요?`)) return; ss.splice(i, 1); }
+            else if (a === 'cover') ss[i].cover = sa.dataset.ph || ''; }
+          ptTkSave(); keepY(ptTicketRender); return;
+        }
         const ia = e.target.closest('[data-ia]');
         if (ia) {
           const its = ptTkIntros(t); const a = ia.dataset.ia;
@@ -8547,6 +8670,7 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
         else if (act === 'img') { fileMode = 'cover'; file.multiple = false; file.click(); }
         else if (act === 'imgdel') { if (!(t.gallery || []).includes(t.img)) ptTkDrop(t.img); delete t.img; ptTkSave(); ptTicketRender(); }
         else if (act === 'reset') { const mv = ptTkMove(t); if (mv === 'img') { t.px = 50; t.py = 50; t.zoom = 100; } else if (mv === 'line') { t.lineDX = 0; t.lineDY = 0; } else { t.nameDX = 0; t.nameDY = 0; } ptTkSave(); ptTicketRender(); }
+        else if (act === 'plfold') { t.plFold = !t.plFold; ptTkSave(); keepY(ptTicketRender); }
         else if (act === 'ddfold') { t.ddFold = !t.ddFold; ptTkSave(); keepY(ptTicketRender); }
         else if (act === 'fold') { t.introFold = !t.introFold; ptTkSave(); ptTicketRender(); }
         else if (act === 'gadd') { fileMode = 'gallery'; file.multiple = true; file.click(); }
@@ -8556,6 +8680,7 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
           if (!confirm('이 사진을 지울까요?')) return;
           const id = ptTicketPhoto; t.gallery = (t.gallery || []).filter(x => x !== id); if (t.img !== id) ptTkDrop(id);
           if (t.gmeta) delete t.gmeta[id];
+          (t.songs || []).forEach(g => { if (g.cover === id) g.cover = ''; });
           ptTicketPhoto = null; ptGalEdit = false; ptTkSave(); keepY(ptTicketRender);
         }
         else if (act === 'gedit') { ptGalEdit = true; keepY(ptTicketRender); }
@@ -8594,6 +8719,12 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
       });
       list.addEventListener('input', e => {
         const t = cur(); if (!t) return;
+        if (e.target.classList.contains('tk-sin')) {
+          const g = (t.songs || []).find(x => x.id === e.target.closest('.tk-se').dataset.sid); if (!g) return;
+          const wasYt = !!ptTkYt(g.link); g[e.target.dataset.sk] = e.target.value; ptTkSave();
+          if (e.target.dataset.sk === 'link' && wasYt !== !!ptTkYt(g.link)) { const y = window.scrollY; const pos = e.target.selectionStart; ptTicketRender(); window.scrollTo(0, y); const n = document.querySelector(`.tk-se[data-sid="${g.id}"] .tk-se-link`); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (err) {} } }
+          return;
+        }
         if (e.target.classList.contains('tk-iin')) {
           const it = ptTkIntros(t).find(x => x.id === e.target.closest('.tk-ie').dataset.iid); if (!it) return;
           it[e.target.dataset.ik] = e.target.value; t.intro = (ptTkIntros(t)[0] || {}).text || ''; ptTkSave(); return;
@@ -8667,6 +8798,292 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
         document.querySelector('#appRoutebar [data-route=pair]')?.click(); ptTicketRender(); window.scrollTo(0, 0);
       });
       ptTicketRender();
+    }
+
+    // ===== v21: 사진 보기 공통 (전체 화면·확대·페이지 넘김) + PHOTO 탭 =====
+    const PT_PV_KEY = ROOM_STORAGE_PREFIX + 'promptToolbox.photoView';   // inline(원래대로) | compact(작게 펼치기) | full(바로 전체 화면)
+    const PT_PA_KEY = ROOM_STORAGE_PREFIX + 'promptToolbox.pageAnim';    // slide(밀기) | fade(제자리 교체)
+    function ptPhotoView() { try { const v = localStorage.getItem(PT_PV_KEY); return ['inline', 'compact', 'full'].includes(v) ? v : 'inline'; } catch (e) { return 'inline'; } }
+    function ptPageAnim() { try { const v = localStorage.getItem(PT_PA_KEY); return ['slide', 'fade'].includes(v) ? v : 'slide'; } catch (e) { return 'slide'; } }
+    function ptPhotoPrefsInit() {
+      const a = document.getElementById('ptPhotoViewPick'), b = document.getElementById('ptPageAnimPick');
+      if (a) { a.value = ptPhotoView(); a.addEventListener('change', () => { try { localStorage.setItem(PT_PV_KEY, a.value); } catch (e) {} if (typeof ptTicketRender === 'function') ptTicketRender(); if (typeof renderPhotoGallery === 'function') renderPhotoGallery(); setStatus('사진 보는 방식을 바꿨어요.'); }); }
+      if (b) { b.value = ptPageAnim(); b.addEventListener('change', () => { try { localStorage.setItem(PT_PA_KEY, b.value); } catch (e) {} setStatus('사진 페이지 넘김 방식을 바꿨어요.'); }); }
+    }
+
+    // --- 페이지 넘김: 새 격자를 미리 다 불러 둔 뒤 바꿔 끼움 ---
+    async function ptGalSwap(oldGrid, newGrid, dir) {
+      const imgs = [...newGrid.querySelectorAll('img')];
+      await Promise.all(imgs.map(im => im.decode ? im.decode().catch(() => {}) : null));
+      const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!oldGrid.isConnected || reduce || !oldGrid.animate) { oldGrid.replaceWith(newGrid); return; }
+      const box = document.createElement('div'); box.className = 'pt-gal-swap';
+      box.style.height = oldGrid.offsetHeight + 'px';
+      oldGrid.replaceWith(box); box.append(oldGrid, newGrid);
+      newGrid.classList.add('pt-gal-layer'); oldGrid.classList.add('pt-gal-layer');
+      const h = Math.max(newGrid.offsetHeight, 1);
+      let a, b;
+      if (ptPageAnim() === 'fade') {
+        a = oldGrid.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: 'ease', fill: 'forwards' });
+        b = newGrid.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease', fill: 'forwards' });
+      } else {
+        a = oldGrid.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${-dir * 100}%)` }], { duration: 280, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'forwards' });
+        b = newGrid.animate([{ transform: `translateX(${dir * 100}%)` }, { transform: 'translateX(0)' }], { duration: 280, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'forwards' });
+      }
+      box.animate([{ height: box.offsetHeight + 'px' }, { height: h + 'px' }], { duration: 220, easing: 'ease', fill: 'forwards' });
+      await Promise.all([a.finished, b.finished].map(p => p.catch(() => {})));
+      newGrid.classList.remove('pt-gal-layer'); newGrid.getAnimations().forEach(x => x.cancel());
+      if (box.isConnected) box.replaceWith(newGrid);
+    }
+    // 격자를 좌우로 밀어서 페이지 넘기기
+    function ptGalSwipe(root, sel, go) {
+      let s = null;
+      root.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' || !e.target.closest(sel)) return; s = { x: e.clientX, y: e.clientY, t: Date.now() }; });
+      root.addEventListener('pointerup', e => { if (!s) return; const dx = e.clientX - s.x, dy = e.clientY - s.y, dt = Date.now() - s.t; s = null; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && dt < 700) { root.__ptSwiped = Date.now(); go(dx < 0 ? 1 : -1); } });
+      root.addEventListener('pointercancel', () => { s = null; });
+      root.addEventListener('click', e => { if (root.__ptSwiped && Date.now() - root.__ptSwiped < 400 && e.target.closest(sel)) { e.stopPropagation(); e.preventDefault(); } }, true);
+    }
+
+    // --- 전체 화면 (두 손가락 확대, 끌기, 두 번 탭, 넘기기, 저장) ---
+    let ptFV = null;
+    function ptFullClose() { if (!ptFV) return; const f = ptFV; ptFV = null; f.box.remove(); document.documentElement.classList.remove('tk-full-lock'); f.onClose && f.onClose(); }
+    // items: [{ url: async () => 'blob:…', name: '파일 이름', caption: html, actions: [[key, '이름']] }]
+    function ptFullOpen(items, idx, opt = {}) {
+      if (!items.length) return;
+      ptFullClose();
+      const box = document.createElement('div'); box.className = 'tk-full'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', '사진 전체 화면');
+      box.innerHTML = `<div class="tk-full-stage"><img class="tk-full-img" alt="" draggable="false"></div><div class="tk-full-bar"><span class="tk-full-n"></span><button type="button" data-fa="save">저장</button><button type="button" data-fa="close" aria-label="닫기"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg></button></div><button type="button" class="tk-full-nav prev" data-fa="prev" aria-label="이전 사진"><svg viewBox="0 0 10 10"><path d="M6.5 1.5L3 5l3.5 3.5"/></svg></button><button type="button" class="tk-full-nav next" data-fa="next" aria-label="다음 사진"><svg viewBox="0 0 10 10"><path d="M3.5 1.5L7 5 3.5 8.5"/></svg></button><div class="tk-full-cap" hidden></div>`;
+      document.body.appendChild(box); document.documentElement.classList.add('tk-full-lock');
+      const img = box.querySelector('.tk-full-img'), stage = box.querySelector('.tk-full-stage');
+      const f = ptFV = { items, idx, box, onClose: opt.onClose, s: 1, x: 0, y: 0 };
+      const apply = (anim) => { img.style.transition = anim ? 'transform .2s ease' : 'none'; img.style.transform = `translate(${f.x}px, ${f.y}px) scale(${f.s})`; box.classList.toggle('zoomed', f.s > 1.01); };
+      const clampPos = () => {
+        const r = stage.getBoundingClientRect(); const w = img.offsetWidth * f.s, h = img.offsetHeight * f.s;
+        const mx = Math.max(0, (w - r.width) / 2), my = Math.max(0, (h - r.height) / 2);
+        f.x = Math.max(-mx, Math.min(mx, f.x)); f.y = Math.max(-my, Math.min(my, f.y));
+      };
+      const reset = () => { f.s = 1; f.x = 0; f.y = 0; apply(false); };
+      const show = async () => {
+        if (ptFV !== f) return; const it = f.items[f.idx]; reset();
+        box.querySelector('.tk-full-n').textContent = f.items.length > 1 ? `${f.idx + 1} / ${f.items.length}` : '';
+        box.querySelector('.prev').hidden = box.querySelector('.next').hidden = f.items.length < 2;
+        const cap = box.querySelector('.tk-full-cap');
+        const acts = (it.actions || []).map(([k, l]) => `<button type="button" data-fx="${k}">${l}</button>`).join('');
+        cap.innerHTML = (it.caption || '') + (acts ? `<div class="tk-full-acts">${acts}</div>` : '');
+        cap.hidden = !cap.innerHTML;
+        const u = await it.url(); if (ptFV === f && f.items[f.idx] === it && u) img.src = u;
+      };
+      const go = d => { if (f.items.length < 2) return; f.idx = (f.idx + d + f.items.length) % f.items.length; show(); };
+      f.go = go;
+      box.addEventListener('click', async e => {
+        const fx = e.target.closest('[data-fx]');
+        if (fx) { const it = f.items[f.idx]; ptFullClose(); opt.onAction && opt.onAction(fx.dataset.fx, it, f.idx); return; }
+        const a = e.target.closest('[data-fa]'); if (!a) return;
+        if (a.dataset.fa === 'close') ptFullClose();
+        else if (a.dataset.fa === 'prev') go(-1);
+        else if (a.dataset.fa === 'next') go(1);
+        else if (a.dataset.fa === 'save') {
+          const it = f.items[f.idx]; const u = await it.url(); if (!u) return;
+          const link = document.createElement('a'); link.href = u;
+          link.download = (String(it.name || 'photo').replace(/[\\/:*?"<>|]/g, '').trim() || 'photo') + '.jpg';
+          document.body.appendChild(link); link.click(); link.remove(); setStatus('사진을 저장했어요.');
+        }
+      });
+      // 손가락 처리
+      const pts = new Map(); let pinch = null, pan = null, swipe = null, lastTap = 0;
+      stage.addEventListener('pointerdown', e => {
+        stage.setPointerCapture?.(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pts.size === 2) {
+          const [p, q] = [...pts.values()];
+          pinch = { d: Math.hypot(p.x - q.x, p.y - q.y), s: f.s, x: f.x, y: f.y, cx: (p.x + q.x) / 2, cy: (p.y + q.y) / 2 }; pan = swipe = null;
+        } else if (pts.size === 1) {
+          if (f.s > 1.01) pan = { x: e.clientX, y: e.clientY, fx: f.x, fy: f.y }; else swipe = { x: e.clientX, y: e.clientY };
+        }
+      });
+      stage.addEventListener('pointermove', e => {
+        if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pinch && pts.size >= 2) {
+          const [p, q] = [...pts.values()]; const d = Math.hypot(p.x - q.x, p.y - q.y);
+          const r = stage.getBoundingClientRect(); const ns = Math.max(1, Math.min(5, pinch.s * d / pinch.d));
+          const cx = (p.x + q.x) / 2 - r.left - r.width / 2, cy = (p.y + q.y) / 2 - r.top - r.height / 2;
+          const ocx = pinch.cx - r.left - r.width / 2, ocy = pinch.cy - r.top - r.height / 2;
+          f.x = cx - (ocx - pinch.x) * ns / pinch.s; f.y = cy - (ocy - pinch.y) * ns / pinch.s; f.s = ns; clampPos(); apply(false);
+        } else if (pan) { f.x = pan.fx + e.clientX - pan.x; f.y = pan.fy + e.clientY - pan.y; clampPos(); apply(false); }
+      });
+      const up = e => {
+        if (!pts.has(e.pointerId)) return; const start = swipe; pts.delete(e.pointerId);
+        if (pinch && pts.size < 2) { pinch = null; if (f.s < 1.05) reset(); const rest = [...pts.values()][0]; if (rest && f.s > 1.01) pan = { x: rest.x, y: rest.y, fx: f.x, fy: f.y }; return; }
+        if (pts.size) return;
+        pan = null;
+        if (start) {
+          swipe = null; const dx = e.clientX - start.x, dy = e.clientY - start.y;
+          if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { go(dx < 0 ? 1 : -1); return; }
+          if (Math.abs(dx) < 8 && Math.abs(dy) < 8) {
+            const now = Date.now();
+            if (now - lastTap < 300) { // 두 번 탭: 확대·원래대로
+              lastTap = 0;
+              if (f.s > 1.01) { f.s = 1; f.x = 0; f.y = 0; }
+              else { const r = stage.getBoundingClientRect(); const cx = e.clientX - r.left - r.width / 2, cy = e.clientY - r.top - r.height / 2; f.s = 2.5; f.x = -cx * 1.5; f.y = -cy * 1.5; clampPos(); }
+              apply(true);
+            } else lastTap = now;
+          }
+        }
+      };
+      stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+      stage.addEventListener('wheel', e => { e.preventDefault(); f.s = Math.max(1, Math.min(5, f.s * (e.deltaY < 0 ? 1.15 : 1 / 1.15))); if (f.s < 1.02) { f.s = 1; f.x = f.y = 0; } clampPos(); apply(false); }, { passive: false });
+      show(); box.querySelector('[data-fa=close]').focus();
+    }
+    document.addEventListener('keydown', e => { if (!ptFV) return; if (e.key === 'Escape') ptFullClose(); else if (e.key === 'ArrowLeft') ptFV.go(-1); else if (e.key === 'ArrowRight') ptFV.go(1); });
+
+    // ===== PHOTO 탭: 모든 사진을 한 격자로 (카테고리·제목·설명·출처) =====
+    let paCat = '', paPage = 0, paSel = null, paEdit = false; const PA_PER = 9;
+    const paKey = (entry, i) => entry.id + '#' + i;
+    const paMeta = image => (image.meta && typeof image.meta === 'object') ? image.meta : (image.meta = {});
+    function paAll() {
+      const search = (document.getElementById('photoArchiveSearch')?.value || '').trim().toLowerCase();
+      const ratio = document.getElementById('photoArchiveRatioFilter')?.value || '';
+      const out = [];
+      backupEntriesData.filter(entry => entry.kind === 'photo')
+        .sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned) || String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')))
+        .forEach(entry => (entry.images || []).forEach((image, i) => {
+          if (!(image.blob || image.dataUrl)) return;
+          if (ratio && getBackupImageRatio(image) !== ratio) return;
+          const m = paMeta(image);
+          if (search && ![entry.title, entry.description, ...(entry.tags || []), m.title, m.desc, m.cat, m.src].join(' ').toLowerCase().includes(search)) return;
+          out.push({ entry, image, i, key: paKey(entry, i) });
+        }));
+      return out;
+    }
+    const paCats = list => { const c = []; list.forEach(x => { const v = paMeta(x.image).cat; if (v && !c.includes(v)) c.push(v); }); return c; };
+    const paTitle = x => paMeta(x.image).title || x.entry.title || '';
+    const paUrls = new Map();
+    function paUrl(image) {
+      if (image.dataUrl) return image.dataUrl;
+      if (!paUrls.has(image.blob)) paUrls.set(image.blob, URL.createObjectURL(image.blob));
+      return paUrls.get(image.blob);
+    }
+    const paEsc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const paLink = u => /^https?:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '';
+    function paCaption(x, dark) {
+      const m = paMeta(x.image); const link = paLink(m.link);
+      const desc = m.desc || x.entry.description || '';
+      const src = m.src || link ? `<span>출처 · ${link ? `<a href="${paEsc(link)}" target="_blank" rel="noopener noreferrer">${paEsc(m.src || link.replace(/^https?:\/\//, ''))}</a>` : paEsc(m.src)}</span>` : '';
+      const meta = [m.cat ? `<span>${paEsc(m.cat)}</span>` : '', ...(x.entry.tags || []).map(t => `<span>#${paEsc(t)}</span>`), src].join('');
+      const t = paTitle(x);
+      return (t ? `<b class="${dark ? 'tk-full-t' : 'pa-t'}">${paEsc(t)}</b>` : '') + (desc ? `<p>${paEsc(desc)}</p>` : '') + (meta ? `<div class="tk-cap-meta">${meta}</div>` : '');
+    }
+    const PA_ACTS = [['edit', '정보 수정'], ['post', '글 수정'], ['crop', '자르기 조절'], ['del', '지우기']];
+    function paOpenFull(list, idx) {
+      ptFullOpen(list.map(x => ({ url: async () => paUrl(x.image), name: (paTitle(x) || 'photo') + '_' + (x.i + 1), caption: ptPhotoView() === 'full' ? paCaption(x, true) : '', actions: ptPhotoView() === 'full' ? PA_ACTS : [] })), idx, {
+        onAction: (k, it, i) => paAct(k, list[i])
+      });
+    }
+    async function paSave(entry) {
+      try { await persistBackupEntryAfterImageEdit(entry); return true; }
+      catch (error) { setStatus(`저장 실패: ${error.message || '다시 시도해주세요.'}`); return false; }
+    }
+    async function paAct(k, x) {
+      if (!x) return;
+      if (k === 'edit') { paSel = x.key; paEdit = true; renderPhotoGallery(); document.querySelector('#photoArchiveGrid .pa-sel')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+      else if (k === 'post') editPhotoArchiveEntry(x.entry.id);
+      else if (k === 'crop') openBackupCropEditor('photoSaved', x.i, x.entry.id);
+      else if (k === 'del') {
+        const last = (x.entry.images || []).length <= 1;
+        if (!confirm(last ? `이 사진이 “${x.entry.title || '사진 게시글'}”의 마지막 사진이에요. 글까지 같이 지울까요?` : '이 사진을 지울까요?')) return;
+        if (last) { photoCurrentEntryId = x.entry.id; const ok = window.confirm; window.confirm = () => true; try { await deletePhotoArchiveEntry(); } finally { window.confirm = ok; } }
+        else { x.entry.images.splice(x.i, 1); x.entry.updatedAt = new Date().toISOString(); if (await paSave(x.entry)) setStatus('사진을 지웠어요.'); }
+        paSel = null; paEdit = false; renderPhotoGallery();
+      }
+    }
+    function paGridHtml(list) {
+      return `<div class="pa-grid">${list.map(x => `<button type="button" class="pa-it${x.key === paSel ? ' on' : ''}" data-pa="${paEsc(x.key)}"><span class="pa-im"><img src="${paEsc(paUrl(x.image))}" alt=""></span><span class="pa-tt">${paEsc(paTitle(x)) || '&nbsp;'}</span></button>`).join('')}</div>`;
+    }
+    function paPagerHtml(pages) {
+      return pages > 1 ? `<div class="tk-pg pa-pg"><button type="button" data-papg="-1" aria-label="이전 페이지"${paPage ? '' : ' disabled'}><svg viewBox="0 0 10 10"><path d="M6.5 1.5L3 5l3.5 3.5"/></svg></button><span><b>${paPage + 1}</b> / ${pages}</span><button type="button" data-papg="1" aria-label="다음 페이지"${paPage < pages - 1 ? '' : ' disabled'}><svg viewBox="0 0 10 10"><path d="M3.5 1.5L7 5 3.5 8.5"/></svg></button></div>` : '';
+    }
+    function paSelHtml(x, cats) {
+      const m = paMeta(x.image); const view = ptPhotoView();
+      const acts = `<div class="pt-acts">${PA_ACTS.map(([k, l]) => `<button type="button" data-paa="${k}">${l}</button>`).join('')}<button type="button" data-paa="close">닫기</button></div>`;
+      if (paEdit) return `<div class="pa-sel tk-big"><div class="tk-gi">
+          <div class="tk-gf"><span>제목</span><input type="text" class="pa-in" data-pk="title" value="${paEsc(m.title)}" placeholder="${paEsc(x.entry.title || '비우면 글 제목')}"></div>
+          <div class="tk-gf"><span>카테고리</span><div class="tk-gcats">${cats.map(c => `<button type="button" data-pacat="${paEsc(c)}" class="${m.cat === c ? 'on' : ''}">${paEsc(c)}</button>`).join('')}<input type="text" class="pa-new tk-gnew" placeholder="+ 새 카테고리" aria-label="새 카테고리"></div></div>
+          <div class="tk-gf"><span>설명</span><input type="text" class="pa-in" data-pk="desc" value="${paEsc(m.desc)}" placeholder="${paEsc(x.entry.description ? '비우면 글 메모' : '비우면 안 보여요')}"></div>
+          <div class="tk-gf"><span>출처</span><input type="text" class="pa-in" data-pk="src" value="${paEsc(m.src)}" placeholder="예: @artist_name"></div>
+          <div class="tk-gf"><span>링크</span><input type="url" class="pa-in" data-pk="link" value="${paEsc(m.link)}" placeholder="https://"></div>
+        </div><div class="tk-big-foot"><button type="button" class="small primary" data-paa="done">완료</button></div></div>`;
+      const img = `<button type="button" class="pa-open" data-paa="full" aria-label="전체 화면으로 보기"><span class="pa-frame"><img src="${paEsc(paUrl(x.image))}" alt=""></span></button>`;
+      if (view === 'compact') return `<div class="pa-sel pt-cmp"><div class="pt-cmp-im">${img}</div><div class="pt-cmp-tx">${paCaption(x)}${acts}</div></div>`;
+      return `<div class="pa-sel tk-big"><div class="tk-big-ph">${img}</div><div class="tk-cap">${paCaption(x)}</div>${acts}</div>`;
+    }
+    renderPhotoGallery = function () {
+      const grid = document.getElementById('photoArchiveGrid'); if (!grid) return;
+      const all = paAll(); const cats = paCats(all);
+      if (paCat && !cats.includes(paCat)) paCat = '';
+      const list = paCat ? all.filter(x => paMeta(x.image).cat === paCat) : all;
+      const pages = Math.max(1, Math.ceil(list.length / PA_PER)); if (paPage >= pages) paPage = pages - 1;
+      const posts = backupEntriesData.filter(entry => entry.kind === 'photo').length;
+      document.getElementById('photoArchiveCount').textContent = `${posts} POSTS`;
+      document.getElementById('photoArchiveResultCount').textContent = `${list.length} photos`;
+      grid.className = 'pa-wrap';
+      if (!all.length) { grid.innerHTML = '<div class="backup-empty">아직 저장된 사진이 없습니다.</div>'; return; }
+      const cnt = c => all.filter(x => paMeta(x.image).cat === c).length;
+      const tabs = cats.length ? `<div class="tk-gcat">${[['', '전체', all.length], ...cats.map(c => [c, c, cnt(c)])].map(([v, l, n]) => `<button type="button" data-pacat-tab="${paEsc(v)}" class="${paCat === v ? 'on' : ''}">${paEsc(l)}<small>${n}</small></button>`).join('')}</div>` : '';
+      const sel = all.find(x => x.key === paSel);
+      if (!sel) { paSel = null; paEdit = false; }
+      const selHtml = sel && (ptPhotoView() !== 'full' || paEdit) ? paSelHtml(sel, cats) : '';
+      grid.innerHTML = `${tabs}${selHtml}${paGridHtml(list.slice(paPage * PA_PER, paPage * PA_PER + PA_PER))}${paPagerHtml(pages)}`;
+      const big = grid.querySelector('.tk-big-ph img, .pt-cmp-im img');
+      if (sel && big) { const fr = big.parentElement; ptApplyImageRatio(fr, big, sel.image); applyBackupImageCrop(big, sel.image); }
+      grid.querySelectorAll('.pa-grid img').forEach((im, n) => { const x = list[paPage * PA_PER + n]; if (x) applyBackupImageCrop(im, x.image); });
+    };
+    function paList() { const all = paAll(); return paCat ? all.filter(x => paMeta(x.image).cat === paCat) : all; }
+    async function paTurn(dir) {
+      const list = paList(); const pages = Math.max(1, Math.ceil(list.length / PA_PER));
+      const np = paPage + dir; if (np < 0 || np >= pages) return;
+      paPage = np; const grid = document.getElementById('photoArchiveGrid');
+      const sel = grid.querySelector('.pa-sel'); if (sel) { sel.remove(); paSel = null; paEdit = false; }
+      const old = grid.querySelector('.pa-grid'); const tmp = document.createElement('div');
+      tmp.innerHTML = paGridHtml(list.slice(paPage * PA_PER, paPage * PA_PER + PA_PER));
+      const neu = tmp.firstElementChild;
+      neu.querySelectorAll('img').forEach((im, n) => { const x = list[paPage * PA_PER + n]; if (x) applyBackupImageCrop(im, x.image); });
+      const pg = grid.querySelector('.pa-pg'); if (pg) pg.outerHTML = paPagerHtml(pages);
+      if (old) await ptGalSwap(old, neu, dir); else renderPhotoGallery();
+    }
+    function paInit() {
+      const grid = document.getElementById('photoArchiveGrid'); if (!grid) return;
+      ptGalSwipe(grid, '.pa-grid', paTurn);
+      grid.addEventListener('click', e => {
+        const it = e.target.closest('[data-pa]');
+        if (it) {
+          const list = paList(); const x = list.find(y => y.key === it.dataset.pa); if (!x) return;
+          if (ptPhotoView() === 'full') { paOpenFull(list, list.indexOf(x)); return; }
+          paSel = paSel === x.key ? null : x.key; paEdit = false; renderPhotoGallery(); return;
+        }
+        const tab = e.target.closest('[data-pacat-tab]'); if (tab) { paCat = tab.dataset.pacatTab; paPage = 0; paSel = null; paEdit = false; renderPhotoGallery(); return; }
+        const pg = e.target.closest('[data-papg]'); if (pg) { paTurn(Number(pg.dataset.papg)); return; }
+        const x = paAll().find(y => y.key === paSel);
+        const cat = e.target.closest('[data-pacat]');
+        if (cat && x) { const m = paMeta(x.image); m.cat = m.cat === cat.dataset.pacat ? '' : cat.dataset.pacat; paSave(x.entry).then(renderPhotoGallery); return; }
+        const a = e.target.closest('[data-paa]'); if (!a || !x) return;
+        const k = a.dataset.paa;
+        if (k === 'close') { paSel = null; paEdit = false; renderPhotoGallery(); }
+        else if (k === 'done') { paEdit = false; paSave(x.entry).then(renderPhotoGallery); }
+        else if (k === 'full') { const list = paList(); paOpenFull(list, Math.max(0, list.findIndex(y => y.key === x.key))); }
+        else paAct(k, x);
+      });
+      let t = null;
+      grid.addEventListener('input', e => {
+        if (!e.target.classList.contains('pa-in')) return;
+        const x = paAll().find(y => y.key === paSel); if (!x) return;
+        paMeta(x.image)[e.target.dataset.pk] = e.target.value;
+        clearTimeout(t); t = setTimeout(() => paSave(x.entry), 500);
+      });
+      grid.addEventListener('keydown', e => { if (e.target.classList.contains('pa-new') && e.key === 'Enter' && !e.isComposing) { e.preventDefault(); e.target.blur(); } });
+      grid.addEventListener('change', e => {
+        if (!e.target.classList.contains('pa-new')) return;
+        const v = e.target.value.trim(); const x = paAll().find(y => y.key === paSel); if (!v || !x) return;
+        paMeta(x.image).cat = v.slice(0, 20); paSave(x.entry).then(renderPhotoGallery);
+      });
     }
     // ===== 로그인 · 기기 간 저장 (Firebase: 구글 로그인 + Firestore) =====
     const PT_FB_CONFIG = {
@@ -9214,6 +9631,8 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
       ptOutfitSetsInit();
       ptVersionInit();
       ptTicketInit();
+      ptPhotoPrefsInit();
+      paInit();
       ptCloudInit();
     }
     initOutfitDesigner();
@@ -10508,7 +10927,7 @@ function backupGetEntryVersions(entry) {
       document.getElementById('photoArchiveTitleInput').value=entry.title || '';
       document.getElementById('photoArchiveNoteInput').value=entry.description || '';
       document.getElementById('photoArchiveTagsInput').value=(entry.tags || []).join(', ');
-      photoDraftImages=(entry.images || []).map(image=>({name:image.name,blob:image.blob,dataUrl:image.dataUrl,crop:getBackupImageCrop(image),ratio:getBackupImageRatio(image)}));
+      photoDraftImages=(entry.images || []).map(image=>({name:image.name,blob:image.blob,dataUrl:image.dataUrl,crop:getBackupImageCrop(image),ratio:getBackupImageRatio(image),meta:image.meta}));
       document.getElementById('photoArchiveComposeTitle').textContent='EDIT PHOTO POST';
       document.getElementById('photoArchiveSave').textContent='SAVE CHANGES';
       renderPhotoDraftImages(); showPhotoArchiveView('compose');
@@ -10522,7 +10941,7 @@ function backupGetEntryVersions(entry) {
         id:photoEditingId || newBackupId(), kind:'photo', title:document.getElementById('photoArchiveTitleInput').value.trim(),
         description:document.getElementById('photoArchiveNoteInput').value.trim(),
         tags:document.getElementById('photoArchiveTagsInput').value.split(/[，,\n]/).map(tag=>tag.trim().replace(/^#/,'')).filter(Boolean),
-        images:photoDraftImages.map(image=>({name:image.name || 'image',blob:image.blob,dataUrl:image.dataUrl,crop:getBackupImageCrop(image),ratio:getBackupImageRatio(image)})),
+        images:photoDraftImages.map(image=>({name:image.name || 'image',blob:image.blob,dataUrl:image.dataUrl,crop:getBackupImageCrop(image),ratio:getBackupImageRatio(image),...(image.meta ? {meta:image.meta} : {})})),
         pinned:!!existing?.pinned, pinnedAt:existing?.pinnedAt, createdAt:existing?.createdAt || now, updatedAt:now
       };
       try {
