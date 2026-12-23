@@ -909,6 +909,30 @@ a.pl-pb{text-decoration:none}
 .pt-mini button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
 .pt-brand-wrap{min-width:0}
 #ptMusicHost{position:fixed;right:0;bottom:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;z-index:-1}
+
+/* ===== v23: 정렬·출처·숨기기·글 날짜 ===== */
+.board-manage{line-height:1.5}
+.pt-count-row{display:inline-flex;align-items:center;gap:12px;line-height:1.5}
+.pt-sort+.pt-dd{width:auto;flex:0 0 auto;height:auto;padding:4px 12px 4px 0;margin:-4px 0;border:0;background:none;font-size:calc(11px * var(--fs,1));line-height:1.5;color:var(--muted)}
+.pt-sort+.pt-dd::after{right:2px;width:4px;height:4px;margin-top:-4px}
+.pt-sort+.pt-dd[aria-expanded="true"]{color:var(--ink)}
+.pt-src-rows{display:grid;gap:6px}
+.pt-src-r{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr) 18px;gap:6px;align-items:center}
+.pt-src-r input{margin:0;min-width:0;width:100%;box-sizing:border-box}
+.pt-src-f{display:flex;align-items:center;justify-content:space-between;margin:6px 0 4px}
+.pt-src-f .pt-link:disabled{opacity:.4;cursor:default}
+.pt-hide{display:flex;align-items:center;gap:7px;width:fit-content;margin:9px 0 4px;font-size:calc(11.5px * var(--fs,1));cursor:pointer}
+.pt-hide[hidden]{display:none}
+.pt-date{display:block;font-size:calc(9.5px * var(--fs,1));line-height:1.4;color:var(--muted);font-variant-numeric:tabular-nums;margin:1px 0 6px}
+.tk-full-cap .pt-date{color:rgba(255,255,255,.7)}
+.pt-src-line{font-size:calc(10.5px * var(--fs,1));color:var(--muted);line-height:1.7;margin-top:8px}
+.pt-src-line a,.pt-src-line a:visited{color:var(--muted);text-decoration:underline;text-underline-offset:2px;word-break:break-all}
+.pt-seg-row{flex:0 0 150px;margin:0}
+#settingsBackup .tk-fold{margin:14px 0 2px}
+.pt-cat-r{display:grid;grid-template-columns:1fr auto 18px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:calc(12px * var(--fs,1))}
+.pt-cat-r:last-child{border-bottom:0}
+.pt-cat-r span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pt-cat-r small{font-size:calc(10.5px * var(--fs,1));color:var(--muted)}
 </style>
 </head>
 <body>
@@ -916,7 +940,7 @@ a.pl-pb{text-decoration:none}
     <header class="pt-header">
       <div class="pt-brand-wrap">
         <button class="pt-brand" type="button" data-route="home" aria-label="P. Toolbox 홈">TOOLBOX</button>
-        <button class="pt-ver" type="button" id="ptVersionBadge" aria-label="버전과 수정 내역 보기">v22</button>
+        <button class="pt-ver" type="button" id="ptVersionBadge" aria-label="버전과 수정 내역 보기">v23</button>
       </div>
       <div class="pt-header-actions">
         <button class="pt-link" type="button" id="ptThemeOpen" data-settings-open="theme">테마</button>
@@ -1243,6 +1267,7 @@ a.pl-pb{text-decoration:none}
                 <button class="pt-link" id="backupAddBoard" type="button">+ 게시판</button>
                 <button class="pt-link" id="backupDeleteBoard" type="button" title="선택한 사용자 게시판 삭제">− 게시판</button>
                 <span class="hint-inline" id="backupGalleryCount">0 items</span>
+                <select id="ptSortPrompt" class="pt-sort" aria-label="정렬 방식"><option value="edited">수정순</option><option value="newest">최신순</option><option value="oldest">올린순</option><option value="title">글자순</option></select>
               </div>
               <div id="ptBoardModal" class="inline-panel hidden" aria-label="새 게시판">
                 <input id="ptBoardName" maxlength="24" placeholder="새 게시판 이름 · 예: CHARACTER NOTES">
@@ -1283,8 +1308,10 @@ a.pl-pb{text-decoration:none}
                 <div class="backup-detail-info">
                   <div class="detail-category" id="backupDetailCategory">CATEGORY</div>
                   <h2 class="detail-title" id="backupDetailTitle">UNTITLED</h2>
+                  <div id="backupDetailDate" class="hidden"></div>
                   <p class="detail-desc" id="backupDetailDescription"></p>
                   <div id="backupDetailTags" class="detail-tags"></div>
+                  <div id="backupDetailSources" class="pt-src-line hidden"></div>
                 </div>
 
                 <div class="backup-prompt-section">
@@ -1326,6 +1353,7 @@ a.pl-pb{text-decoration:none}
                   <button class="small" id="backupAddCategory" type="button">추가</button>
                   <button class="small" id="backupDeleteCategory" type="button" title="선택한 사용자 카테고리 삭제">삭제</button>
                 </div>
+                <label class="pt-hide"><input type="checkbox" id="backupHideAll">전체에서 숨기기</label>
 
                 <label class="field-label" for="backupTitle">제목 <span class="optional">선택</span></label>
                 <input id="backupTitle" type="text" maxlength="100" placeholder="짧은 제목">
@@ -1335,6 +1363,9 @@ a.pl-pb{text-decoration:none}
 
                 <label class="field-label" for="backupTags">태그</label>
                 <input id="backupTags" type="text" placeholder="쉼표로 구분해 입력">
+
+                <div class="field-label">출처 <span class="optional">선택</span></div>
+                <div class="pt-src" id="backupSources"></div>
 
                 <div class="upload-box">
                   <div class="upload-head">
@@ -1405,7 +1436,8 @@ a.pl-pb{text-decoration:none}
                 </select>
               </div>
               <div class="board-row">
-                <span class="hint-inline" id="photoArchiveResultCount">0 items</span>
+                <span class="pt-count-row"><span class="hint-inline" id="photoArchiveResultCount">0 items</span>
+                <select id="ptSortPhoto" class="pt-sort" aria-label="정렬 방식"><option value="edited">수정순</option><option value="newest">최신순</option><option value="oldest">올린순</option><option value="title">글자순</option></select></span>
                 <button class="primary small" id="photoArchiveNew" type="button">+ 사진 올리기</button>
               </div>
             </div>
@@ -1444,10 +1476,9 @@ a.pl-pb{text-decoration:none}
                 <input id="photoArchiveTagsInput" type="text" placeholder="쉼표로 구분">
                 <label class="field-label">카테고리 <span class="optional">선택</span></label>
                 <div class="tk-gcats pa-cats" id="photoArchiveCats"></div>
-                <label class="field-label" for="photoArchiveSourceInput">출처 <span class="optional">선택</span></label>
-                <input id="photoArchiveSourceInput" type="text" placeholder="예: @artist_name">
-                <label class="field-label" for="photoArchiveLinkInput">출처 링크 <span class="optional">선택</span></label>
-                <input id="photoArchiveLinkInput" type="url" placeholder="https://">
+                <label class="pt-hide" id="photoArchiveHideRow" hidden><input type="checkbox" id="photoArchiveHideAll">전체에서 숨기기</label>
+                <div class="field-label">출처 <span class="optional">선택</span></div>
+                <div class="pt-src" id="photoArchiveSources"></div>
                 <div class="upload-box">
                   <label class="field-label" for="photoArchiveFiles">사진</label>
                   <small class="tiny-note">사진마다 비율을 따로 고르고 자를 수 있어요.</small>
@@ -1541,6 +1572,13 @@ a.pl-pb{text-decoration:none}
           <div class="theme-row"><label for="ptPageAnimPick">페이지 넘김</label>
             <select id="ptPageAnimPick" aria-label="사진 페이지 넘김 방식"><option value="slide">밀기</option><option value="fade">제자리 교체</option></select>
           </div>
+        </section>
+
+        <section class="settings-card" id="settingsBackup">
+          <h2 class="settings-title">백업</h2>
+          <div class="theme-row"><label>글 날짜</label><div class="pt-seg pt-seg-row" id="ptPostDate" role="group" aria-label="글 올린 날짜와 시간 보이기"><button type="button" data-v="off">숨기기</button><button type="button" data-v="on">보이기</button></div></div>
+          <button type="button" class="tk-fold" id="ptPhotoCatFold" aria-expanded="false" aria-controls="ptPhotoCatList">PHOTO 카테고리<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button>
+          <div id="ptPhotoCatList" hidden></div>
         </section>
 
         <section class="settings-card" id="settingsFont">
@@ -8073,8 +8111,15 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
     PT_FEMALE_LOOKS.forEach(look => look.style.forEach(s => PT_FLOOK_BY_STYLE.set(s.toLowerCase(), look)));
 
     // ===== 버전 · 수정 내역 =====
-    const PT_APP_VERSION = 'v22';
+    const PT_APP_VERSION = 'v23';
     const PT_CHANGELOG = [
+      { v: 'v23', date: '2026-12-23', items: [
+        '백업 PROMPT 글에도 출처를 적을 수 있어요. PROMPT·PHOTO 모두 출처를 5개까지 적어요.',
+        '백업 글을 수정순·최신순·올린순·글자순으로 골라 볼 수 있어요. 글 개수 옆에서 골라요.',
+        '글마다 ‘전체에서 숨기기’를 켜면 그 글은 카테고리를 골랐을 때만 보여요.',
+        '설정 › 백업에서 PHOTO 카테고리를 지울 수 있어요. 글은 지워지지 않아요.',
+        '설정 › 백업에서 글 올린 날짜·시간을 보이게 할 수 있어요(기본은 숨기기).'
+      ] },
       { v: 'v22', date: '2026-12-21', items: [
         'PHOTO 탭: 한 번에 올린 사진은 글 하나로 묶여요. 여러 장이면 첫 사진 구석에 장 수가 나오고, 글을 열면 옆으로 밀어서 넘겨 봐요.',
         'PHOTO 탭: 사진을 올릴 때 카테고리·출처·출처 링크를 적을 수 있어요.',
@@ -8887,6 +8932,129 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
       ptTicketRender();
     }
 
+    // ===== v23: 출처 여러 개 · 정렬 · 전체에서 숨기기 · 글 날짜 (PROMPT·PHOTO 공통) =====
+    const PT_SRC_MAX = 5;
+    const PT_SORT_KEYS = { prompt: ROOM_STORAGE_PREFIX + 'promptToolbox.sortPrompt', photo: ROOM_STORAGE_PREFIX + 'promptToolbox.sortPhoto' };
+    const PT_META_KEY = ROOM_STORAGE_PREFIX + 'promptToolbox.postDate'; // on | off(기본)
+    const ptSort = kind => { try { const v = localStorage.getItem(PT_SORT_KEYS[kind]); return ['edited', 'newest', 'oldest', 'title'].includes(v) ? v : 'edited'; } catch (e) { return 'edited'; } };
+    const ptPostDateOn = () => { try { return localStorage.getItem(PT_META_KEY) === 'on'; } catch (e) { return false; } };
+    const ptMadeAt = e => String(e.createdAt || e.updatedAt || '');
+    function ptSortCompare(kind) {
+      const mode = ptSort(kind), edited = (a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || ''));
+      if (mode === 'newest') return (a, b) => ptMadeAt(b).localeCompare(ptMadeAt(a));
+      if (mode === 'oldest') return (a, b) => ptMadeAt(a).localeCompare(ptMadeAt(b));
+      if (mode === 'title') return (a, b) => String(a.title || '').localeCompare(String(b.title || ''), 'ko', { numeric: true }) || edited(a, b);
+      return edited;
+    }
+    const ptSrcEsc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const ptSrcLink = u => /^https?:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '';
+    // 저장된 출처 읽기 (한 개만 적던 예전 글도 그대로 읽음)
+    function ptSources(entry) {
+      if (!entry) return [];
+      if (Array.isArray(entry.sources)) return entry.sources.filter(x => x && (x.name || x.link)).slice(0, PT_SRC_MAX);
+      const m = ((entry.images || [])[0] || {}).meta || {};
+      const name = entry.source ?? m.src ?? '', link = entry.sourceLink ?? m.link ?? '';
+      return name || link ? [{ name, link }] : [];
+    }
+    const ptSourcesText = entry => ptSources(entry).map(x => `${x.name || ''} ${x.link || ''}`).join(' ');
+    function ptSourcesHtml(entry) {
+      const list = ptSources(entry); if (!list.length) return '';
+      return '출처 · ' + list.map(x => { const link = ptSrcLink(x.link), text = ptSrcEsc(x.name || String(x.link).replace(/^https?:\/\//i, '')); return link ? `<a href="${ptSrcEsc(link)}" target="_blank" rel="noopener noreferrer">${text}</a>` : text; }).join(', ');
+    }
+    function ptPostDateHtml(entry) {
+      if (!ptPostDateOn()) return '';
+      const d = new Date(ptMadeAt(entry)); if (isNaN(d)) return '';
+      const p = n => String(n).padStart(2, '0');
+      return `<time class="pt-date" datetime="${ptSrcEsc(ptMadeAt(entry))}">${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()}. ${p(d.getHours())}:${p(d.getMinutes())}</time>`;
+    }
+    // --- 출처 적는 칸 ---
+    function ptSrcRow(x) {
+      const row = document.createElement('div'); row.className = 'pt-src-r';
+      row.innerHTML = `<input type="text" class="pt-src-n" placeholder="이름" aria-label="출처 이름" value="${ptSrcEsc(x && x.name)}"><input type="url" class="pt-src-l" placeholder="https://" aria-label="출처 링크" value="${ptSrcEsc(x && x.link)}"><button type="button" class="oa" data-src-del aria-label="이 출처 지우기"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 2.5l5 5M7.5 2.5l-5 5"/></svg></button>`;
+      return row;
+    }
+    function ptSrcCount(box) {
+      const n = box.querySelectorAll('.pt-src-r').length;
+      box.querySelector('.pt-src-c').textContent = `${n} / ${PT_SRC_MAX}`;
+      box.querySelector('[data-src-add]').disabled = n >= PT_SRC_MAX;
+    }
+    function ptSrcSet(id, list) {
+      const box = document.getElementById(id); if (!box) return;
+      const rows = document.createElement('div'); rows.className = 'pt-src-rows';
+      (list && list.length ? list : [{}]).slice(0, PT_SRC_MAX).forEach(x => rows.appendChild(ptSrcRow(x)));
+      const foot = document.createElement('div'); foot.className = 'pt-src-f';
+      foot.innerHTML = '<button type="button" class="pt-link" data-src-add>+ 출처</button><span class="hint-inline pt-src-c"></span>';
+      box.replaceChildren(rows, foot); ptSrcCount(box);
+    }
+    function ptSrcGet(id) {
+      return [...document.querySelectorAll(`#${id} .pt-src-r`)].map(r => {
+        const name = r.querySelector('.pt-src-n').value.trim(); let link = r.querySelector('.pt-src-l').value.trim();
+        if (link && !/^[a-z][a-z0-9+.-]*:/i.test(link)) link = 'https://' + link;
+        return { name, link };
+      }).filter(x => x.name || x.link).slice(0, PT_SRC_MAX);
+    }
+    function ptSrcInit(id) {
+      const box = document.getElementById(id); if (!box) return;
+      ptSrcSet(id, []);
+      box.addEventListener('click', e => {
+        if (e.target.closest('[data-src-add]')) {
+          const rows = box.querySelector('.pt-src-rows'); if (rows.children.length >= PT_SRC_MAX) return;
+          const row = ptSrcRow({}); rows.appendChild(row); ptSrcCount(box); row.querySelector('input').focus(); return;
+        }
+        const del = e.target.closest('[data-src-del]'); if (!del) return;
+        const rows = box.querySelector('.pt-src-rows'); del.closest('.pt-src-r').remove();
+        if (!rows.children.length) rows.appendChild(ptSrcRow({}));
+        ptSrcCount(box);
+      });
+    }
+    // --- PROMPT 글쓰기·상세 ---
+    function ptPromptExtraSet(entry) {
+      ptSrcSet('backupSources', ptSources(entry));
+      const h = document.getElementById('backupHideAll'); if (h) h.checked = !!(entry && entry.hideAll);
+    }
+    const ptPromptExtraGet = () => ({ sources: ptSrcGet('backupSources'), hideAll: !!document.getElementById('backupHideAll')?.checked });
+    function ptPromptDetailExtra(entry) {
+      const d = document.getElementById('backupDetailDate'), s = document.getElementById('backupDetailSources');
+      if (d) { d.innerHTML = ptPostDateHtml(entry); d.classList.toggle('hidden', !d.innerHTML); }
+      if (s) { s.innerHTML = ptSourcesHtml(entry); s.classList.toggle('hidden', !s.innerHTML); }
+    }
+    // --- 설정: PHOTO 카테고리 지우기 ---
+    function ptCatManage() {
+      const box = document.getElementById('ptPhotoCatList'); if (!box) return;
+      const posts = backupEntriesData.filter(e => e.kind === 'photo'); const cats = paCats(posts);
+      box.innerHTML = cats.length ? cats.map(c => `<div class="pt-cat-r"><span>${ptSrcEsc(c)}</span><small>${posts.filter(e => paCatOf(e) === c).length}</small><button type="button" class="oa" data-cat-del="${ptSrcEsc(c)}" aria-label="${ptSrcEsc(c)} 카테고리 지우기"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 2.5l5 5M7.5 2.5l-5 5"/></svg></button></div>`).join('') : '<p class="tiny-note">아직 만든 카테고리가 없어요.</p>';
+    }
+    async function ptPhotoCatDelete(cat) {
+      const list = backupEntriesData.filter(e => e.kind === 'photo' && paCatOf(e) === cat); if (!list.length) return;
+      if (!confirm(`“${cat}” 카테고리를 지울까요?\n글 ${list.length}개는 지워지지 않고 카테고리 없이 ‘전체’에 보여요.`)) return;
+      try {
+        if (backupStorageMode !== 'indexedDB') throw new Error('기존 백업 저장소가 연결되지 않았어요.');
+        for (const e of list) { const next = { ...e, category: '', hideAll: false }; await backupDBRequest('readwrite', 'put', next); Object.assign(e, next); }
+        setStatus(`“${cat}” 카테고리를 지웠어요.`);
+      } catch (err) { setStatus(`카테고리를 다 지우지 못했어요: ${err.message || '다시 시도해 주세요.'}`); }
+      if (paNewCat === cat) paNewCat = '';
+      paComposeCats(); ptCatManage(); renderPhotoGallery();
+    }
+    function ptSourceInit() {
+      ptSrcInit('backupSources'); ptSrcInit('photoArchiveSources');
+      [['ptSortPrompt', 'prompt', () => { renderBackupEntries(); }], ['ptSortPhoto', 'photo', () => { paPage = 0; paSel = null; renderPhotoGallery(); }]].forEach(([id, kind, draw]) => {
+        const s = document.getElementById(id); if (!s) return; s.value = ptSort(kind);
+        s.addEventListener('change', () => { try { localStorage.setItem(PT_SORT_KEYS[kind], s.value); } catch (e) {} draw(); });
+      });
+      const seg = document.getElementById('ptPostDate');
+      if (seg) {
+        const paint = () => seg.querySelectorAll('button').forEach(b => { const on = (b.dataset.v === 'on') === ptPostDateOn(); b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
+        paint();
+        seg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; try { localStorage.setItem(PT_META_KEY, b.dataset.v); } catch (err) {} paint(); renderPhotoGallery(); const cur = backupEntriesData.find(x => x.id === backupCurrentEntryId); if (cur) ptPromptDetailExtra(cur); });
+      }
+      const fold = document.getElementById('ptPhotoCatFold'), box = document.getElementById('ptPhotoCatList');
+      if (fold && box) {
+        fold.addEventListener('click', () => { const open = fold.getAttribute('aria-expanded') !== 'true'; fold.setAttribute('aria-expanded', open); box.hidden = !open; if (open) ptCatManage(); });
+        document.getElementById('openRoomSettings')?.addEventListener('click', () => { if (!box.hidden) ptCatManage(); });
+        box.addEventListener('click', e => { const b = e.target.closest('[data-cat-del]'); if (b) ptPhotoCatDelete(b.dataset.catDel); });
+      }
+    }
+
     // ===== v21: 사진 보기 공통 (전체 화면·확대·페이지 넘김) + PHOTO 탭 =====
     const PT_PV_KEY = ROOM_STORAGE_PREFIX + 'promptToolbox.photoView';   // inline(원래대로) | compact(작게 펼치기) | full(바로 전체 화면)
     const PT_PA_KEY = ROOM_STORAGE_PREFIX + 'promptToolbox.pageAnim';    // slide(밀기) | fade(제자리 교체)
@@ -9029,12 +9197,9 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
     // ===== PHOTO 탭: 글 단위 격자 (첫 사진 + 장 수), 카테고리·출처·링크는 글에 =====
     let paCat = '', paPage = 0, paSel = null, paIdx = 0, paNewCat = ''; const PA_PER = 9;
     const paEsc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const paLink = u => /^https?:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '';
     const paImgs = entry => (entry.images || []).filter(image => image.blob || image.dataUrl);
     const paM0 = entry => ((entry.images || [])[0] || {}).meta || {}; // v21에 사진별로 적어 둔 정보
     const paCatOf = entry => entry.category ?? paM0(entry).cat ?? '';
-    const paSrcOf = entry => entry.source ?? paM0(entry).src ?? '';
-    const paLinkOf = entry => entry.sourceLink ?? paM0(entry).link ?? '';
     const paUrls = new Map();
     function paUrl(image) {
       if (image.dataUrl) return image.dataUrl;
@@ -9046,36 +9211,40 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
       const ratio = document.getElementById('photoArchiveRatioFilter')?.value || '';
       return backupEntriesData.filter(entry => entry.kind === 'photo' && paImgs(entry).length)
         .filter(entry => !ratio || paImgs(entry).some(image => getBackupImageRatio(image) === ratio))
-        .filter(entry => !search || [entry.title, entry.description, ...(entry.tags || []), paCatOf(entry), paSrcOf(entry)].join(' ').toLowerCase().includes(search))
-        .sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned) || String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+        .filter(entry => !search || [entry.title, entry.description, ...(entry.tags || []), paCatOf(entry), ptSourcesText(entry)].join(' ').toLowerCase().includes(search))
+        .sort((cmp => (a, b) => Number(!!b.pinned) - Number(!!a.pinned) || cmp(a, b))(ptSortCompare('photo')));
     }
-    const paCats = list => { const c = []; list.forEach(e => { const v = paCatOf(e); if (v && !c.includes(v)) c.push(v); }); return c; };
-    function paList() { const all = paPosts(); return paCat ? all.filter(e => paCatOf(e) === paCat) : all; }
+    // 카테고리 탭 순서는 정렬 방식과 상관없이 최근에 고친 글 기준
+    const paCats = list => { const c = []; [...list].sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || ''))).forEach(e => { const v = paCatOf(e); if (v && !c.includes(v)) c.push(v); }); return c; };
+    function paList() { const all = paPosts(); return paInCat(all, paCat); }
+    // 전체에서 숨긴 글은 카테고리를 골랐을 때만 보임
+    const paInCat = (all, cat) => cat ? all.filter(e => paCatOf(e) === cat) : all.filter(e => !(e.hideAll && paCatOf(e)));
     // 올리기 화면: 카테고리·출처·링크
     function paComposeSet(entry) {
       paNewCat = paCatOf(entry || {}) || '';
-      const s = document.getElementById('photoArchiveSourceInput'), l = document.getElementById('photoArchiveLinkInput');
-      if (s) s.value = entry ? paSrcOf(entry) : ''; if (l) l.value = entry ? paLinkOf(entry) : '';
+      ptSrcSet('photoArchiveSources', ptSources(entry));
+      const h = document.getElementById('photoArchiveHideAll'); if (h) h.checked = !!(entry && entry.hideAll);
       paComposeCats();
     }
     function paComposeGet() {
-      return { category: paNewCat || '', source: (document.getElementById('photoArchiveSourceInput')?.value || '').trim(), sourceLink: (document.getElementById('photoArchiveLinkInput')?.value || '').trim() };
+      return { category: paNewCat || '', sources: ptSrcGet('photoArchiveSources'), hideAll: !!paNewCat && !!document.getElementById('photoArchiveHideAll')?.checked };
     }
     function paComposeCats() {
       const box = document.getElementById('photoArchiveCats'); if (!box) return;
+      const hr = document.getElementById('photoArchiveHideRow'); if (hr) hr.hidden = !paNewCat;
       let cats = []; try { cats = paCats(backupEntriesData.filter(e => e.kind === 'photo')); } catch (e) {} if (paNewCat && !cats.includes(paNewCat)) cats.push(paNewCat);
       box.innerHTML = cats.map(c => `<button type="button" data-pcc="${paEsc(c)}" class="${paNewCat === c ? 'on' : ''}">${paEsc(c)}</button>`).join('') + '<input type="text" class="tk-gnew" id="photoArchiveCatNew" placeholder="+ 새 카테고리" aria-label="새 카테고리">';
     }
     function paCaption(entry, dark) {
-      const link = paLink(paLinkOf(entry)), src = paSrcOf(entry), cat = paCatOf(entry);
-      const srcH = src || link ? `<span>출처 · ${link ? `<a href="${paEsc(link)}" target="_blank" rel="noopener noreferrer">${paEsc(src || link.replace(/^https?:\/\//, ''))}</a>` : paEsc(src)}</span>` : '';
+      const cat = paCatOf(entry), srcT = ptSourcesHtml(entry);
+      const srcH = srcT ? `<span>${srcT}</span>` : '';
       const meta = [cat ? `<span>${paEsc(cat)}</span>` : '', ...(entry.tags || []).map(t => `<span>#${paEsc(t)}</span>`), srcH].join('');
-      return (entry.title ? `<b class="${dark ? 'tk-full-t' : 'pa-t'}">${paEsc(entry.title)}</b>` : '') + (entry.description ? `<p>${paEsc(entry.description)}</p>` : '') + (meta ? `<div class="tk-cap-meta">${meta}</div>` : '');
+      return (entry.title ? `<b class="${dark ? 'tk-full-t' : 'pa-t'}">${paEsc(entry.title)}</b>` : '') + ptPostDateHtml(entry) + (entry.description ? `<p>${paEsc(entry.description)}</p>` : '') + (meta ? `<div class="tk-cap-meta">${meta}</div>` : '');
     }
-    const PA_ACTS = [['post', '글 수정'], ['crop', '자르기 조절'], ['del', '지우기']];
+    const paActs = entry => [['post', '글 수정'], ['crop', '자르기 조절'], ...(paCatOf(entry) ? [['hide', entry.hideAll ? '전체에 보이기' : '전체에서 숨기기']] : []), ['del', '지우기']];
     function paOpenFull(entry, idx) {
       const imgs = paImgs(entry); const full = ptPhotoView() === 'full';
-      ptFullOpen(imgs.map((image, n) => ({ url: async () => paUrl(image), name: `${entry.title || 'photo'}_${n + 1}`, caption: full ? paCaption(entry, true) : '', actions: full ? PA_ACTS : [] })), idx, {
+      ptFullOpen(imgs.map((image, n) => ({ url: async () => paUrl(image), name: `${entry.title || 'photo'}_${n + 1}`, caption: full ? paCaption(entry, true) : '', actions: full ? paActs(entry) : [] })), idx, {
         onAction: (k, it, n) => { paIdx = n; paAct(k, entry); }
       });
     }
@@ -9083,6 +9252,13 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
       if (!entry) return;
       if (k === 'post') editPhotoArchiveEntry(entry.id);
       else if (k === 'crop') { const image = paImgs(entry)[paIdx] || paImgs(entry)[0]; if (image) openBackupCropEditor('photoSaved', entry.images.indexOf(image), entry.id); }
+      else if (k === 'hide') {
+        const next = { ...entry, hideAll: !entry.hideAll };
+        try { if (backupStorageMode !== 'indexedDB') throw new Error('기존 백업 저장소가 연결되지 않았어요.'); await backupDBRequest('readwrite', 'put', next); }
+        catch (err) { setStatus(`바꾸지 못했어요: ${err.message || '다시 시도해 주세요.'}`); return; }
+        entry.hideAll = next.hideAll; renderPhotoGallery();
+        setStatus(next.hideAll ? `이제 ‘${paCatOf(entry)}’ 카테고리에서만 보여요.` : '이제 전체에도 보여요.');
+      }
       else if (k === 'del') { photoCurrentEntryId = entry.id; await deletePhotoArchiveEntry(); paSel = null; renderPhotoGallery(); }
     }
     function paGridHtml(list) {
@@ -9093,7 +9269,7 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
     }
     function paSelHtml(entry) {
       const imgs = paImgs(entry);
-      const acts = `<div class="pt-acts">${PA_ACTS.map(([k, l]) => `<button type="button" data-paa="${k}">${l}</button>`).join('')}<button type="button" data-paa="close">닫기</button></div>`;
+      const acts = `<div class="pt-acts">${paActs(entry).map(([k, l]) => `<button type="button" data-paa="${k}">${l}</button>`).join('')}<button type="button" data-paa="close">닫기</button></div>`;
       if (ptPhotoView() === 'compact') return `<div class="pa-sel pt-cmp"><div class="pt-cmp-im"><button type="button" class="pa-open" data-paf="0" aria-label="전체 화면으로 보기"><img src="${paEsc(paUrl(imgs[0]))}" alt=""></button></div><div class="pt-cmp-tx">${paCaption(entry)}${acts}</div></div>`;
       const slides = imgs.map((image, n) => `<button type="button" class="pa-slide" data-paf="${n}" aria-label="${n + 1}번째 사진 전체 화면으로 보기"><img src="${paEsc(paUrl(image))}" alt=""></button>`).join('');
       return `<div class="pa-sel tk-big"><div class="pa-car${imgs.length > 1 ? ' multi' : ''}">${slides}</div><div class="tk-cap">${paCaption(entry)}</div>${acts}</div>`;
@@ -9102,7 +9278,7 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
       const grid = document.getElementById('photoArchiveGrid'); if (!grid) return;
       const all = paPosts(); const cats = paCats(all);
       if (paCat && !cats.includes(paCat)) paCat = '';
-      const list = paCat ? all.filter(e => paCatOf(e) === paCat) : all;
+      const list = paInCat(all, paCat);
       const pages = Math.max(1, Math.ceil(list.length / PA_PER)); if (paPage >= pages) paPage = pages - 1;
       const posts = backupEntriesData.filter(entry => entry.kind === 'photo').length;
       document.getElementById('photoArchiveCount').textContent = `${posts} POSTS`;
@@ -9110,10 +9286,10 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
       grid.className = 'pa-wrap';
       if (!all.length) { grid.innerHTML = '<div class="backup-empty">아직 저장된 사진이 없습니다.</div>'; return; }
       const cnt = c => all.filter(e => paCatOf(e) === c).length;
-      const tabs = cats.length ? `<div class="tk-gcat">${[['', '전체', all.length], ...cats.map(c => [c, c, cnt(c)])].map(([v, l, n]) => `<button type="button" data-pacat-tab="${paEsc(v)}" class="${paCat === v ? 'on' : ''}">${paEsc(l)}<small>${n}</small></button>`).join('')}</div>` : '';
-      const sel = all.find(e => e.id === paSel); if (!sel) paSel = null;
+      const tabs = cats.length ? `<div class="tk-gcat">${[['', '전체', paInCat(all, '').length], ...cats.map(c => [c, c, cnt(c)])].map(([v, l, n]) => `<button type="button" data-pacat-tab="${paEsc(v)}" class="${paCat === v ? 'on' : ''}">${paEsc(l)}<small>${n}</small></button>`).join('')}</div>` : '';
+      const sel = list.find(e => e.id === paSel); if (!sel) paSel = null;
       const selHtml = sel && ptPhotoView() !== 'full' ? paSelHtml(sel) : '';
-      grid.innerHTML = `${tabs}${selHtml}${paGridHtml(list.slice(paPage * PA_PER, paPage * PA_PER + PA_PER))}${paPagerHtml(pages)}`;
+      grid.innerHTML = `${tabs}${selHtml}${list.length ? paGridHtml(list.slice(paPage * PA_PER, paPage * PA_PER + PA_PER)) : '<div class="backup-empty">전체에 보이는 글이 없어요. 위에서 카테고리를 골라 보세요.</div>'}${paPagerHtml(pages)}`;
       if (sel) {
         const imgs = paImgs(sel);
         grid.querySelectorAll('.pa-car img').forEach((im, n) => { const image = imgs[n]; if (!image) return; ptApplyImageRatio(im.parentElement, im, image); if (getBackupImageRatio(image) !== 'original') applyBackupImageCrop(im, image); });
@@ -9844,6 +10020,7 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
       ptTicketInit();
       ptPhotoPrefsInit();
       paInit();
+      ptSourceInit();
       ptMusicPrefsInit();
       ptCloudInit();
     }
@@ -10482,6 +10659,7 @@ function applyBackupTemplate(template) {
       document.getElementById('backupTitle').value = '';
       document.getElementById('backupDescription').value = '';
       document.getElementById('backupTags').value = '';
+      ptPromptExtraSet(null);
       document.getElementById('backupImages').value = '';
       document.getElementById('backupSaveEntry').textContent = 'SAVE POST';
       document.getElementById('backupComposeHeading').textContent = 'NEW POST / EDIT';
@@ -10519,6 +10697,7 @@ function applyBackupTemplate(template) {
         versions,
         activeVersionId: backupActiveVersionId,
         cover: ptCoverForSave(),
+        ...ptPromptExtraGet(),
         pinned: !!existing?.pinned,
         pinnedAt: existing?.pinnedAt,
         createdAt: existing?.createdAt || now,
@@ -10540,7 +10719,7 @@ function applyBackupTemplate(template) {
       resetBackupDraft();
       showBackupView('gallery');
       renderBackupEntries();
-      setStatus('프롬프트 백업을 저장했습니다.');
+      setStatus(record.hideAll ? `프롬프트 백업을 저장했습니다. ‘${record.category}’ 카테고리에서만 보여요.` : '프롬프트 백업을 저장했습니다.');
     }
 
     function editBackupEntry(id) {
@@ -10555,6 +10734,7 @@ function applyBackupTemplate(template) {
       document.getElementById('backupTitle').value = entry.title || '';
       document.getElementById('backupDescription').value = entry.description || '';
       document.getElementById('backupTags').value = (entry.tags || []).join(', ');
+      ptPromptExtraSet(entry);
       document.getElementById('backupImages').value = '';
       backupDraftImages = (entry.images || []).map(image => ({ name: image.name, blob: image.blob, dataUrl: image.dataUrl, crop: getBackupImageCrop(image), ratio: getBackupImageRatio(image) }));
       backupInitDraftVersions(entry);
@@ -10597,19 +10777,21 @@ function applyBackupTemplate(template) {
       const search = document.getElementById('backupSearch').value.trim().toLowerCase();
       const category = document.getElementById('backupCategoryFilter').value;
       const filterMode = activeBackupBoardFilter || 'all';
+      const ptPromptCmp = ptSortCompare('prompt');
       return backupEntriesData.filter(entry => {
         if (['photo','pair','pair-photo','pair-log','pair-image-log','backup-board'].includes(entry.kind)) return false;
         if (category && entry.category !== category) return false;
+        if (!category && entry.hideAll) return false;
         if (filterMode !== 'all' && getEntryBoard(entry) !== filterMode) return false;
         if (!search) return true;
         const searchable = [
-          entry.title, entry.description, entry.category, ...(entry.tags || []),
+          entry.title, entry.description, entry.category, ptSourcesText(entry), ...(entry.tags || []),
           ...(entry.prompts || []).flatMap(prompt => [prompt.label, prompt.text]),
           ...(Array.isArray(entry.versions) ? entry.versions : []).flatMap(version => [version.name, ...(version.prompts || []).flatMap(prompt => [prompt.label, prompt.text])])
         ].join(' ').toLowerCase();
         return searchable.includes(search);
       }).sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned)
-        || (a.pinned && b.pinned ? String(a.pinnedAt || a.createdAt || '').localeCompare(String(b.pinnedAt || b.createdAt || '')) : String(b.updatedAt || '').localeCompare(String(a.updatedAt || ''))));
+        || (a.pinned && b.pinned ? String(a.pinnedAt || a.createdAt || '').localeCompare(String(b.pinnedAt || b.createdAt || '')) : ptPromptCmp(a, b)));
     }
 
     function syncBackupDesignMode(view) {
@@ -10845,6 +11027,7 @@ function backupGetEntryVersions(entry) {
       document.getElementById('backupDetailDescription').textContent = entry.description || '';
       document.getElementById('backupDetailDescription').classList.toggle('hidden', !entry.description);
 
+      ptPromptDetailExtra(entry);
       const tagWrap = document.getElementById('backupDetailTags');
       tagWrap.replaceChildren();
       (entry.tags || []).forEach(tag => {
@@ -11524,7 +11707,7 @@ function backupGetEntryVersions(entry) {
       const fallback='일반 프롬프트';
       const changed=[];
       for(const entry of backupEntriesData){
-        if(entry.kind!=='photo'&&entry.category===category){entry.category=fallback;entry.updatedAt=new Date().toISOString();changed.push(entry);}
+        if(entry.kind!=='photo'&&entry.category===category){entry.category=fallback;entry.hideAll=false;entry.updatedAt=new Date().toISOString();changed.push(entry);}
       }
       try{
         for(const entry of changed)await backupDBRequest('readwrite','put',entry);
@@ -12925,7 +13108,7 @@ function backupGetEntryVersions(entry) {
       }
       function place(button, menu){
         const rect = button.getBoundingClientRect();
-        const width = Math.min(Math.max(rect.width, 200), window.innerWidth - 16);
+        const width = Math.min(Math.max(rect.width, button.previousElementSibling?.classList.contains('pt-sort') ? 108 : 200), window.innerWidth - 16);
         let left = rect.left;
         if (left + width > window.innerWidth - 8) left = window.innerWidth - 8 - width;
         menu.style.width = width + 'px';
