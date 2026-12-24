@@ -933,6 +933,87 @@ a.pl-pb{text-decoration:none}
 .pt-cat-r:last-child{border-bottom:0}
 .pt-cat-r span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pt-cat-r small{font-size:calc(10.5px * var(--fs,1));color:var(--muted)}
+
+/* ===== v24: 지금 조합 · 모티브 · 자수 · 사진 순서 ===== */
+.pt-app{overflow:clip}
+@supports not (overflow:clip){.pt-app{overflow:visible}}
+.lv{position:sticky;top:0;z-index:30;margin:0 -11px 10px;padding:9px 11px;background:var(--paper);border-bottom:1px solid var(--line)}
+.lv button{all:unset;box-sizing:border-box;cursor:pointer}
+.lv button:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-radius:3px}
+.lv-h{display:flex;align-items:center;gap:12px;font-size:calc(11px * var(--fs,1));color:var(--muted);line-height:1.5;margin-bottom:4px}
+.lv-h b{font-size:calc(12.5px * var(--fs,1));color:var(--ink);font-weight:600;flex:none}
+.lv-h .lv-sum{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;visibility:hidden}
+.lv-h button{flex:none;color:var(--muted);padding:3px 0;margin:-3px 0}
+.lv-h .c{color:var(--accent-ink);font-weight:600}
+.lv.is-folded .lv-sum{visibility:visible}
+.lv.is-folded .lv-g{display:none}
+.lv.is-folded .lv-h{margin-bottom:0}
+.lv-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px;font-size:calc(11.5px * var(--fs,1));line-height:1.5}
+.lv-g button{display:grid;grid-template-columns:calc(34px * var(--fs,1)) minmax(0,1fr) auto;gap:4px;align-items:center;min-width:0;white-space:nowrap;padding:1.5px 0;color:var(--ink)}
+.lv-g i{font-style:normal;font-size:calc(10.5px * var(--fs,1));color:var(--muted)}
+.lv-g b{overflow:hidden;text-overflow:ellipsis;min-width:0;font-weight:400}
+.lv-g u{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);margin-right:1px}
+.lv-g .no b{color:var(--faint)}
+.lv-g .chg b{color:var(--accent-ink);font-weight:600}
+.lv-g .sel b{color:var(--accent-ink);font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-skip-ink:none;padding-bottom:2px;margin-bottom:-2px}
+#outfitNowList{margin-top:2px;padding-bottom:0}
+.lv .pk-g{display:flex;gap:13px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;font-size:calc(11.5px * var(--fs,1));color:var(--muted);margin-top:8px;padding:8px 0;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.lv .pk-g::-webkit-scrollbar{display:none}
+.lv .pk-g[hidden]{display:none}
+.lv .pk-g button{flex:none;padding:2px 0;margin:-2px 0}
+.lv .pk-g .on{color:var(--ink);font-weight:600}
+.ol-row.wr{display:flex;align-items:center;gap:12px;box-sizing:border-box;line-height:1}
+.ol-row.wr>div{flex:1;min-width:0}
+.ol-row.wr .x{all:unset;cursor:pointer;flex:none;font-size:calc(11.5px * var(--fs,1));color:var(--muted);padding:5px 0}
+.ol-row.wr .pt-sort+.pt-dd{color:var(--ink);font-size:calc(11.5px * var(--fs,1))}
+.ol-row.wr .pt-dd-text{margin:0;font-size:inherit;color:inherit;display:inline}
+.pt-cbtn{display:inline-flex;align-items:center;gap:5px;min-width:0;font-size:calc(12px * var(--fs,1));font-weight:400;color:var(--ink)}
+.pt-cbtn i{flex:none;width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.pt-cbtn i.none{box-shadow:none;border:1px dashed var(--muted);box-sizing:border-box}
+.pt-cbtn::after{content:"";flex:none;width:5px;height:5px;border-right:1.3px solid var(--muted);border-bottom:1.3px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+.pt-cbtn span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ol-row.wr .pt-cbtn{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:inline-flex;align-items:center;gap:5px;font-size:calc(11.5px * var(--fs,1));color:var(--ink);padding:5px 0}
+.ol-row.wr .pt-cbtn span{display:inline;margin:0;font-size:inherit;color:inherit}
+.ol-row.wr .x,.ol-row.wr .pt-cbtn{margin:-6px 0}
+.ol-row.wr button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.ol-rows>.outfit-color-panel{margin:0;border-width:1px 0;border-radius:0}
+.pt-cp-own{grid-column:1/-1;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:5px;align-items:center;padding:5px 4px 3px}
+.pt-cp-own input[type=color]{width:34px;height:calc(26px * var(--fs,1));padding:2px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--field)}
+.pt-cp-own input[type=text]{height:calc(26px * var(--fs,1));min-width:0}
+.pt-cp-own button{height:calc(26px * var(--fs,1))}
+.ol-own{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:9px;height:auto;font-size:calc(12px * var(--fs,1));font-weight:600;color:var(--accent-ink)}
+.em{margin:0 0 10px}
+.em[hidden]{display:none}
+.f3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto;gap:5px;align-items:center;margin-top:5px}
+.f3>b{font-weight:600;font-size:calc(12px * var(--fs,1));padding-left:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.f3>.small{height:calc(26px * var(--fs,1))}
+.f3 .pt-cbtn{height:calc(26px * var(--fs,1));padding:0 7px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--field)}
+.f3 .pt-cbtn span{flex:1;text-align:left}
+.f3 .pt-cbtn:disabled{opacity:.5}
+.emb-rows .f3:first-child{margin-top:0}
+.xadd{all:unset;cursor:pointer;font-size:calc(11px * var(--fs,1));color:var(--muted);margin-top:8px;display:inline-block}
+.xadd[hidden]{display:none}
+.xadd:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.emb-list{margin-top:7px;max-height:260px;overflow-y:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper)}
+.emb-list.hidden{display:none}
+.emg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.emg button,.emg span{all:unset;box-sizing:border-box;cursor:pointer;padding:8px 4px 8px 9px;font-size:calc(12px * var(--fs,1));line-height:1.5;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent);word-break:keep-all}
+.emg span{cursor:default}
+.emg>:nth-child(-n+3){border-top:0}
+.emg button.on{color:var(--accent-ink);font-weight:600}
+.emg button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:3px}
+.backup-image-thumb{cursor:pointer;touch-action:manipulation;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.backup-image-thumb img{-webkit-touch-callout:none;pointer-events:none}
+.backup-image-thumb.pick1{outline:1.5px solid var(--accent);outline-offset:1px}
+.backup-image-thumb:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.backup-image-thumb.fly{position:fixed;z-index:60;box-sizing:border-box;border-color:var(--accent);transform:rotate(-1.5deg) scale(1.04);box-shadow:0 6px 16px rgba(0,0,0,.22);pointer-events:none}
+.ph-hole{box-sizing:border-box;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--soft)}
+.ph-bar[hidden]{display:none}
+.ph-bar .act{display:flex;gap:16px;align-items:center;font-size:calc(12px * var(--fs,1));margin-top:10px;color:var(--ink)}
+.ph-bar .act i{font-style:normal;color:var(--muted);margin-right:auto;font-size:calc(11px * var(--fs,1))}
+.ph-bar .act>button:not(.pt-dd){all:unset;cursor:pointer;padding:5px 0;font-size:calc(12px * var(--fs,1))}
+.ph-bar .act>button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.ph-bar .hint{font-size:calc(11px * var(--fs,1));color:var(--muted);margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -940,7 +1021,7 @@ a.pl-pb{text-decoration:none}
     <header class="pt-header">
       <div class="pt-brand-wrap">
         <button class="pt-brand" type="button" data-route="home" aria-label="P. Toolbox 홈">TOOLBOX</button>
-        <button class="pt-ver" type="button" id="ptVersionBadge" aria-label="버전과 수정 내역 보기">v23</button>
+        <button class="pt-ver" type="button" id="ptVersionBadge" aria-label="버전과 수정 내역 보기">v24</button>
       </div>
       <div class="pt-header-actions">
         <button class="pt-link" type="button" id="ptThemeOpen" data-settings-open="theme">테마</button>
@@ -1185,7 +1266,7 @@ a.pl-pb{text-decoration:none}
         </div>
 
         <div id="outfitListView" class="hidden">
-          <div class="ol-chips" id="outfitListChips" role="group" aria-label="옷 종류"></div>
+          <div class="em" id="outfitEmbAdded" hidden></div>
           <input id="outfitListSearch" type="search" placeholder="이름·설명으로 찾기" aria-label="옷 목록 검색">
           <div class="ol-rows" id="outfitListRows" role="listbox" aria-label="옷 목록"></div>
         </div>
@@ -6114,6 +6195,7 @@ function startPromptToolbox() {
     function ptOutfitColorOf(card){
       const value = card?.dataset.color;
       if (value === undefined || value === '') return null;
+      if (value[0] === '#') return ptNearestColor(value);
       return PT_OUTFIT_COLORS[Number(value)] || null;
     }
     function ptPaintOutfitColorDot(card){
@@ -6174,7 +6256,7 @@ function startPromptToolbox() {
       });
     }
     function ptCloseOutfitColorPanels(except = null){
-      document.querySelectorAll('.outfit-color-panel').forEach(panel => {
+      document.querySelectorAll('.outfit-color-panel:not(.pt-cp)').forEach(panel => {
         if (panel === except) return;
         panel.classList.add('hidden');
         panel.closest('.outfit-card')?.querySelector('.outfit-color-btn')?.setAttribute('aria-expanded', 'false');
@@ -7050,16 +7132,16 @@ function startPromptToolbox() {
     function ptOptionsHtml(id, g, { layer = false } = {}){
       const values = outfitValues(id);
       const opt = (item, index) => `<option value="${index}">${escapeHtml(item[1])}</option>`;
-      if (id !== 'top' && id !== 'bottom') return values.map((item, index) => ptGenderOk(item, g) ? opt(item, index) : '').join('');
+      if (!PT_KIND_RULES[id] && !['top', 'bottom', 'motif'].includes(id)) return values.map((item, index) => ptGenderOk(item, g) ? opt(item, index) : '').join('');
       const groups = new Map();
       values.forEach((item, index) => {
         if (!ptGenderOk(item, g)) return;
-        const key = PT_OUTFIT_GROUPS[item[0]] || '내가 추가한 것';
+        const key = ptKindOf(id, item);
         if (layer && key === PT_ONE_PIECE) return;
         if (!groups.has(key)) groups.set(key, []);
         groups.get(key).push(opt(item, index));
       });
-      return [...groups].map(([key, opts]) => `<optgroup label="${escapeHtml(key)}">${opts.join('')}</optgroup>`).join('');
+      return ptKindList(id, values.filter(item => ptGenderOk(item, g))).filter(key => groups.has(key)).map(key => [key, groups.get(key)]).map(([key, opts]) => `<optgroup label="${escapeHtml(key)}">${opts.join('')}</optgroup>`).join('');
     }
     function ptOutfitDescText(item){
       if (!item) return '';
@@ -7083,21 +7165,22 @@ function startPromptToolbox() {
       return true;
     }
     // 목록 한 줄 (칸별 목록·옷 목록 화면 공용)
-    function ptOutfitListRows(id, { query = '', onPick } = {}){
+    function ptOutfitListRows(id, { query = '', onPick, kind = '', layer = false, selected: picked, tail, panel } = {}){
       const frag = document.createDocumentFragment();
       const values = outfitValues(id);
-      const selected = ptOutfitCard(id)?.querySelector('.outfit-select')?.value ?? '';
+      const selected = picked ?? ptOutfitCard(id)?.querySelector('.outfit-select')?.value ?? '';
       const q = query.trim().toLowerCase();
       let shown = 0;
       const entries = [];
       values.forEach((item, index) => {
         if (!ptGenderOk(item, ptOutfitGender)) return;
+        if (layer && ptIsOnePiece(item)) return;
         const desc = ptOutfitDescText(item);
         if (q && !(`${item[0]} ${item[1]} ${desc}`.toLowerCase().includes(q))) return;
-        entries.push({ item, index, desc, group: (id === 'top' || id === 'bottom') ? (PT_OUTFIT_GROUPS[item[0]] || '내가 추가한 것') : null });
+        entries.push({ item, index, desc, group: ptKindOf(id, item) });
       });
-      const order = [];
-      entries.forEach(entry => { if (!order.includes(entry.group)) order.push(entry.group); });
+      let order = ptKindList(id, entries.map(entry => entry.item)); if (!order.length) order = [null];
+      if (kind && !q) order = order.filter(group => group === kind);
       order.forEach(group => {
         if (group) { const head = document.createElement('div'); head.className = 'ol-group'; head.textContent = group; frag.appendChild(head); }
         entries.filter(entry => entry.group === group).forEach(({ item, index, desc }) => {
@@ -7107,6 +7190,12 @@ function startPromptToolbox() {
           const name = document.createElement('b'); name.textContent = item[1];
           const sub = document.createElement('span'); sub.textContent = desc || item[0];
           row.append(name, sub);
+          if (tail && String(index) === selected) {
+            const wide = document.createElement('div'); wide.className = 'ol-row wr on'; wide.setAttribute('role', 'option'); wide.setAttribute('aria-selected', 'true');
+            const text = document.createElement('div'); text.append(name, sub); wide.append(text, ...tail(item)); frag.appendChild(wide); shown++;
+            const extra = panel?.(); if (extra) frag.appendChild(extra);
+            return;
+          }
           row.addEventListener('click', () => onPick(index, item));
           frag.appendChild(row); shown++;
         });
@@ -7134,7 +7223,7 @@ function startPromptToolbox() {
     function ptStripColorWords(text){ return String(text).toLowerCase().replace(PT_COLOR_WORDS_EN, ' ').replace(/\s{2,}/g, ' ').trim(); }
     function ptOutfitIndex(){
       const exact = new Map(), loose = new Map();
-      outfitCategoryOrder.forEach(id => outfitValues(id).forEach((item, idx) => {
+      outfitCategoryOrder.forEach(id => id !== 'motif' && outfitValues(id).forEach((item, idx) => {
         const key = item[0].toLowerCase();
         if (!exact.has(key)) exact.set(key, { id, idx });
         const stripped = ptStripColorWords(key);
@@ -7157,8 +7246,9 @@ function startPromptToolbox() {
       return best && best.score >= 0.6 ? best : null;
     }
     function ptOutfitRestore(text, { quiet = false } = {}){
-      const tokens = String(text || '').split(',').map(part => part.trim()).filter(Boolean);
-      if (!tokens.length) return { found: 0, total: 0, missing: [] };
+      const allTokens = String(text || '').split(',').map(part => part.trim()).filter(Boolean);
+      const own = ptCombineParse(allTokens), tokens = own.rest;
+      if (!allTokens.length) return { found: 0, total: 0, missing: [] };
       const { exact, loose } = ptOutfitIndex();
       const colors = PT_OUTFIT_COLORS.map((color, index) => [color[0].toLowerCase(), index]).sort((a, b) => b[0].length - a[0].length);
       const oldMatch = t => {
@@ -7213,6 +7303,7 @@ function startPromptToolbox() {
         const emptySelect = card.querySelector('.outfit-select'); emptySelect.value = '';
         ptSetOutfitColor(card, ''); ptClearLayer(card);
       });
+      ptCombineRestore(own);
       const used = new Set();
       results.forEach(hit => {
         const card = ptOutfitCard(hit.id); if (!card || outfitLocked.has(hit.id)) return;
@@ -7232,9 +7323,9 @@ function startPromptToolbox() {
         ptOutfitRange = 'full'; saveStorage('promptToolbox.outfitRange', 'full'); window.ptOutfitModePaint?.(); ptApplyOutfitRange();
       }
       ptRebuildOutfitOptions(); updateOutfitOutput();
-      const found = tokens.length - missing.length;
-      if (!quiet) setStatus(`${tokens.length}개 중 ${found}개를 찾아 세팅했어요.`);
-      return { found, total: tokens.length, missing };
+      const found = allTokens.length - missing.length;
+      if (!quiet) setStatus(`${allTokens.length}개 중 ${found}개를 찾아 세팅했어요.`);
+      return { found, total: allTokens.length, missing };
     }
     function ptOutfitV7Init(){
       // 붙여넣기 줄
@@ -7256,32 +7347,617 @@ function startPromptToolbox() {
       };
       document.getElementById('outfitPasteApply')?.addEventListener('click', apply);
       input?.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); apply(); } });
-      // 뽑기 | 옷 목록
-      const drawView = document.getElementById('outfitDrawView');
-      const listView = document.getElementById('outfitListView');
-      const chips = document.getElementById('outfitListChips');
-      const search = document.getElementById('outfitListSearch');
-      const rows = document.getElementById('outfitListRows');
-      let current = 'top';
-      const renderList = () => {
-        chips.querySelectorAll('button').forEach(chip => chip.classList.toggle('active', chip.dataset.id === current));
-        rows.replaceChildren(ptOutfitListRows(current, { query: search.value, onPick: index => {
-          ptPutOutfit(current, index); updateOutfitOutput(); renderList();
-          setStatus(`${outfitData[current].label}에 넣었어요: ${outfitValues(current)[index][1]}`);
-        } }));
-      };
-      outfitCategoryOrder.forEach(id => {
-        const chip = document.createElement('button'); chip.type = 'button'; chip.className = 'ol-chip'; chip.dataset.id = id; chip.textContent = PT_OUTFIT_SHORT[id] || outfitData[id].label;
-        chip.addEventListener('click', () => { current = id; renderList(); });
-        chips.appendChild(chip);
+      ptCombineInit();
+    }
+
+    // ===== 모티브·자수 재료 (v24) — 영어|한국어|설명 =====
+    const PT_MOTIF_SRC = {
+      '꽃·식물': `red camellia|동백꽃|두툼한 겹꽃잎과 노란 꽃술, 붉은색 포인트
+lily of the valley|은방울꽃|종 모양 작은 꽃이 조르르 달린 장식
+rose garden|장미 정원|겹겹이 말린 꽃잎 주름과 가시 덩굴
+cherry blossom|벚꽃|흩날리는 꽃잎과 옅은 분홍 겹
+wisteria|등나무꽃|아래로 길게 늘어지는 보랏빛 꽃송이
+hydrangea|수국|작은 꽃잎이 뭉친 풍성한 볼륨
+peony|모란|크고 화려한 꽃송이와 풍성한 치맛자락
+sunflower|해바라기|둥글게 퍼지는 꽃잎과 노란색 포인트
+red spider lily|꽃무릇|가늘게 말려 뻗는 붉은 꽃잎
+white lily|백합|나팔처럼 벌어지는 소매와 옷자락
+forget-me-not|물망초|잔잔하게 박힌 파란 꽃
+lavender field|라벤더|가는 줄기와 보랏빛 그러데이션
+wild berries|산딸기|붉은 열매 장식과 잔가지
+ivy and vines|덩굴|몸을 타고 오르는 잎과 줄기 선
+fallen maple leaves|단풍잎|갈라진 잎 모양 밑단과 붉은 가을색
+bamboo grove|대나무|곧은 세로선과 마디 장식`,
+      '동물': `butterfly|나비|날개처럼 펼쳐지는 소매와 무늬
+black cat|검은 고양이|방울 목걸이, 귀와 꼬리를 닮은 실루엣
+white rabbit|흰 토끼|길게 늘어진 리본 귀와 복슬복슬한 장식
+swan|백조|깃털 겹과 매끈하게 흐르는 흰 치맛자락
+fox|여우|풍성한 털 장식과 주황·흰색 배색
+wolf|늑대|거친 털 칼라와 이빨 모양 장식
+deer|사슴|뿔 모양 장신구와 흰 점무늬
+crane|두루미|흰 바탕에 검은 끝단, 붉은 포인트
+raven|까마귀|검은 깃털 망토와 날카로운 옷자락
+peacock|공작|눈 무늬 깃털과 청록 옷자락
+koi fish|비단잉어|비늘 무늬와 지느러미처럼 비치는 천
+snake|뱀|비늘 질감과 몸을 감는 선
+tiger|호랑이|굵은 줄무늬와 강한 배색
+sheep|양|몽글몽글한 털과 동그란 볼륨
+bee|꿀벌|노랑·검정 줄무늬와 벌집 짜임
+dragon|용|비늘 갑옷 조각과 길게 흐르는 옷자락`,
+      '바다·물': `jellyfish|해파리|비치는 천이 겹겹이 늘어지는 밑단
+mermaid|인어|비늘 반짝임과 꼬리처럼 퍼지는 치마
+ocean waves|파도|물결치는 러플과 흰 거품 끝단
+seashell and pearl|조개와 진주|부채꼴 주름과 진주 장식
+deep sea|심해|짙은 남색과 어둠 속 작은 빛
+coral reef|산호|가지처럼 뻗는 장식과 산호색
+raindrops|빗방울|투명 구슬과 흘러내리는 선
+frost and ice|서리와 얼음|결정 모양 장식과 투명한 하늘색`,
+      '하늘·계절': `crescent moon|초승달|휘어진 선과 은빛 장식
+starry night|별밤|남색 바탕에 흩어진 별 장식
+sun|태양|사방으로 뻗는 금빛 선
+eclipse|일식|검은 원을 두른 얇은 금테
+constellation|별자리|점과 가는 선을 이은 무늬
+clouds|구름|부풀린 소매와 뭉게뭉게한 겹
+aurora|오로라|빛에 따라 변하는 비치는 천
+snowflake|눈송이|육각 결정 무늬와 흰 털
+sunset|노을|주황에서 보라로 물드는 천
+thunderstorm|천둥|날카롭게 꺾이는 선과 짙은 회색`,
+      '물건·디저트': `playing cards|트럼프 카드|하트·스페이드 무늬와 반반 배색
+chess|체스|흑백 격자와 왕관 장식
+clockwork|시계태엽|톱니바퀴와 회중시계 장식
+antique book|고서|가죽 표지 질감과 금박 테두리
+stained glass|스테인드글라스|검은 테두리로 나뉜 색유리 무늬
+porcelain|청화백자|흰 바탕에 파란 그림 무늬
+music box|오르골|태엽과 발레리나 치마
+marionette|마리오네트|관절 이음선과 늘어진 실
+perfume bottle|향수병|유리 세공 장식과 병 모양 실루엣
+strawberry cake|딸기 케이크|크림 같은 러플과 딸기 장식
+macaron|마카롱|파스텔 배색과 동그란 단추
+candy and ribbon|사탕과 리본|줄무늬와 포장지 같은 매듭
+black tea|홍차|갈색 톤과 찻잔 레이스
+gemstone|보석|각진 커팅 장식과 깊은 색`,
+      '이야기·인물': `fallen angel|타락 천사|찢긴 깃털과 부러진 고리
+guardian angel|수호천사|흰 날개와 얇은 고리 장식
+vampire|뱀파이어|높은 칼라와 붉은 안감
+witch|마녀|뾰족한 선과 달·약병 장식
+knight|기사|갑옷 조각과 문장 새긴 망토
+pirate|해적|풀어 헤친 셔츠와 금장 코트
+circus|서커스|세로 줄무늬와 다이아몬드 무늬
+ballerina|발레리나|겹겹의 튈과 발목 리본
+astronaut|우주비행사|패널 이음선과 은색 소재
+nine-tailed fox|구미호|아홉 갈래 옷자락과 여우 털
+grim reaper|저승사자|검은 도포와 길게 내린 끈
+detective|탐정|체크 코트와 회중시계`
+    };
+    const PT_EMB_SRC = {
+      '꽃·식물': `camellia|동백꽃
+lily of the valley|은방울꽃
+rose|장미
+thorny rose vine|가시 장미 덩굴
+cherry blossom|벚꽃
+plum blossom branch|매화 가지
+peony|모란
+wisteria|등나무꽃
+hydrangea|수국
+daisy|데이지
+wildflower|들꽃
+lavender sprig|라벤더
+spider lily|꽃무릇
+lotus|연꽃
+ivy vine|아이비 덩굴
+fern leaf|고사리 잎
+wheat ear|밀 이삭
+strawberry|딸기
+cherry|체리`,
+      '동물': `butterfly|나비
+swallow|제비
+crane|두루미
+koi fish|비단잉어
+dragon|용
+tiger|호랑이
+snake|뱀
+cat|고양이
+rabbit|토끼
+fox|여우
+deer|사슴
+goldfish|금붕어
+bee|꿀벌
+peacock feather|공작 깃털
+phoenix|봉황`,
+      '하늘·바다': `crescent moon|초승달
+star|별
+constellation|별자리
+sun|태양
+cloud|구름
+snowflake|눈송이
+wave|파도
+seashell|조개
+jellyfish|해파리
+lightning|번개
+flame|불꽃`,
+      '문양·글자': `initial monogram|이니셜
+family crest|가문 문장
+crown|왕관
+heart|하트
+cross|십자가
+key|열쇠
+anchor|닻
+sword|검
+eye|눈
+geometric|기하학 무늬
+paisley|페이즐리
+arabesque scroll|아라베스크 덩굴무늬
+baroque scroll|바로크 소용돌이
+dancheong|단청 무늬
+auspicious cloud|상서로운 구름무늬
+Greek key|그리스 꺾은선 무늬
+small dots|잔점
+ribbon|리본`
+    };
+
+    // ===== v24: 모티브 · 자수 · 지금 조합 =====
+    const PT_KIND_RULES = {
+      style: [['가져온 세트', /^세트 ·/], ['남캐 스타일', /남성|남자|남친|댄디|젠틀맨|아이비리그|스케이터|로커 레더|신사|장교풍|왕자풍|집사풍|소프트보이|시티보이|아메카지|일본 워크웨어/], ['전통·동양풍', /한복|기모노|전통|오리엔탈|중국풍/],
+        ['판타지·코스튬', /로리타|판타지|빅토리안|바로크|스팀펑크|브라이덜|비주얼계|데코라|밀리터리 테일러링|아방가르드/], ['로맨틱·걸리시', /코케트|발레코어|소프트 걸|프렌치|로맨틱|코티지|모리걸|클린 ?걸|포근한|보송보송/],
+        ['스트리트·스포티', /스트리트|스포티|블록코어|고프코어|펑크|그런지|인디 슬리즈|테크웨어|다운타운|애슬레저|테니스|시티 걸|밀리터리 유틸/], ['빈티지·레트로', /빈티지|년대|Y2K|웨스턴|보헤미안/],
+        ['포멀·클래식', /엘레강스|럭셔리|포멀|올드머니|오피스|아카데미아|프레피|테일러링|몹 와이프/], ['데일리·미니멀', /./]],
+      outerwear: [['가디건·니트', /가디건|카디건/], ['가죽·스웨이드', /가죽|레더|바이커|라이더|스웨이드|시어링/], ['코트', /(트렌치|롱 울|브레스트|케이프|퍼|더플|피|체스터필드|맥|발마칸|싱글|카|버|레인) ?코트/],
+        ['점퍼·패딩·아웃도어', /패딩|퀼팅|플리스|바람막이|아노락|파카|봄버|항공|바시티|트랙|코치|해링턴|집업|블루종|테디/], ['데님·워크', /데님|워크|초어|필드|트러커|셔켓|코듀로이|덱/], ['재킷·블레이저', /재킷|블레이저|스포츠 코트|연미복|하오리/], ['숄·베스트·그 밖', /./]],
+      fabric: [['무늬', /체크|하운즈|스트라이프|도트|프린트|아가일|달마시안|깅엄 울/], ['레이스·비치는 천', /레이스|오간자|쉬폰|시폰|튤|조젯|시스루|메시/], ['니트·포근한 천', /니트|캐시미어|모헤어|크로셰|플리스|플란넬|퍼 트리밍|울|트위드/], ['가죽·광택', /가죽|레더|스웨이드|비닐|에나멜|메탈릭|시퀸|오로라|새틴|실크|벨벳|자카드|브로케이드/], ['면·데님·그 밖', /./]],
+      palette: [['파스텔', /파스텔|라벤더|민트|베이비|파우더|버터 옐로|아이스|아이시/], ['무채색', /모노|올블랙|올화이트|차콜|흑백|블랙·아이보리|블랙·화이트|헤더 그레이/], ['베이지·브라운', /브라운|카멜|베이지|러스트|어스|오트밀|크림|샴페인|올리브|토프/], ['또렷한 색', /./]],
+      detail: [['목선·칼라', /칼라|넥|라펠|단추 하나/], ['소매', /소매|커프스/], ['자수·장식', /자수|아플리케|비즈|크리스털|진주|프린지|깃털|단추|체인|버클|라펠 핀|포켓치프|메탈 아일렛/], ['리본·레이스·프릴', /리본|레이스 (?!업)|프릴|러플|스캘럽|아일렛/], ['허리·실루엣', /허리|셔링|드레이|주름|플리츠|핀턱|트임|슬릿|컷아웃|밑단|코르셋|레이싱|스모킹/], ['마감·입는 법', /./]],
+      headwear: [['헤어 장식', /헤어|머리|핀|티아라|크라운|헤드피스 *$|플로럴 헤드피스|헤드 체인|밴드|페시네이터/], ['베일·스카프·두건', /베일|스카프|반다나|두건|후드|바라클라바|보닛/], ['비니·베레', /비니|베레|워치캡/], ['모자·캡', /모자|캡|햇|페도라|정모|갓|스냅백/], ['그 밖', /./]],
+      accessory: [['가방·신발 장식', /가방|핸드백|크로스백|슈즈|폰|파우치|클러치/], ['귀걸이', /귀걸이|이어 ?커프/], ['목걸이·초커', /목걸이|초커|펜던트$|군번줄/], ['스카프·타이', /스카프|목도리|머플러|넥타이|타이 바|나비넥타이|목에 두른/], ['안경', /안경|선글라스/], ['장갑', /장갑/], ['벨트·멜빵', /벨트|멜빵|허리|지갑 체인/], ['팔찌·반지·시계', /팔찌|반지|링|시계|워치|시그넷|손목/], ['발목 장식', /발찌|앵클/], ['브로치·그 밖', /./]],
+      legwear: [['타이츠·스타킹', /타이츠|스타킹|레깅스/], ['긴 양말', /니삭스|오버니|부츠 양말/], ['짧은 양말', /삭스|양말/], ['맨다리·워머', /./]],
+      footwear: [['양말과 함께', /매치한|크루 삭스|신은 샌들|와 양말/], ['부츠', /부츠/], ['운동화', /스니커즈|트레이너|하이탑|로우탑|러닝화|슬립온|스케이트화|농구화|등산화/], ['로퍼·구두', /로퍼|옥스퍼드|더비|브로그|몽크|보트|크리퍼/], ['샌들·슬리퍼', /샌들|뮬|슬라이드|클로그|게타|슬리퍼/], ['메리제인·플랫', /메리제인|플랫/], ['힐', /힐|펌프스/], ['전통·그 밖', /./]],
+      bag: [['백팩·메신저·크로스', /백팩|메신저|슬링|더플|짐색|운동|노트북|서류|포트폴리오|사첼|벨트백|크로스/], ['토트·에코백', /토트|에코백|라탄/], ['미니·클러치', /미니|클러치|파우치|하트|백참/], ['숄더·핸드백', /./]]
+    };
+    const PT_KIND_CUSTOM = '내가 추가한 것';
+    function ptIsCustomItem(id, item){ return Array.isArray(outfitCustomTags[id]) && outfitCustomTags[id].includes(item); }
+    function ptKindOf(id, item){
+      if (ptIsCustomItem(id, item)) return PT_KIND_CUSTOM;
+      if (PT_OUTFIT_GROUPS[item[0]] && (id === 'top' || id === 'bottom' || id === 'motif')) return PT_OUTFIT_GROUPS[item[0]];
+      if (id === 'top' || id === 'bottom' || id === 'motif') return PT_KIND_CUSTOM;
+      const rules = PT_KIND_RULES[id];
+      return rules ? (rules.find(([, rx]) => rx.test(item[1]))?.[0] || '그 밖') : null;
+    }
+    function ptKindList(id, entries){
+      const seen = []; entries.forEach(item => { const kind = ptKindOf(id, item); if (kind && !seen.includes(kind)) seen.push(kind); });
+      const order = (PT_KIND_RULES[id] || []).map(([name]) => name);
+      const rank = name => name === PT_KIND_CUSTOM ? 999 : (order.includes(name) ? order.indexOf(name) : 500 + seen.indexOf(name));
+      return seen.slice().sort((a, b) => rank(a) - rank(b));
+    }
+
+    const ptPairs = src => Object.entries(src).map(([kind, text]) => [kind, text.split('\n').map(line => line.split('|'))]);
+    // 모티브: 다른 칸처럼 뽑고 고르는 칸 하나로 넣음
+    (function ptMotifData(){
+      const values = [];
+      ptPairs(PT_MOTIF_SRC).forEach(([kind, rows]) => rows.forEach(([en, ko, desc]) => { values.push([en, ko]); PT_OUTFIT_GROUPS[en] = kind; PT_OUTFIT_DESC[en] = [ko, desc]; }));
+      const rebuilt = {};
+      Object.keys(outfitData).forEach(id => { rebuilt[id] = outfitData[id]; if (id === 'style') rebuilt.motif = { label: '모티브', en: 'MOTIF', values }; });
+      Object.keys(outfitData).forEach(id => delete outfitData[id]);
+      Object.assign(outfitData, rebuilt);
+      PT_OUTFIT_COLORLESS.add('motif'); PT_OUTFIT_SHORT.motif = '모티브';
+    })();
+    const PT_MOTIF_HOW = {
+      whole: ['옷 전체에 녹이기', en => `${en}-inspired outfit`, ko => `${ko} 모티브`],
+      print: ['무늬로', en => `${en} print`, ko => `${ko} 무늬`],
+      deco: ['장식으로', en => `${en}-themed ornaments`, ko => `${ko} 장식`]
+    };
+    let ptMotifHow = 'whole';
+    function ptMotifOut(item){ const how = PT_MOTIF_HOW[ptMotifHow]; return [how[1](item[0]), how[2](item[1])]; }
+    function ptMotifHowSelect(){
+      const select = document.createElement('select'); select.className = 'motif-how'; select.setAttribute('aria-label', '모티브 넣는 방식');
+      Object.entries(PT_MOTIF_HOW).forEach(([value, [label]]) => select.add(new Option(label, value)));
+      select.value = ptMotifHow;
+      select.addEventListener('change', () => { ptMotifHow = select.value; updateOutfitOutput(); });
+      return select;
+    }
+
+    // 자수: 무늬·위치·실 색을 여러 줄
+    const PT_EMB_LIST = ptPairs(PT_EMB_SRC);
+    const PT_EMB_ALL = PT_EMB_LIST.flatMap(([, rows]) => rows);
+    const PT_EMB_PLACES = [
+      ['on the chest', '가슴'], ['across the front', '앞판 전체'], ['across the back', '등'], ['on the collar', '칼라'], ['on the shoulders', '어깨'], ['along the sleeves', '소매 전체'], ['on the cuffs', '소매 끝'],
+      ['along the front opening', '앞여밈'], ['around the waist', '허리'], ['on the pocket', '주머니'], ['along the hem', '밑단'], ['along the skirt hem', '치맛단'], ['down the side of the pants', '바지 옆선'],
+      ['on the hat', '모자'], ['on the gloves', '장갑'], ['on the shoes', '신발'], ['on the bag', '가방'], ['all over the outfit', '옷 전체']
+    ];
+    const PT_EMB_LOWER = new Set(['along the skirt hem', 'down the side of the pants', 'on the shoes']);
+    const PT_EMB_THREADS = [['gold thread', '금사', '#c9a227'], ['silver thread', '은사', '#b9bcc2'], ['iridescent thread', '오로라사', '#c3b4e6']];
+    const PT_EMB_MAX = 5;
+    let ptEmb = [], ptEmbOn = true, ptEmbLock = false, ptEmbBlank = false;
+    function ptNearestColor(hex){
+      const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+      const [r, g, b] = rgb(hex); let best = null;
+      PT_OUTFIT_COLORS.forEach(color => {
+        const [x, y, z] = rgb(color[2]); const m = (r + x) / 2;
+        const d = (2 + m / 256) * (r - x) ** 2 + 4 * (g - y) ** 2 + (2 + (255 - m) / 256) * (b - z) ** 2;
+        if (!best || d < best[0]) best = [d, color];
       });
-      search?.addEventListener('input', renderList);
+      return [best[1][0], best[1][1], hex];
+    }
+    function ptColorInfo(value){
+      const v = value === undefined || value === null ? '' : String(value);
+      if (v === '') return null;
+      if (v[0] === '#') return ptNearestColor(v);
+      if (v[0] === 't') return PT_EMB_THREADS[Number(v.slice(1))] || null;
+      return PT_OUTFIT_COLORS[Number(v)] || null;
+    }
+    function ptEmbTags(row){
+      if (!row.en) return null;
+      const color = ptColorInfo(row.color), place = PT_EMB_PLACES.find(p => p[0] === row.place);
+      return [`${color ? color[0] + ' ' : ''}${row.en} embroidery${place ? ' ' + place[0] : ''}`, `${place ? place[1] + ' ' : ''}${color ? color[1] + ' ' : ''}${row.ko} 자수`];
+    }
+    function ptEmbRows(){ return ptEmbOn ? ptEmb.filter(row => row.en && !(ptOutfitRange === 'half' && PT_EMB_LOWER.has(row.place))) : []; }
+    function ptEmbOutput(english, korean){ ptEmbRows().forEach(row => { const tags = ptEmbTags(row); english.push(tags[0]); korean.push(tags[1]); }); }
+    function ptEmbRandomRow(){
+      const motif = ptOutfitSelected('motif');
+      const same = motif && PT_EMB_ALL.filter(row => row[0].toLowerCase() === motif[0].toLowerCase() || row[1] === motif[1]);
+      const kind = motif && PT_EMB_LIST.find(([name]) => name === PT_OUTFIT_GROUPS[motif[0]]);
+      const pool = same?.length ? same : (kind ? kind[1] : PT_EMB_ALL);
+      const pick = list => list[Math.floor(Math.random() * list.length)];
+      const [en, ko] = pick(pool);
+      const bottom = ptOutfitSelected('bottom'), top = ptOutfitSelected('top');
+      const skirt = /skirt|dress|gown/i.test(`${bottom?.[0] || ''} ${ptTopIsOnePiece() ? top?.[0] || '' : ''}`);
+      const has = { 'on the hat': 'headwear', 'on the shoes': 'footwear', 'on the bag': 'bag' };
+      const places = PT_EMB_PLACES.filter(([p]) => p === 'along the skirt hem' ? skirt : p === 'down the side of the pants' ? !!bottom && !skirt && !ptTopIsOnePiece() : has[p] ? !!ptOutfitSelected(has[p]) && !/^no /i.test(ptOutfitSelected(has[p])[0]) : !['on the gloves', 'on the pocket', 'all over the outfit'].includes(p))
+        .filter(([p]) => !(ptOutfitRange === 'half' && PT_EMB_LOWER.has(p)));
+      const palette = ptPaletteColors().map(ptColorIndex).filter(i => i >= 0).map(String);
+      return { en, ko, place: pick(places)[0], color: Math.random() < .5 || !palette.length ? 't' + Math.floor(Math.random() * 2) : pick(palette) };
+    }
+
+    // 색 고르기 판: 이름 있는 색 + 직접 고르기(팔레트·헥스코드)
+    function ptColorPanel({ value = '', thread = false, onPick }){
+      const panel = document.createElement('div'); panel.className = 'outfit-color-panel pt-cp';
+      const add = (v, label, swatch, kind = '') => {
+        const row = document.createElement('button'); row.type = 'button'; row.className = 'outfit-color-row' + (String(value) === v ? ' on' : '');
+        const dot = document.createElement('span'); dot.className = 'outfit-color-dot' + (kind ? ' ' + kind : ''); if (swatch) dot.style.background = swatch;
+        const text = document.createElement('span'); text.textContent = label;
+        row.append(dot, text); row.addEventListener('click', () => onPick(v)); panel.appendChild(row);
+      };
+      add('', '색 없음', '', 'none');
+      if (thread) PT_EMB_THREADS.forEach((color, i) => add('t' + i, color[1], color[2]));
+      PT_OUTFIT_COLORS.forEach((color, i) => { if (!(thread && (color[0] === 'gold' || color[0] === 'silver'))) add(String(i), color[1], color[2]); });
+      const own = document.createElement('div'); own.className = 'pt-cp-own';
+      const start = ptColorInfo(value)?.[2] || '#c9a227';
+      own.innerHTML = '<input type="color" aria-label="팔레트에서 색 고르기"><input type="text" maxlength="7" spellcheck="false" autocapitalize="off" placeholder="#c9a227" aria-label="헥스코드"><button type="button" class="small">이 색으로</button>';
+      const [picker, hex, apply] = own.children; picker.value = start; hex.value = start;
+      picker.addEventListener('input', () => { hex.value = picker.value; });
+      const norm = text => { let t = text.trim().toLowerCase().replace(/^#?/, '#'); if (/^#[0-9a-f]{3}$/.test(t)) t = '#' + [...t.slice(1)].map(c => c + c).join(''); return /^#[0-9a-f]{6}$/.test(t) ? t : null; };
+      hex.addEventListener('input', () => { const ok = norm(hex.value); if (ok) picker.value = ok; });
+      const go = () => { const ok = norm(hex.value); if (!ok) { setStatus('헥스코드는 #c9a227처럼 여섯 자리로 적어 주세요.'); hex.focus(); return; } onPick(ok); };
+      hex.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); go(); } });
+      apply.addEventListener('click', go);
+      panel.appendChild(own);
+      return panel;
+    }
+    function ptColorButton(value, label, open, onToggle){
+      const info = ptColorInfo(value);
+      const button = document.createElement('button'); button.type = 'button'; button.className = 'pt-cbtn'; button.setAttribute('aria-expanded', String(open)); button.setAttribute('aria-label', label);
+      const dot = document.createElement('i'); if (info) dot.style.background = info[2]; else dot.className = 'none';
+      const text = document.createElement('span'); text.textContent = info ? info[1] : label;
+      button.append(dot, text); button.addEventListener('click', onToggle);
+      return button;
+    }
+    function ptMakeButton(text, cls, onClick){ const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = text; b.addEventListener('click', onClick); return b; }
+    function ptEmbPlaceSelect(row, index){
+      const select = document.createElement('select'); select.setAttribute('aria-label', `자수 ${index + 1} 위치`);
+      select.add(new Option('위치', '')); PT_EMB_PLACES.forEach(([en, ko]) => select.add(new Option(ko, en)));
+      select.value = row.place || '';
+      select.addEventListener('change', () => { row.place = select.value; ptEmbChanged(); });
+      return select;
+    }
+    function ptEmbChanged(){ updateOutfitOutput(); ptEmbCardRender(); if (ptOl.id === 'emb') ptOlRender(); }
+    function ptEmbAdd(en, ko){
+      const at = ptEmb.findIndex(row => row.en.toLowerCase() === en.toLowerCase());
+      if (at >= 0) { ptEmb.splice(at, 1); setStatus(`자수에서 뺐어요: ${ko}`); }
+      else if (ptEmb.length >= PT_EMB_MAX) { setStatus(`자수는 ${PT_EMB_MAX}개까지 넣을 수 있어요.`); return; }
+      else { ptEmb.push({ en, ko, place: '', color: '' }); ptEmbOn = true; setStatus(`자수에 넣었어요: ${ko}`); }
+      ptEmbOpen = null; ptEmbChanged();
+    }
+    // 한글만 적으면 영어 태그에도 한글이 들어가므로 알려 줌. '영어 | 한국어'로도 적을 수 있음
+    function ptOwnText(text){ const [en, ko] = text.split('|').map(part => part.trim().replace(/,/g, ' ').replace(/\s+/g, ' ')); return en ? [en, ko || en] : null; }
+    const ptOwnNote = en => /[가-힣]/.test(en) ? ' 영어 태그에도 한글 그대로 나와요. ‘moon rabbit | 달토끼’처럼 영어를 앞에 적으면 태그는 영어로 나와요.' : '';
+    function ptEmbGrid(query = '', kind = ''){
+      const frag = document.createDocumentFragment(); const q = query.trim().toLowerCase(); let shown = 0;
+      PT_EMB_LIST.forEach(([name, rows]) => {
+        if (!q && kind && kind !== name) return;
+        const hits = rows.filter(([en, ko]) => !q || `${en} ${ko}`.toLowerCase().includes(q)); if (!hits.length) return;
+        shown += hits.length;
+        const head = document.createElement('div'); head.className = 'ol-group'; head.textContent = name;
+        const grid = document.createElement('div'); grid.className = 'emg';
+        hits.forEach(([en, ko]) => { const on = ptEmb.some(row => row.en === en); const b = ptMakeButton(ko, on ? 'on' : '', () => ptEmbAdd(en, ko)); b.setAttribute('aria-pressed', String(on)); grid.appendChild(b); });
+        for (let i = hits.length; i % 3; i++) grid.appendChild(document.createElement('span'));
+        frag.append(head, grid);
+      });
+      if (!shown) { const empty = document.createElement('div'); empty.className = 'ol-empty'; empty.textContent = '맞는 무늬가 없어요.'; frag.appendChild(empty); }
+      return frag;
+    }
+    let ptEmbOpen = null;
+    function ptEmbSetColor(row, value){ row.color = value; ptEmbOpen = null; ptEmbChanged(); }
+
+    // 뽑기 화면의 자수 칸
+    let ptEmbListOpen = false;
+    function ptEmbCardMake(){
+      const card = document.createElement('article'); card.className = 'outfit-card emb-card'; card.id = 'outfitEmbCard';
+      card.innerHTML = '<div class="outfit-card-top"><input type="checkbox" class="outfit-enabled" id="outfit-enable-emb" checked aria-label="자수 포함"><label for="outfit-enable-emb">자수 <span class="en-label">EMBROIDERY</span></label><button type="button" class="small outfit-list-btn" aria-expanded="false" aria-label="자수 목록 보기">목록</button><button type="button" class="small icon-button outfit-lock" title="일괄 랜덤에서 제외" aria-label="자수 잠금">🔓</button></div><div class="emb-rows"></div><button type="button" class="xadd">+ 자수 더하기</button><div class="emb-list hidden"></div>';
+      card.querySelector('.outfit-enabled').addEventListener('change', event => { ptEmbOn = event.target.checked; ptEmbChanged(); });
+      card.querySelector('.outfit-list-btn').addEventListener('click', () => { ptEmbListOpen = !ptEmbListOpen; ptEmbCardRender(); });
+      card.querySelector('.outfit-lock').addEventListener('click', () => { ptEmbLock = !ptEmbLock; ptEmbCardRender(); setStatus(`자수: ${ptEmbLock ? '잠금' : '잠금 해제'}`); });
+      card.querySelector('.xadd').addEventListener('click', () => { ptEmbBlank = true; ptEmbCardRender(); });
+      ptOutfitCard('detail').after(card);
+      const how = ptMotifHowSelect(); how.id = 'outfitMotifHow';
+      ptOutfitCard('motif').querySelector('.outfit-reroll').before(how);
+    }
+    function ptEmbCardRender(){
+      const card = document.getElementById('outfitEmbCard'); if (!card) return;
+      card.classList.toggle('disabled', !ptEmbOn); card.querySelector('.outfit-enabled').checked = ptEmbOn;
+      const lock = card.querySelector('.outfit-lock'); lock.textContent = ptEmbLock ? '🔒' : '🔓'; lock.classList.toggle('locked', ptEmbLock);
+      const listBtn = card.querySelector('.outfit-list-btn'), list = card.querySelector('.emb-list');
+      listBtn.setAttribute('aria-expanded', String(ptEmbListOpen)); list.classList.toggle('hidden', !ptEmbListOpen);
+      if (ptEmbListOpen) { const top = list.scrollTop; list.replaceChildren(ptEmbGrid()); list.scrollTop = top; }
+      const rows = ptEmb.slice(); if (!rows.length || (ptEmbBlank && rows.length < PT_EMB_MAX)) rows.push({ en: '', ko: '', place: '', color: '', blank: true });
+      card.querySelector('.xadd').hidden = rows[rows.length - 1].blank || rows.length >= PT_EMB_MAX;
+      const host = card.querySelector('.emb-rows'); host.replaceChildren();
+      rows.forEach((row, index) => {
+        const line = document.createElement('div'); line.className = 'f3';
+        const pattern = document.createElement('select'); pattern.setAttribute('aria-label', `자수 ${index + 1} 무늬`);
+        pattern.add(new Option('무늬', ''));
+        PT_EMB_LIST.forEach(([name, items]) => { const group = document.createElement('optgroup'); group.label = name; items.forEach(([en, ko]) => group.appendChild(new Option(ko, en))); pattern.appendChild(group); });
+        if (row.en && !PT_EMB_ALL.some(item => item[0] === row.en)) pattern.add(new Option(row.ko, row.en));
+        pattern.value = row.en;
+        pattern.addEventListener('change', () => {
+          const item = PT_EMB_ALL.find(entry => entry[0] === pattern.value);
+          if (row.blank) { if (item) { ptEmb.push({ en: item[0], ko: item[1], place: '', color: '' }); ptEmbBlank = false; } }
+          else if (!pattern.value) ptEmb.splice(index, 1);
+          else if (item) { row.en = item[0]; row.ko = item[1]; }
+          ptEmbChanged();
+        });
+        const place = ptEmbPlaceSelect(row, index), key = 'card' + index;
+        const color = ptColorButton(row.color, '실 색', ptEmbOpen === key, () => { ptEmbOpen = ptEmbOpen === key ? null : key; ptEmbCardRender(); });
+        if (row.blank) { place.disabled = true; color.disabled = true; }
+        const end = index === 0
+          ? ptMakeButton('랜덤', 'small', () => { const next = ptEmbRandomRow(); if (ptEmb.length) ptEmb[0] = next; else ptEmb.push(next); ptEmb = ptEmb.filter((r, i) => i === 0 || r.en !== next.en); ptEmbOn = true; ptEmbChanged(); setStatus('자수: 개별 랜덤 완료'); })
+          : ptMakeButton('빼기', 'small', () => { if (row.blank) ptEmbBlank = false; else ptEmb.splice(index, 1); ptEmbOpen = null; ptEmbChanged(); });
+        line.append(pattern, place, color, end); host.appendChild(line);
+        if (ptEmbOpen === key && !row.blank) host.appendChild(ptColorPanel({ value: row.color, thread: true, onPick: v => ptEmbSetColor(row, v) }));
+      });
+    }
+
+    // ----- 지금 조합 표 -----
+    const PT_NOW = [['style', '스타일'], ['motif', '모티브'], ['top', '상의'], ['layer', '겹침'], ['bottom', '하의'], ['outerwear', '겉옷'], ['fabric', '소재'], ['palette', '색상'], ['detail', '디테일'], ['emb', '자수'], ['headwear', '모자'], ['accessory', '장식'], ['legwear', '양말'], ['footwear', '신발'], ['bag', '가방'], ['framing', '구도']];
+    let ptNowFold = loadStorage('promptToolbox.outfitNowFold', '0') === '1';
+    let ptNowLast = null, ptNowChanged = '';
+    function ptNowValue(id){
+      if (id === 'emb') { const rows = ptEmbRows(); if (!rows.length) return null; const place = PT_EMB_PLACES.find(p => p[0] === rows[0].place)?.[1]; return { text: `${rows.length === 1 && place ? place + ' ' : ''}${rows[0].ko}${rows.length > 1 ? ` 외 ${rows.length - 1}` : ''}`, color: ptColorInfo(rows[0].color)?.[2] }; }
+      const card = ptOutfitCard(id === 'layer' ? 'top' : id);
+      if (!card || !card.querySelector('.outfit-enabled').checked) return null;
+      const item = ptOutfitSelected(id === 'layer' ? 'top' : id);
+      if (!item) return null;
+      if (id === 'layer') { const layer = ptLayerItem(card); return layer ? { text: layer[1], color: ptOutfitColorOf(ptLayerEl(card))?.[2] } : null; }
+      if (id === 'bottom' && ptTopIsOnePiece()) return null;
+      if (!ptHalfOk(id, item)) return null;
+      return { text: id === 'motif' ? ptMotifOut(item)[1].replace(/ 모티브$/, '') : item[1], color: ptOutfitColorOf(card)?.[2] };
+    }
+    function ptNowPaint(){
+      const values = PT_NOW.map(([id]) => [id, ptNowValue(id)]);
+      const texts = Object.fromEntries(values.map(([id, v]) => [id, v ? v.text + (v.color || '') : '']));
+      if (ptNowLast) { const diff = Object.keys(texts).filter(id => texts[id] !== ptNowLast[id]); if (diff.length) ptNowChanged = diff.length === 1 ? diff[0] : ''; }
+      ptNowLast = texts;
+      document.querySelectorAll('.lv').forEach(host => {
+        const inList = host.id === 'outfitNowList';
+        const grid = host.querySelector('.lv-g'), sum = host.querySelector('.lv-sum');
+        host.classList.toggle('is-folded', ptNowFold); host.querySelector('[data-now=fold]').textContent = ptNowFold ? '펼치기' : '접기'; host.querySelector('[data-now=fold]').setAttribute('aria-expanded', String(!ptNowFold));
+        const filled = values.filter(([, v]) => v);
+        sum.textContent = filled.length ? filled.map(([, v]) => v.text).join(', ') : '아직 고른 게 없어요';
+        grid.replaceChildren(...values.map(([id, v], i) => {
+          const cell = document.createElement('button'); cell.type = 'button'; cell.dataset.now = id;
+          cell.className = (v ? '' : 'no') + (inList && ptOl.id === id ? ' sel' : '') + (!inList && v && ptNowChanged === id ? ' chg' : '');
+          if (inList && ptOl.id === id) cell.setAttribute('aria-current', 'true');
+          const label = document.createElement('i'); label.textContent = PT_NOW[i][1];
+          const text = document.createElement('b'); text.textContent = v ? v.text : '없음';
+          cell.append(label, text);
+          if (v?.color) { const dot = document.createElement('u'); dot.style.background = v.color; cell.appendChild(dot); }
+          return cell;
+        }));
+      });
+    }
+    function ptNowMake(id){
+      const host = document.createElement('div'); host.className = 'lv'; host.id = id;
+      host.innerHTML = `<div class="lv-h"><b>지금 조합</b><span class="lv-sum"></span>${id === 'outfitNowList' ? '<button type="button" data-now="clear">비우기</button>' : ''}<button type="button" data-now="fold">접기</button><button type="button" class="c" data-now="copy">영어 복사</button></div><div class="lv-g"></div>${id === 'outfitNowList' ? '<div class="pk-g" role="group" aria-label="종류로 보기"></div>' : ''}`;
+      host.addEventListener('click', event => {
+        const button = event.target.closest('[data-now]'); if (!button || !host.contains(button)) return;
+        const act = button.dataset.now;
+        if (act === 'fold') { ptNowFold = !ptNowFold; saveStorage('promptToolbox.outfitNowFold', ptNowFold ? '1' : '0'); ptNowPaint(); return; }
+        if (act === 'copy') { const text = document.getElementById('outfitOutput').value.trim(); if (!text) { setStatus('아직 고른 옷이 없어요.'); return; } copyText(text, '의상 프롬프트 복사 완료'); return; }
+        if (act === 'clear') {
+          if (button.dataset.armed !== '1') { button.dataset.armed = '1'; button.textContent = '한 번 더'; setTimeout(() => { button.dataset.armed = ''; button.textContent = '비우기'; }, 3000); return; }
+          button.dataset.armed = ''; button.textContent = '비우기'; ptNowClear(); return;
+        }
+        ptOlGo(act);
+      });
+      return host;
+    }
+    function ptNowClear(){
+      outfitCategoryOrder.forEach(id => { if (outfitLocked.has(id)) return; const card = ptOutfitCard(id); card.querySelector('.outfit-select').value = ''; ptSetOutfitColor(card, ''); ptClearLayer(card); });
+      if (!ptEmbLock) { ptEmb = []; ptEmbBlank = false; }
+      ptOl.color = false; updateOutfitOutput(); ptEmbCardRender(); ptOlRender(); setStatus('조합을 비웠어요. 잠근 칸은 그대로 뒀어요.');
+    }
+
+    // ----- 옷 목록에서 조합하기 -----
+    const ptOl = { id: 'top', kind: '', color: false };
+    const ptOlSource = () => ptOl.id === 'layer' ? 'top' : ptOl.id;
+    function ptOlItems(){
+      const id = ptOlSource();
+      return outfitValues(id).filter(item => ptGenderOk(item, ptOutfitGender) && !(ptOl.id === 'layer' && ptIsOnePiece(item)));
+    }
+    function ptOlSelected(){
+      if (ptOl.id === 'emb') return '';
+      const card = ptOutfitCard(ptOlSource());
+      if (ptOl.id === 'layer') { const layer = ptLayerItem(card); return layer ? String(outfitValues('top').indexOf(outfitValues('top').find(item => item[0] === layer[0]))) : ''; }
+      return card.querySelector('.outfit-select').value;
+    }
+    function ptOlStart(id){
+      ptOl.id = id; ptOl.color = false; ptEmbOpen = null;
+      document.getElementById('outfitListSearch').value = '';
+      const value = ptOlSelected();
+      ptOl.kind = id !== 'emb' && value !== '' ? ptKindOf(ptOlSource(), outfitValues(ptOlSource())[Number(value)]) || '' : '';
+    }
+    function ptOlTop(){
+      const view = document.getElementById('outfitListView');
+      const y = view.getBoundingClientRect().top + window.scrollY;
+      if (window.scrollY > y) window.scrollTo(0, y);
+    }
+    function ptOlGo(id){
+      if (id === 'layer' && !ptOutfitSelected('top')) { setStatus('겹쳐 입으려면 상의를 먼저 골라 주세요.'); id = 'top'; }
+      const fromDraw = document.getElementById('outfitListView').classList.contains('hidden');
+      ptOlStart(id);
+      if (fromDraw) document.querySelector('[data-outfit-view="list"]').click(); else ptOlRender();
+      ptOlTop();
+      document.querySelector('#outfitNowList .pk-g .on')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+    }
+    function ptOlPick(index){
+      const id = ptOlSource(), item = outfitValues(id)[index];
+      ptOl.color = false;
+      if (ptOl.id === 'layer') {
+        const card = ptOutfitCard('top'), layer = ptLayerEl(card);
+        layer.classList.remove('hidden'); card.classList.add('has-layer'); layer.querySelector('.outfit-layer-select').value = String(index);
+      } else {
+        ptPutOutfit(id, index);
+        if (id === 'top' && ptIsOnePiece(item)) ptClearLayer(ptOutfitCard('top'));
+      }
+      updateOutfitOutput(); ptOlRender();
+      if (ptOl.id === 'bottom' && ptTopIsOnePiece()) setStatus('상의가 원피스·한 벌이라 하의는 조합에서 빠져요. 상의를 바꾸면 들어가요.');
+      else if (!ptHalfOk(id, item)) setStatus('보이는 범위가 반신이라 이건 조합에서 빠져요. 뽑기 › 설정에서 전신으로 바꾸면 들어가요.');
+      else setStatus(`${PT_NOW.find(([key]) => key === ptOl.id)[1]}에 넣었어요: ${item[1]}`);
+    }
+    function ptOlRemove(){
+      const card = ptOutfitCard(ptOlSource());
+      if (ptOl.id === 'layer') ptClearLayer(card);
+      else { card.querySelector('.outfit-select').value = ''; ptSetOutfitColor(card, ''); if (ptOl.id === 'top') ptClearLayer(card); }
+      ptOl.color = false; updateOutfitOutput(); ptOlRender(); setStatus('조합에서 뺐어요.');
+    }
+    function ptOlOwn(text){
+      const own = ptOwnText(text); if (!own) return;
+      document.getElementById('outfitListSearch').value = '';
+      if (ptOl.id === 'emb') { if (!ptEmb.some(row => row.en.toLowerCase() === own[0].toLowerCase())) ptEmbAdd(own[0], own[1]); setStatus(`자수에 넣었어요: ${own[1]}.${ptOwnNote(own[0])}`); return; }
+      const list = Array.isArray(outfitCustomTags.motif) ? outfitCustomTags.motif : (outfitCustomTags.motif = []);
+      let index = outfitValues('motif').findIndex(item => item[0].toLowerCase() === own[0].toLowerCase());
+      if (index < 0) { list.push(own); saveStorage('promptToolbox.outfitCustomTags', outfitCustomTags); ptRebuildOutfitOptions(); renderOutfitExclusions('motif'); index = outfitValues('motif').length - 1; }
+      ptOl.kind = ptKindOf('motif', outfitValues('motif')[index]); ptOlPick(index);
+      setStatus(`모티브에 넣었어요: ${own[1]}.${ptOwnNote(own[0])}`);
+    }
+    function ptOlForget(item){
+      outfitCustomTags.motif = (outfitCustomTags.motif || []).filter(other => other !== item); saveStorage('promptToolbox.outfitCustomTags', outfitCustomTags);
+      outfitExcluded.motif.delete(item[0]);
+      ptOutfitCard('motif').querySelector('.outfit-select').value = ''; ptRebuildOutfitOptions(); renderOutfitExclusions('motif');
+      ptOl.kind = ''; updateOutfitOutput(); ptOlRender(); setStatus(`직접 적은 모티브를 지웠어요: ${item[1]}`);
+    }
+    function ptOlRender(){
+      const view = document.getElementById('outfitListView'); if (!view || view.classList.contains('hidden')) return;
+      const rows = document.getElementById('outfitListRows'), search = document.getElementById('outfitListSearch'), added = document.getElementById('outfitEmbAdded');
+      const emb = ptOl.id === 'emb', query = search.value;
+      const free = emb || ptOl.id === 'motif';
+      search.placeholder = free ? '찾기, 없으면 직접 적기' : '이름·설명으로 찾기';
+      ptNowPaint();
+      const kinds = emb ? PT_EMB_LIST.map(([name]) => name) : ptKindList(ptOlSource(), ptOlItems());
+      if (ptOl.kind && !kinds.includes(ptOl.kind)) ptOl.kind = '';
+      const tabs = document.querySelector('#outfitNowList .pk-g'), left = tabs.scrollLeft;
+      tabs.hidden = kinds.length < 2;
+      tabs.replaceChildren(...['', ...kinds].map(kind => { const b = ptMakeButton(kind || '전체', kind === ptOl.kind ? 'on' : '', () => { ptOl.kind = kind; search.value = ''; ptOlRender(); ptOlTop(); }); b.setAttribute('aria-pressed', String(kind === ptOl.kind)); return b; }));
+      tabs.scrollLeft = left;
+      added.replaceChildren(); added.hidden = !emb || !ptEmb.length;
+      const own = free && query.trim() ? ptOwnText(query) : null;
+      const known = own && (emb ? PT_EMB_ALL : outfitValues('motif')).some(([en, ko]) => en.toLowerCase() === own[0].toLowerCase() || ko === own[0]);
+      const head = document.createDocumentFragment();
+      if (own && !known) { const b = ptMakeButton(`‘${own[1]}’ 직접 넣기`, 'ol-own', () => ptOlOwn(query)); head.appendChild(b); }
+      if (emb) {
+        ptEmb.forEach((row, index) => {
+          const line = document.createElement('div'); line.className = 'f3'; const key = 'list' + index;
+          const name = document.createElement('b'); name.textContent = row.ko;
+          line.append(name, ptEmbPlaceSelect(row, index), ptColorButton(row.color, '실 색', ptEmbOpen === key, () => { ptEmbOpen = ptEmbOpen === key ? null : key; ptOlRender(); }), ptMakeButton('빼기', 'small', () => { ptEmb.splice(index, 1); ptEmbOpen = null; ptEmbChanged(); }));
+          added.appendChild(line);
+          if (ptEmbOpen === key) added.appendChild(ptColorPanel({ value: row.color, thread: true, onPick: v => ptEmbSetColor(row, v) }));
+        });
+        rows.replaceChildren(head, ptEmbGrid(query, ptOl.kind));
+        return;
+      }
+      const card = ptOutfitCard(ptOlSource()), colorHost = ptOl.id === 'layer' ? ptLayerEl(card) : card;
+      const tail = item => {
+        const out = [];
+        if (ptOl.id === 'motif') { const how = ptMotifHowSelect(); how.classList.add('pt-sort'); how.addEventListener('change', () => { document.getElementById('outfitMotifHow').value = ptMotifHow; ptNowPaint(); }); out.push(how); }
+        else if (!PT_OUTFIT_COLORLESS.has(ptOlSource())) out.push(ptColorButton(colorHost.dataset.color, '색', ptOl.color, () => { ptOl.color = !ptOl.color; ptOlRender(); }));
+        if (ptOl.id === 'motif' && ptIsCustomItem('motif', item)) out.push(ptMakeButton('지우기', 'x', () => ptOlForget(item)));
+        out.push(ptMakeButton('빼기', 'x', ptOlRemove));
+        return out;
+      };
+      const panel = () => ptOl.color ? ptColorPanel({ value: colorHost.dataset.color, onPick: v => { ptSetOutfitColor(colorHost, v); ptOl.color = false; updateOutfitOutput(); ptOlRender(); } }) : null;
+      rows.replaceChildren(head, ptOutfitListRows(ptOlSource(), { query, kind: ptOl.kind, layer: ptOl.id === 'layer', selected: ptOlSelected(), onPick: ptOlPick, tail, panel }));
+    }
+    function ptCombineInit(){
+      ptEmbCardMake(); ptEmbCardRender();
+      const wrap = document.createElement('div'); outfitCategoryGrid.before(wrap); wrap.append(ptNowMake('outfitNowDraw'), outfitCategoryGrid);
+      document.getElementById('outfitListView').prepend(ptNowMake('outfitNowList'));
+      const search = document.getElementById('outfitListSearch');
+      search.addEventListener('input', ptOlRender);
+      search.addEventListener('keydown', event => { if (event.key === 'Enter' && !event.isComposing) document.querySelector('#outfitListRows .ol-own')?.click(); });
+      const drawView = document.getElementById('outfitDrawView'), listView = document.getElementById('outfitListView');
       document.querySelectorAll('[data-outfit-view]').forEach(button => button.addEventListener('click', () => {
         const list = button.dataset.outfitView === 'list';
         document.querySelectorAll('[data-outfit-view]').forEach(b => { const on = b === button; b.classList.toggle('active', on); b.setAttribute('aria-selected', String(on)); });
         drawView.classList.toggle('hidden', list); listView.classList.toggle('hidden', !list);
-        if (list) renderList();
+        if (list) ptOlRender(); else ptEmbCardRender();
       }));
+      ptOlStart('top'); updateOutfitOutput();
+    }
+    // 랜덤·초기화에 자수와 모티브 넣는 방식도 맞춤
+    let ptMotifSkip = false;
+    function ptCombineRandom(base, opts){
+      const set = ptActiveOutfitSet();
+      ptMotifSkip = Math.random() < .5;
+      const how = ptMotifHow;
+      if (!outfitLocked.has('motif') && !opts.onlyEmpty) ptMotifHow = ['whole', 'whole', 'print', 'deco'][Math.floor(Math.random() * 4)];
+      const out = base(opts); ptMotifSkip = false;
+      if (outfitLocked.has('motif')) ptMotifHow = how;
+      const now = ptActiveOutfitSet() || set;
+      if (ptEmbOn && !ptEmbLock && !(opts.onlyEmpty && ptEmb.length)) { ptEmb = !now && Math.random() < .4 ? [ptEmbRandomRow()] : []; ptEmbBlank = false; ptEmbOpen = null; }
+      document.getElementById('outfitMotifHow').value = ptMotifHow;
+      updateOutfitOutput(); ptEmbCardRender();
+      return out;
+    }
+    function ptCombineReset(){ ptEmb = []; ptEmbOn = true; ptEmbLock = false; ptEmbBlank = false; ptEmbOpen = null; ptMotifHow = 'whole'; document.getElementById('outfitMotifHow').value = 'whole'; ptEmbCardRender(); }
+    // 붙여넣은 태그에서 모티브·자수 되살리기
+    function ptCombineParse(tokens){
+      const rest = [], embs = []; let motif = null;
+      const motifs = outfitValues('motif').map(item => item[0].toLowerCase());
+      const colors = [...PT_EMB_THREADS.map((c, i) => [c[0], 't' + i]), ...PT_OUTFIT_COLORS.map((c, i) => [c[0], String(i)])].sort((a, b) => b[0].length - a[0].length);
+      tokens.forEach(token => {
+        const t = token.toLowerCase();
+        if (!motif) {
+          for (const [how, rx] of [['whole', /^(.+)-inspired outfit$/], ['deco', /^(.+)-themed ornaments$/], ['print', /^(.+) print$/]]) {
+            const m = rx.exec(t); const index = m ? motifs.indexOf(m[1]) : -1;
+            if (index >= 0) { motif = { index, how }; return; }
+          }
+        }
+        const m = /^(.+) embroidery(?: (.+))?$/.exec(t);
+        if (m && embs.length < PT_EMB_MAX) {
+          const place = m[2] ? PT_EMB_PLACES.find(p => p[0] === m[2]) : null;
+          if (!m[2] || place) {
+            const direct = PT_EMB_ALL.find(item => item[0].toLowerCase() === m[1]);
+            const color = direct ? null : colors.find(([name]) => m[1].startsWith(name + ' '));
+            const name = color ? m[1].slice(color[0].length + 1) : m[1];
+            const item = direct || PT_EMB_ALL.find(entry => entry[0].toLowerCase() === name) || (place || !outfitValues('detail').some(entry => t.endsWith(entry[0].toLowerCase())) ? [name, name] : null);
+            if (item) { embs.push({ en: item[0], ko: item[1], place: place ? place[0] : '', color: color ? color[1] : '' }); return; }
+          }
+        }
+        rest.push(token);
+      });
+      return { rest, motif, embs, found: tokens.length - rest.length };
+    }
+    function ptCombineRestore(own){
+      if (own.motif && !outfitLocked.has('motif')) { ptMotifHow = own.motif.how; document.getElementById('outfitMotifHow').value = ptMotifHow; ptPutOutfit('motif', own.motif.index); }
+      if (!ptEmbLock) { ptEmb = own.embs; ptEmbOn = ptEmbOn || !!own.embs.length; ptEmbBlank = false; }
+      ptEmbCardRender();
     }
 
     // ===== 옷 세트 가져오기 (설정) =====
@@ -8110,9 +8786,127 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
     const PT_FLOOK_BY_STYLE = new Map();
     PT_FEMALE_LOOKS.forEach(look => look.style.forEach(s => PT_FLOOK_BY_STYLE.set(s.toLowerCase(), look)));
 
+    {
+      const baseRandom = randomizeOutfit; randomizeOutfit = (opts = {}) => ptCombineRandom(baseRandom, opts);
+      const baseReset = resetOutfit; resetOutfit = () => { ptCombineReset(); baseReset(); };
+    }
+
+    // ===== v24: 백업 편집 화면 사진 — 눌러서 저장·자르기·삭제, 끌어서 순서 =====
+    const PT_SHOTS = {
+      entry: { host: 'backupImagePreview', images: () => backupDraftImages, render: () => renderBackupImagePreview(), crop: index => openBackupCropEditor('draft', index),
+        remove: index => { backupCropQueue = backupCropQueue.filter(i => i !== index).map(i => i > index ? i - 1 : i); }, sync(){} },
+      version: { host: 'backupVersionImagePreview', images: () => backupDraftVersionImages, render: () => backupRenderVersionImagePreview(), crop: index => { backupSyncActiveVersion(); openBackupCropEditor('versionDraft', index); }, remove(){}, sync: () => backupSyncActiveVersion() }
+    };
+    const ptShotPick = { entry: null, version: null };
+    function ptShotCover(kind, map){
+      if (!backupDraftCover || backupDraftCover.source !== kind) return;
+      if (kind === 'version' && String(backupDraftCover.versionId) !== String(backupActiveVersionId)) return;
+      const next = map(backupDraftCover.index);
+      backupDraftCover = next < 0 ? null : { ...backupDraftCover, index: next };
+    }
+    function ptShotMove(kind, from, to){
+      const shot = PT_SHOTS[kind], list = shot.images();
+      if (from === to || to < 0 || to >= list.length) return;
+      const order = list.map((_, i) => i); order.splice(to, 0, order.splice(from, 1)[0]);
+      list.splice(to, 0, list.splice(from, 1)[0]);
+      ptShotCover(kind, index => order.indexOf(index)); shot.sync(); shot.render();
+      setStatus(`사진을 ${to + 1}번째로 옮겼어요. 저장해야 반영돼요.`);
+    }
+    async function ptShotSave(image, index){
+      try {
+        const blob = image.blob || await (await fetch(image.dataUrl)).blob();
+        const ext = { 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'image/avif': 'avif' }[blob.type] || 'jpg';
+        const name = String(image.name || '').replace(/\.[a-z0-9]{2,5}$/i, '').replace(/[\\/:*?"<>|]/g, '').trim() || `사진 ${index + 1}`;
+        const url = URL.createObjectURL(blob), link = document.createElement('a');
+        link.href = url; link.download = `${name}.${ext}`; document.body.appendChild(link); link.click(); link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 10000); setStatus('사진을 저장했어요.');
+      } catch (error) { console.error(error); setStatus('사진을 저장하지 못했어요.'); }
+    }
+    function ptShotBar(kind){
+      const shot = PT_SHOTS[kind], host = document.getElementById(shot.host); if (!host) return;
+      let bar = host.nextElementSibling; if (!bar?.classList.contains('ph-bar')) { bar = document.createElement('div'); bar.className = 'ph-bar'; host.after(bar); }
+      const list = shot.images(); let index = list.indexOf(ptShotPick[kind]); if (index < 0) ptShotPick[kind] = null;
+      [...host.children].forEach((thumb, i) => { thumb.classList.toggle('pick1', i === index); thumb.setAttribute('aria-pressed', String(i === index)); });
+      bar.replaceChildren(); bar.hidden = !list.length; if (!list.length) return;
+      if (index >= 0) {
+        const image = list[index], act = document.createElement('div'); act.className = 'act';
+        const no = document.createElement('i'); no.textContent = `${index + 1}번째 사진`; act.appendChild(no);
+        if (kind === 'version') {
+          const ratio = document.createElement('select'); ratio.className = 'pt-sort'; ratio.setAttribute('aria-label', '사진 비율');
+          [['3/4', '3:4'], ['2/3', '2:3'], ['1/1', '1:1'], ['4/3', '4:3'], ['16/9', '16:9'], ['original', '원본 비율']].forEach(([v, t]) => ratio.add(new Option(t, v)));
+          ratio.value = getBackupImageRatio(image); ratio.addEventListener('change', () => { image.ratio = ratio.value; shot.sync(); shot.render(); }); act.appendChild(ratio);
+        }
+        act.append(ptMakeButton('저장', '', () => ptShotSave(image, index)), ptMakeButton('자르기', '', () => shot.crop(index)), ptMakeButton('삭제', '', () => {
+          list.splice(index, 1); shot.remove(index); ptShotPick[kind] = null;
+          ptShotCover(kind, i => i === index ? -1 : i > index ? i - 1 : i); shot.sync(); shot.render();
+        }));
+        bar.appendChild(act);
+      }
+      const hint = document.createElement('div'); hint.className = 'hint'; hint.textContent = list.length > 1 ? '누르면 저장·자르기·삭제, 꾹 눌러 끌면 순서가 바뀌어요' : '누르면 저장·자르기·삭제를 할 수 있어요'; bar.appendChild(hint);
+    }
+    function ptShotSetup(kind){
+      const shot = PT_SHOTS[kind], host = document.getElementById(shot.host); if (!host) return;
+      [...host.children].forEach((thumb, i) => { thumb.tabIndex = 0; thumb.setAttribute('role', 'button'); thumb.setAttribute('aria-label', `${i + 1}번째 사진`); const img = thumb.querySelector('img'); if (img) img.draggable = false; });
+      ptShotBar(kind);
+      if (host.dataset.shot) return; host.dataset.shot = '1';
+      const at = target => [...host.children].indexOf(target.closest?.('.backup-image-thumb'));
+      let press = null, drag = null, swallow = false;
+      const pick = index => { const image = shot.images()[index]; ptShotPick[kind] = ptShotPick[kind] === image ? null : image; ptShotBar(kind); };
+      const place = () => {
+        const { thumb, hole, dx, dy } = drag;
+        thumb.style.left = drag.x - dx + 'px'; thumb.style.top = drag.y - dy + 'px';
+        const over = [...host.children].find(el => { if (el === thumb || el === hole) return false; const r = el.getBoundingClientRect(); return drag.x > r.left && drag.x < r.right && drag.y > r.top && drag.y < r.bottom; });
+        if (!over) return;
+        const list = [...host.children].filter(el => el !== thumb);
+        if (list.indexOf(hole) < list.indexOf(over)) over.after(hole); else over.before(hole);
+      };
+      const lift = () => {
+        const { thumb, x, y, id } = press; const r = thumb.getBoundingClientRect();
+        const hole = document.createElement('div'); hole.className = 'ph-hole'; hole.style.height = r.height + 'px'; thumb.after(hole);
+        drag = { thumb, hole, id, x, y, dx: x - r.left, dy: y - r.top, from: at(thumb) };
+        thumb.classList.add('fly'); thumb.style.width = r.width + 'px'; thumb.style.height = r.height + 'px';
+        clearTimeout(press.timer); press = null; navigator.vibrate?.(12); place();
+        const edge = () => { if (!drag) return; const v = drag.y < 70 ? -9 : drag.y > innerHeight - 70 ? 9 : 0; if (v) { window.scrollBy(0, v); place(); } drag.raf = requestAnimationFrame(edge); }; edge();
+      };
+      const drop = commit => {
+        if (!drag) return; const { thumb, hole, from, raf } = drag; cancelAnimationFrame(raf);
+        const to = [...host.children].filter(el => el !== thumb).indexOf(hole);
+        hole.remove(); thumb.classList.remove('fly'); thumb.removeAttribute('style'); drag = null; swallow = true; setTimeout(() => { swallow = false; }, 60);
+        if (commit && to !== from) ptShotMove(kind, from, to); else shot.render();
+      };
+      host.addEventListener('pointerdown', event => {
+        const thumb = event.target.closest('.backup-image-thumb'); if (!thumb || drag || event.button > 0) return;
+        press = { thumb, id: event.pointerId, x: event.clientX, y: event.clientY, touch: event.pointerType !== 'mouse' };
+        press.timer = setTimeout(() => { if (press && shot.images().length > 1) lift(); }, 320);
+      });
+      window.addEventListener('pointermove', event => {
+        if (press && event.pointerId === press.id) {
+          const far = Math.hypot(event.clientX - press.x, event.clientY - press.y);
+          if (far > 8) { if (press.touch || shot.images().length < 2) { clearTimeout(press.timer); press = null; } else lift(); }
+        }
+        if (drag && event.pointerId === drag.id) { drag.x = event.clientX; drag.y = event.clientY; place(); }
+      });
+      window.addEventListener('pointerup', event => { if (press) { clearTimeout(press.timer); press = null; } if (drag && event.pointerId === drag.id) drop(true); });
+      window.addEventListener('pointercancel', event => { if (press) { clearTimeout(press.timer); press = null; } if (drag && event.pointerId === drag.id) drop(false); });
+      host.addEventListener('touchmove', event => { if (drag) event.preventDefault(); }, { passive: false });
+      host.addEventListener('contextmenu', event => event.preventDefault());
+      host.addEventListener('click', event => { if (swallow) return; const index = at(event.target); if (index >= 0) pick(index); });
+      host.addEventListener('keydown', event => {
+        const index = at(event.target); if (index < 0) return;
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); pick(index); }
+        else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); const to = index + (event.key === 'ArrowLeft' ? -1 : 1); ptShotMove(kind, index, to); host.children[Math.max(0, Math.min(to, host.children.length - 1))]?.focus(); }
+      });
+    }
+
     // ===== 버전 · 수정 내역 =====
-    const PT_APP_VERSION = 'v23';
+    const PT_APP_VERSION = 'v24';
     const PT_CHANGELOG = [
+      { v: 'v24', date: '2026-12-24', items: [
+        'OUTFIT 옷 목록에서 바로 조합해요. 위에 붙은 ‘지금 조합’에서 부위를 누르면 그 목록이 나오고, 고르면 바로 바뀌어요. 뽑기 화면에도 같이 보여요.',
+        '모티브 76가지와 자수 무늬 63가지를 넣었어요. 모티브는 넣는 방식을, 자수는 위치와 실 색을 정해요. 직접 적을 수도 있어요.',
+        '스타일·신발·액세서리처럼 긴 목록을 종류별로 나눴어요.',
+        '백업 PROMPT 편집 화면에서 사진을 꾹 눌러 끌면 순서가 바뀌고, 누르면 저장·자르기·삭제를 할 수 있어요.'
+      ] },
       { v: 'v23', date: '2026-12-23', items: [
         '백업 PROMPT 글에도 출처를 적을 수 있어요. PROMPT·PHOTO 모두 출처를 5개까지 적어요.',
         '백업 글을 수정순·최신순·올린순·글자순으로 골라 볼 수 있어요. 글 개수 옆에서 골라요.',
@@ -9908,6 +10702,7 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
         const card = outfitCategoryGrid.querySelector(`[data-outfit-category="${id}"]`);
         const select = card.querySelector('.outfit-select');
         card.classList.toggle('is-empty', select.value === '');
+        if (id === 'headwear') ptEmbOutput(english, korean);
         if (id === 'bottom') card.classList.toggle('is-covered', onePiece);
         if (!card.querySelector('.outfit-enabled').checked) return;
         if (select.value === '') return;
@@ -9915,7 +10710,7 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
         const item = outfitValues(id)[Number(select.value)];
         if (!item || String(item[0]).startsWith('set:')) return;
         if (!ptHalfOk(id, item)) return;
-        const colored = ptApplyOutfitColor(item, ptOutfitColorOf(card));
+        const colored = id === 'motif' ? ptMotifOut(item) : ptApplyOutfitColor(item, ptOutfitColorOf(card));
         english.push(colored[0]); korean.push(colored[1]);
         if (id === 'top') {
           const layerItem = ptLayerItem(card);
@@ -9927,7 +10722,7 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
       });
       document.getElementById('outfitOutput').value = [...new Set(english)].join(', ');
       document.getElementById('outfitKoreanOutput').value = [...new Set(korean)].join(', ');
-      ptOutfitUpdateDescs();
+      ptOutfitUpdateDescs(); ptNowPaint();
     }
     function randomizeOutfit({onlyEmpty = false} = {}) {
       let count = 0;
@@ -9939,6 +10734,7 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
         const select = card.querySelector('.outfit-select');
         if (onlyEmpty && select.value !== '') return;
         if (id === 'bottom' && ptTopIsOnePiece()) return;
+        if (id === 'motif' && ptMotifSkip) { select.value = ''; return; }
         const index = outfitRandomIndex(id);
         if (index < 0) return;
         select.value = String(index); count++;
@@ -10512,7 +11308,7 @@ function applyBackupTemplate(template) {
       const preview = document.getElementById('backupImagePreview');
       clearBackupPreviewUrls();
       preview.replaceChildren();
-      if (!backupDraftImages.length) return;
+      if (!backupDraftImages.length) { ptShotSetup('entry'); return; }
       backupDraftImages.forEach((image, index) => {
         const item = document.createElement('div');
         item.className = 'backup-image-thumb';
@@ -10521,26 +11317,10 @@ function applyBackupTemplate(template) {
         img.src = backupImageSource(image, backupPreviewUrls);
         ptApplyImageRatio(item,img,image);
         applyBackupImageCrop(img, image);
-        const actions = document.createElement('div');
-        actions.className = 'backup-image-thumb-actions';
-        const adjust = document.createElement('button');
-        adjust.type = 'button';
-        adjust.textContent = 'CROP';
-        adjust.title = '사진 자르기 및 위치 조절';
-        adjust.addEventListener('click', () => openBackupCropEditor('draft', index));
-        const remove = document.createElement('button');
-        remove.type = 'button';
-        remove.textContent = '×';
-        remove.title = '이미지 제거';
-        remove.addEventListener('click', () => {
-          backupDraftImages.splice(index, 1);
-          backupCropQueue = backupCropQueue.filter(queueIndex => queueIndex !== index).map(queueIndex => queueIndex > index ? queueIndex - 1 : queueIndex);
-          renderBackupImagePreview();
-        });
-        actions.append(adjust, remove);
-        item.append(img, actions);
+        item.append(img);
         preview.appendChild(item);
       });
+      ptShotSetup('entry');
     }
 
     function clearBackupVersionPreviewUrls(){backupVersionPreviewUrls.forEach(url=>URL.revokeObjectURL(url));backupVersionPreviewUrls=[];}
@@ -10549,14 +11329,9 @@ function applyBackupTemplate(template) {
       backupDraftVersionImages.forEach((image,index)=>{
         const item=document.createElement('div');item.className='backup-image-thumb backup-version-image-thumb';
         const img=document.createElement('img');img.alt=image.name||`버전 사진 ${index+1}`;img.src=backupImageSource(image,backupVersionPreviewUrls);ptApplyImageRatio(item,img,image);applyBackupImageCrop(img,image);
-        const actions=document.createElement('div');actions.className='backup-image-thumb-actions';
-        const ratio=document.createElement('select');ratio.className='backup-version-ratio';ratio.setAttribute('aria-label',`버전 사진 ${index+1} 비율`);
-        [['3/4','3:4'],['2/3','2:3'],['1/1','1:1'],['4/3','4:3'],['16/9','16:9'],['original','원본 비율']].forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;ratio.appendChild(option);});
-        ratio.value=getBackupImageRatio(image);ratio.addEventListener('change',()=>{image.ratio=ratio.value;ptApplyImageRatio(item,img,image);backupSyncActiveVersion();});
-        const remove=document.createElement('button');remove.type='button';remove.textContent='×';remove.title='현재 버전에서 사진 제거';remove.addEventListener('click',()=>{backupDraftVersionImages.splice(index,1);backupSyncActiveVersion();backupRenderVersionImagePreview();});
-        const crop=document.createElement('button');crop.type='button';crop.textContent='CROP';crop.title='사진 자르기 및 위치 조절';crop.addEventListener('click',()=>{backupSyncActiveVersion();openBackupCropEditor('versionDraft',index);});
-        actions.append(ratio,crop,remove);item.append(img,actions);preview.appendChild(item);
+        item.append(img);preview.appendChild(item);
       });
+      ptShotSetup('version');
     }
     function backupSnapshotDraftPrompts(){return backupDraftBlocks.map(block=>({label:String(block.label||'').trim(),text:String(block.text||'').trim()})).filter(block=>block.text);}
     function backupSyncActiveVersion(){const active=backupDraftVersions.find(item=>item.id===backupActiveVersionId);if(active){active.prompts=backupSnapshotDraftPrompts();active.images=backupDraftVersionImages.map(image=>({name:image.name||'image',blob:image.blob,dataUrl:image.dataUrl,crop:getBackupImageCrop(image),ratio:getBackupImageRatio(image)}));active.name=document.getElementById('backupVersionName')?.value.trim()||active.name||'기본 버전';}}
