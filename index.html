@@ -1036,6 +1036,47 @@ a.pl-pb{text-decoration:none}
 .pe-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:9px;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent);font-size:calc(11px * var(--fs,1));color:var(--muted)}
 .pe-foot button{position:relative;height:auto;min-height:0}
 .pe-foot.hidden{display:none}
+
+/* v26 가리기 · 잠금 */
+.pt-lk{width:20px;height:calc(20px * var(--fs,1));fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;display:block}
+.pa-im.bl img{filter:blur(22px) contrast(.55) brightness(1.12);transform:scale(1.9)}
+.pa-im.lk-a img{filter:blur(8px);transform:scale(1.3)}
+.pa-im.lk-a .pt-lk{position:absolute;inset:0;margin:auto;color:#fff}
+.pa-im.lk-b{display:grid;place-items:center;color:var(--muted)}
+.pa-car.veil .pa-slide{position:relative;cursor:pointer}
+.pa-car.veil img{filter:blur(64px) contrast(.55) brightness(1.12);scale:1.9}
+.pa-see{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:calc(12.5px * var(--fs,1));font-weight:600}
+.pa-gate{display:grid;justify-items:center;padding:30px 0 0;margin:0 0 16px;text-align:center}
+.pg-k{font-size:calc(10px * var(--fs,1));letter-spacing:.42em;margin-right:-.42em;color:var(--muted)}
+.pg-t{margin-top:14px;font-size:calc(15px * var(--fs,1));font-weight:400;color:var(--ink)}
+.pg-h{margin:10px 0 0;font-size:calc(11.5px * var(--fs,1));color:var(--muted);word-break:keep-all;overflow-wrap:anywhere}
+.pa-gate form{width:100%;margin-top:26px}
+.pg-f{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.pg-f:focus-within{border-bottom-color:var(--accent)}
+.pg-f input,.pg-f input:focus{flex:1;min-width:0;height:40px;border:0;border-radius:0;background:none;box-shadow:none;outline:0;padding:0 2px;font-size:calc(13px * var(--fs,1));color:var(--ink)}
+.pa-gate .pg-f input{text-align:center;padding-left:34px}
+.pt-pw{-webkit-text-security:disc}.pt-pw.show,.pt-pw:placeholder-shown{-webkit-text-security:none}
+.pg-f button,.pg-f button:hover{flex:none;border:0;background:none;box-shadow:none;height:40px;min-height:0;color:var(--muted)}
+.pg-eye{width:34px;padding:0;display:grid;place-items:center}
+.pg-eye svg{width:19px;height:calc(19px * var(--fs,1));fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pg-f .pg-eye.on{color:var(--accent-ink)}
+.pg-f .pg-go{padding:0 2px 0 12px;font-size:calc(12px * var(--fs,1));font-weight:500;color:var(--ink);white-space:nowrap}
+.pg-f .pg-go:disabled{opacity:.45}
+.pg-f button:focus-visible{outline:2px solid var(--accent);outline-offset:-4px;border-radius:4px}
+.pg-m{margin:8px 0 0;min-height:16px;font-size:calc(11px * var(--fs,1));line-height:16px;color:var(--accent-ink)}
+.pa-gate .pt-acts{width:100%}
+.pa-cov{margin-top:8px;padding:0 2px}
+.pc-op{display:flex;gap:18px}
+.pc-op button,.pc-op button:hover{all:unset;cursor:pointer;padding:5px 0;font-size:calc(11.5px * var(--fs,1));color:var(--muted)}
+.pc-op .on,.pc-op .on:hover{color:var(--accent-ink);font-weight:600}
+.pc-lk{display:flex;gap:10px;margin:8px 0 4px}
+.pc-lk button,.pc-lk button:hover{all:unset;cursor:pointer;display:grid;gap:5px;justify-items:center;font-size:calc(10.5px * var(--fs,1));color:var(--muted)}
+.pc-lk .pa-im{width:60px}.pc-lk .on{color:var(--accent-ink);font-weight:600}.pc-lk .on .pa-im{outline:1.5px solid var(--accent);outline-offset:2px}
+.pc-op button:focus-visible,.pc-lk button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+.pc-n{margin:6px 0 2px;font-size:calc(11px * var(--fs,1));line-height:1.6;color:var(--muted);word-break:keep-all}
+.pa-cov .pg-f input{padding-left:0}
+.pa-cov .pg-m:empty{display:none}
+.pc-lk .lk-a img{filter:blur(4px);transform:scale(1.4)}
 </style>
 </head>
 <body>
@@ -1043,7 +1084,7 @@ a.pl-pb{text-decoration:none}
     <header class="pt-header">
       <div class="pt-brand-wrap">
         <button class="pt-brand" type="button" data-route="home" aria-label="P. Toolbox 홈">TOOLBOX</button>
-        <button class="pt-ver" type="button" id="ptVersionBadge" aria-label="버전과 수정 내역 보기">v25</button>
+        <button class="pt-ver" type="button" id="ptVersionBadge" aria-label="버전과 수정 내역 보기">v26</button>
       </div>
       <div class="pt-header-actions">
         <button class="pt-link" type="button" id="ptThemeOpen" data-settings-open="theme">테마</button>
@@ -8933,8 +8974,14 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
     }
 
     // ===== 버전 · 수정 내역 =====
-    const PT_APP_VERSION = 'v25';
+    const PT_APP_VERSION = 'v26';
     const PT_CHANGELOG = [
+      { v: 'v26', date: '2026-12-25', items: [
+        '백업 PHOTO 글을 가릴 수 있어요. 사진 아래 ‘가리기’에서 흐리게·잠그기를 골라요.',
+        '잠그기: 사진·메모·태그·출처를 비밀번호로 암호화해서 저장해요. 닫거나 앱을 나가면 다시 잠겨요. 비밀번호를 잊으면 열 수 없어요.',
+        '잠긴 글이 목록에서 보일 모양을 글마다 흐린 색·단색 중에서 골라요.',
+        '로그인해서 쓸 때, 지우거나 잠근 사진의 원본을 계정에서도 지워요.'
+      ] },
       { v: 'v25', date: '2026-12-25', items: [
         '백업 PROMPT 글에 ‘고쳐서 복사’가 생겼어요. 태그 체크를 끄면 빠지고, 글자를 누르면 고칠 수 있어요. 저장된 글은 바뀌지 않아요.',
         '랜덤 뽑기에 ‘2인 배치’ 칸이 생겼어요. A와 B의 위치·몸 방향·손 위치가 83가지로 나와요.',
@@ -10044,7 +10091,7 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
     function paPosts() {
       const search = (document.getElementById('photoArchiveSearch')?.value || '').trim().toLowerCase();
       const ratio = document.getElementById('photoArchiveRatioFilter')?.value || '';
-      return backupEntriesData.filter(entry => entry.kind === 'photo' && paImgs(entry).length)
+      return backupEntriesData.filter(entry => entry.kind === 'photo' && (entry.seal || paImgs(entry).length))
         .filter(entry => !ratio || paImgs(entry).some(image => getBackupImageRatio(image) === ratio))
         .filter(entry => !search || [entry.title, entry.description, ...(entry.tags || []), paCatOf(entry), ptSourcesText(entry)].join(' ').toLowerCase().includes(search))
         .sort((cmp => (a, b) => Number(!!b.pinned) - Number(!!a.pinned) || cmp(a, b))(ptSortCompare('photo')));
@@ -10076,38 +10123,43 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
       const meta = [cat ? `<span>${paEsc(cat)}</span>` : '', ...(entry.tags || []).map(t => `<span>#${paEsc(t)}</span>`), srcH].join('');
       return (entry.title ? `<b class="${dark ? 'tk-full-t' : 'pa-t'}">${paEsc(entry.title)}</b>` : '') + ptPostDateHtml(entry) + (entry.description ? `<p>${paEsc(entry.description)}</p>` : '') + (meta ? `<div class="tk-cap-meta">${meta}</div>` : '');
     }
-    const paActs = entry => [['post', '글 수정'], ['crop', '자르기 조절'], ...(paCatOf(entry) ? [['hide', entry.hideAll ? '전체에 보이기' : '전체에서 숨기기']] : []), ['del', '지우기']];
+    const paActs = entry => [['post', '글 수정'], ['crop', '자르기 조절'], ...(paCatOf(entry) ? [['hide', entry.hideAll ? '전체에 보이기' : '전체에서 숨기기']] : []), ['cover', '가리기'], ['del', '지우기']];
     function paOpenFull(entry, idx) {
       const imgs = paImgs(entry); const full = ptPhotoView() === 'full';
       ptFullOpen(imgs.map((image, n) => ({ url: async () => paUrl(image), name: `${entry.title || 'photo'}_${n + 1}`, caption: full ? paCaption(entry, true) : '', actions: full ? paActs(entry) : [] })), idx, {
         onAction: (k, it, n) => { paIdx = n; paAct(k, entry); }
       });
     }
-    async function paAct(k, entry) {
-      if (!entry) return;
+    async function paAct(k, shown) {
+      if (!shown) return;
+      const entry = backupEntriesData.find(item => item.id === shown.id) || shown;
+      if (k === 'cover') { if (ptFV) ptFullClose(); paSel = entry.id; paForce = entry.id; paCov = paCov?.id === entry.id ? null : { id: entry.id }; if (paCov && entry.seal) paCov.tint = await ptSealTint(paImgs(paPlain(entry))[0].blob); renderPhotoGallery(); return; }
+      if (entry.seal && paSeal?.id === entry.id && k === 'post') paSeal.hold = true;
       if (k === 'post') editPhotoArchiveEntry(entry.id);
-      else if (k === 'crop') { const image = paImgs(entry)[paIdx] || paImgs(entry)[0]; if (image) openBackupCropEditor('photoSaved', entry.images.indexOf(image), entry.id); }
+      else if (k === 'crop') { const view = paPlain(entry), image = paImgs(view)[paIdx] || paImgs(view)[0]; if (image) openBackupCropEditor('photoSaved', view.images.indexOf(image), entry.id); }
       else if (k === 'hide') {
         const next = { ...entry, hideAll: !entry.hideAll };
         try { if (backupStorageMode !== 'indexedDB') throw new Error('기존 백업 저장소가 연결되지 않았어요.'); await backupDBRequest('readwrite', 'put', next); }
         catch (err) { setStatus(`바꾸지 못했어요: ${err.message || '다시 시도해 주세요.'}`); return; }
-        entry.hideAll = next.hideAll; renderPhotoGallery();
+        entry.hideAll = next.hideAll; if (paSeal?.id === entry.id) paSeal.view.hideAll = next.hideAll; renderPhotoGallery();
         setStatus(next.hideAll ? `이제 ‘${paCatOf(entry)}’ 카테고리에서만 보여요.` : '이제 전체에도 보여요.');
       }
       else if (k === 'del') { photoCurrentEntryId = entry.id; await deletePhotoArchiveEntry(); paSel = null; renderPhotoGallery(); }
     }
     function paGridHtml(list) {
-      return `<div class="pa-grid">${list.map(e => { const imgs = paImgs(e); return `<button type="button" class="pa-it${e.id === paSel ? ' on' : ''}" data-pa="${paEsc(e.id)}"><span class="pa-im"><img src="${paEsc(paUrl(imgs[0]))}" alt="">${imgs.length > 1 ? `<span class="pa-num" aria-label="사진 ${imgs.length}장">${imgs.length}</span>` : ''}</span><span class="pa-tt">${paEsc(e.title) || '&nbsp;'}</span></button>`; }).join('')}</div>`;
+      return `<div class="pa-grid">${list.map(e => { return `<button type="button" class="pa-it${e.id === paSel ? ' on' : ''}" data-pa="${paEsc(e.id)}">${paCellHtml(e)}<span class="pa-tt">${paEsc(e.title) || '&nbsp;'}</span></button>`; }).join('')}</div>`;
     }
     function paPagerHtml(pages) {
       return pages > 1 ? `<div class="tk-pg pa-pg"><button type="button" data-papg="-1" aria-label="이전 페이지"${paPage ? '' : ' disabled'}><svg viewBox="0 0 10 10"><path d="M6.5 1.5L3 5l3.5 3.5"/></svg></button><span><b>${paPage + 1}</b> / ${pages}</span><button type="button" data-papg="1" aria-label="다음 페이지"${paPage < pages - 1 ? '' : ' disabled'}><svg viewBox="0 0 10 10"><path d="M3.5 1.5L7 5 3.5 8.5"/></svg></button></div>` : '';
     }
-    function paSelHtml(entry) {
+    function paSelHtml(raw) {
+      if (raw.seal && paSeal?.id !== raw.id) return paGateHtml(raw);
+      const entry = paPlain(raw), veil = paCovered(raw);
       const imgs = paImgs(entry);
-      const acts = `<div class="pt-acts">${paActs(entry).map(([k, l]) => `<button type="button" data-paa="${k}">${l}</button>`).join('')}<button type="button" data-paa="close">닫기</button></div>`;
-      if (ptPhotoView() === 'compact') return `<div class="pa-sel pt-cmp"><div class="pt-cmp-im"><button type="button" class="pa-open" data-paf="0" aria-label="전체 화면으로 보기"><img src="${paEsc(paUrl(imgs[0]))}" alt=""></button></div><div class="pt-cmp-tx">${paCaption(entry)}${acts}</div></div>`;
-      const slides = imgs.map((image, n) => `<button type="button" class="pa-slide" data-paf="${n}" aria-label="${n + 1}번째 사진 전체 화면으로 보기"><img src="${paEsc(paUrl(image))}" alt=""></button>`).join('');
-      return `<div class="pa-sel tk-big"><div class="pa-car${imgs.length > 1 ? ' multi' : ''}">${slides}</div><div class="tk-cap">${paCaption(entry)}</div>${acts}</div>`;
+      const acts = `<div class="pt-acts">${paActs(entry).map(([k, l]) => `<button type="button" data-paa="${k}">${l}</button>`).join('')}<button type="button" data-paa="close">닫기</button></div>${paCoverHtml(raw)}`;
+      if (ptPhotoView() === 'compact' && !veil) return `<div class="pa-sel pt-cmp"><div class="pt-cmp-im"><button type="button" class="pa-open" data-paf="0" aria-label="전체 화면으로 보기"><img src="${paEsc(paUrl(imgs[0]))}" alt=""></button></div><div class="pt-cmp-tx">${paCaption(entry)}${acts}</div></div>`;
+      const slides = imgs.map((image, n) => `<button type="button" class="pa-slide" data-paf="${n}" aria-label="${veil ? '흐리게 한 사진 보기' : `${n + 1}번째 사진 전체 화면으로 보기`}"><img src="${paEsc(paUrl(image))}" alt="">${veil ? '<span class="pa-see">눌러서 보기</span>' : ''}</button>`).join('');
+      return `<div class="pa-sel tk-big"><div class="pa-car${imgs.length > 1 ? ' multi' : ''}${veil ? ' veil' : ''}">${slides}</div><div class="tk-cap">${paCaption(entry)}</div>${acts}</div>`;
     }
     renderPhotoGallery = function () {
       const grid = document.getElementById('photoArchiveGrid'); if (!grid) return;
@@ -10123,10 +10175,12 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
       const cnt = c => all.filter(e => paCatOf(e) === c).length;
       const tabs = cats.length ? `<div class="tk-gcat">${[['', '전체', paInCat(all, '').length], ...cats.map(c => [c, c, cnt(c)])].map(([v, l, n]) => `<button type="button" data-pacat-tab="${paEsc(v)}" class="${paCat === v ? 'on' : ''}">${paEsc(l)}<small>${n}</small></button>`).join('')}</div>` : '';
       const sel = list.find(e => e.id === paSel); if (!sel) paSel = null;
-      const selHtml = sel && ptPhotoView() !== 'full' ? paSelHtml(sel) : '';
+      if (paSeal && !paSeal.hold && paSeal.id !== paSel) paRelock();
+      if (paShown !== paSel) paShown = null; if (paForce !== paSel) paForce = null; if (paCov && paCov.id !== paSel) paCov = null;
+      const selHtml = sel && (ptPhotoView() !== 'full' || sel.seal || sel.cover === 'blur' || paForce === sel.id) ? paSelHtml(sel) : '';
       grid.innerHTML = `${tabs}${selHtml}${list.length ? paGridHtml(list.slice(paPage * PA_PER, paPage * PA_PER + PA_PER)) : '<div class="backup-empty">전체에 보이는 글이 없어요. 위에서 카테고리를 골라 보세요.</div>'}${paPagerHtml(pages)}`;
       if (sel) {
-        const imgs = paImgs(sel);
+        const imgs = paImgs(paPlain(sel));
         grid.querySelectorAll('.pa-car img').forEach((im, n) => { const image = imgs[n]; if (!image) return; ptApplyImageRatio(im.parentElement, im, image); if (getBackupImageRatio(image) !== 'original') applyBackupImageCrop(im, image); });
         const car = grid.querySelector('.pa-car');
         if (car) { paIdx = Math.min(paIdx, imgs.length - 1); if (paIdx > 0) requestAnimationFrame(() => { const sl = car.children[paIdx]; if (sl) car.scrollLeft = sl.offsetLeft - car.offsetLeft; }); car.addEventListener('scroll', () => { const w = car.children[0]?.offsetWidth || 1; paIdx = Math.round(car.scrollLeft / (w + 6)); }, { passive: true }); }
@@ -10136,7 +10190,7 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
       const list = paList(); const pages = Math.max(1, Math.ceil(list.length / PA_PER));
       const np = paPage + dir; if (np < 0 || np >= pages) return;
       paPage = np; const grid = document.getElementById('photoArchiveGrid');
-      const sel = grid.querySelector('.pa-sel'); if (sel) { sel.remove(); paSel = null; }
+      const sel = grid.querySelector('.pa-sel'); if (sel) { sel.remove(); paSel = null; } paRelock(); paShown = null; paCov = null; paForce = null;
       const old = grid.querySelector('.pa-grid'); const tmp = document.createElement('div');
       tmp.innerHTML = paGridHtml(list.slice(paPage * PA_PER, paPage * PA_PER + PA_PER));
       const pg = grid.querySelector('.pa-pg'); if (pg) pg.outerHTML = paPagerHtml(pages);
@@ -10144,20 +10198,20 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
     }
     function paInit() {
       const grid = document.getElementById('photoArchiveGrid'); if (!grid) return;
-      ptGalSwipe(grid, '.pa-grid', paTurn);
+      ptGalSwipe(grid, '.pa-grid', paTurn); paSealInit(grid);
       grid.addEventListener('click', e => {
         const it = e.target.closest('[data-pa]');
         if (it) {
           const entry = paPosts().find(x => x.id === it.dataset.pa); if (!entry) return;
-          if (ptPhotoView() === 'full') { paSel = entry.id; paIdx = 0; paOpenFull(entry, 0); return; }
-          paSel = paSel === entry.id ? null : entry.id; paIdx = 0; renderPhotoGallery();
+          if (ptPhotoView() === 'full' && !entry.seal && entry.cover !== 'blur') { paSel = entry.id; paIdx = 0; paOpenFull(entry, 0); return; }
+          paRelock(); paShown = null; paCov = null; paForce = null; paSel = paSel === entry.id ? null : entry.id; paIdx = 0; renderPhotoGallery();
           if (paSel) grid.querySelector('.pa-sel')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
           return;
         }
         const tab = e.target.closest('[data-pacat-tab]'); if (tab) { paCat = tab.dataset.pacatTab; paPage = 0; paSel = null; renderPhotoGallery(); return; }
         const pg = e.target.closest('[data-papg]'); if (pg) { paTurn(Number(pg.dataset.papg)); return; }
         const entry = paPosts().find(x => x.id === paSel); if (!entry) return;
-        const f = e.target.closest('[data-paf]'); if (f) { paIdx = Number(f.dataset.paf); paOpenFull(entry, paIdx); return; }
+        const f = e.target.closest('[data-paf]'); if (f) { paIdx = Number(f.dataset.paf); if (paCovered(entry)) { paShown = entry.id; renderPhotoGallery(); return; } paOpenFull(paPlain(entry), paIdx); return; }
         const a = e.target.closest('[data-paa]'); if (!a) return;
         if (a.dataset.paa === 'close') { paSel = null; renderPhotoGallery(); }
         else paAct(a.dataset.paa, entry);
@@ -10322,7 +10376,7 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
     const PT_PART = 900000;                               // 문서 1MiB 제한보다 작게 나눠 저장
     const ptStoreSet = Storage.prototype.setItem, ptStoreRemove = Storage.prototype.removeItem;
     let ptCloud = (() => { try { return JSON.parse(localStorage.getItem(PT_CLOUD_META_KEY) || '{}'); } catch (e) { return {}; } })();
-    ptCloud = Object.assign({ auto: true, lastPull: 0, lastSave: 0, kvT: {}, entT: {}, tkT: {}, imgUp: {}, alias: {}, dirtyKv: {}, dirtyEnt: {}, dirtyTk: {}, signedIn: false, email: '' }, ptCloud);
+    ptCloud = Object.assign({ auto: true, lastPull: 0, lastSave: 0, kvT: {}, entT: {}, tkT: {}, imgUp: {}, alias: {}, dirtyKv: {}, dirtyEnt: {}, dirtyTk: {}, gone: {}, signedIn: false, email: '' }, ptCloud);
     let ptCloudBooting = true;
     window.addEventListener('load', () => setTimeout(() => { ptCloudBooting = false; }, 1500));
     let ptFb = null, ptCloudUser = null, ptCloudBusy = false, ptCloudTimer = 0, ptCloudApplying = false;
@@ -10386,6 +10440,7 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
     function ptBlobToDataUrl(blob){ return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.onerror = () => rej(r.error); r.readAsDataURL(blob); }); }
     async function ptCloudShrink(src){
       const blob = src instanceof Blob ? src : await (await fetch(src)).blob();
+      if (blob.type.startsWith(PT_SEAL_TYPE)) return await ptBlobToDataUrl(blob); // 암호문은 줄이지 않고 그대로
       const url = URL.createObjectURL(blob);
       try {
         const im = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
@@ -10422,11 +10477,22 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
       cache.set(id, blob); return blob;
     }
     // 백업 글 안의 사진(Blob·큰 dataUrl)을 사진 문서로 빼고 자리에 번호만 남김
+    const ptCloudImgIds = j => new Set([...String(j || '').matchAll(/"__img(?:Url)?":"([^"]+)"/g)].map(m => m[1]));
+    // 글에서 빠졌거나 잠그기 전 원본이었던 사진을 계정에서도 지움 (다른 글이 쓰고 있으면 둠)
+    async function ptCloudSweep(){
+      const ids = Object.keys(ptCloud.gone || {}); if (!ids.length) return;
+      const { fs } = ptFb, used = new Set();
+      (await fs.getDocs(ptCol('entries'))).docs.forEach(d => ptCloudImgIds(d.data().j).forEach(id => used.add(id)));
+      for (const id of ids) {
+        if (!used.has(id)) { await fs.deleteDoc(ptDocRef('img', id)); delete ptCloud.imgUp[id]; Object.keys(ptCloud.alias).forEach(k => { if (ptCloud.alias[k] === id) delete ptCloud.alias[k]; }); }
+        delete ptCloud.gone[id]; ptCloudSaveMeta();
+      }
+    }
     async function ptCloudPack(value){
       if (value instanceof Blob) return { __img: await ptCloudPutImg(value) };
       if (typeof value === 'string' && value.startsWith('data:image') && value.length > 50000) return { __imgUrl: await ptCloudPutImg(value) };
       if (Array.isArray(value)) { const out = []; for (const v of value) out.push(await ptCloudPack(v)); return out; }
-      if (value && typeof value === 'object') { const out = {}; for (const [k, v] of Object.entries(value)) out[k] = await ptCloudPack(v); return out; }
+      if (value && typeof value === 'object') { const out = {}; for (const [k, v] of Object.entries(value)) { if (v instanceof Blob && v.type === PT_SEAL_TYPE + '-full') continue; if (k === 'fiv') continue; out[k] = await ptCloudPack(v); } return out; }
       return value;
     }
     async function ptCloudUnpack(value, cache){
@@ -10443,9 +10509,9 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
     async function ptCloudPush(){
       if (!ptCloudUser || ptCloudBusy) return false;
       const kv = Object.keys(ptCloud.dirtyKv), ent = Object.keys(ptCloud.dirtyEnt), tk = Object.keys(ptCloud.dirtyTk);
-      if (!kv.length && !ent.length && !tk.length) { ptCloud.lastSave = Date.now(); ptCloudSaveMeta(); ptCloudRender(); return true; }
+      if (!kv.length && !ent.length && !tk.length && !Object.keys(ptCloud.gone || {}).length) { ptCloud.lastSave = Date.now(); ptCloudSaveMeta(); ptCloudRender(); return true; }
       ptCloudBusy = true; ptCloudRender('저장하는 중이에요…');
-      const { fs } = ptFb; const ts = fs.serverTimestamp();
+      const { fs } = ptFb; const ts = fs.serverTimestamp(); let newer = false;
       try {
         for (const key of kv) {
           const t = ptCloud.kvT[key] || Date.now();
@@ -10464,10 +10530,18 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
           for (const id of ent) {
             const t = ptCloud.entT[id] || Date.now();
             const rec = byId.get(String(id));
-            if (!rec) await fs.setDoc(ptDocRef('entries', String(id)), { del: true, t, ts });
+            const old = await fs.getDoc(ptDocRef('entries', String(id))), oldD = old.exists() ? old.data() : null, oldJ = oldD?.j || '';
+            // 다른 기기에서 잠근 글을 이 기기의 예전 내용으로 덮지 않음
+            if (rec && oldJ && Number(JSON.parse(oldJ).sealRev || 0) > Number(rec.sealRev || 0)) {
+              await ptBackupDBRequestRaw('readwrite', 'put', await ptCloudUnpack(JSON.parse(oldJ), new Map()));
+              ptCloud.entT[id] = oldD.t; delete ptCloud.dirtyEnt[id]; newer = true; continue;
+            }
+            const gone = ptCloudImgIds(oldJ);
+            if (!rec) { gone.forEach(x => { ptCloud.gone[x] = 1; }); ptCloudSaveMeta(); await fs.setDoc(ptDocRef('entries', String(id)), { del: true, t, ts }); }
             else {
               const j = JSON.stringify(await ptCloudPack(rec));
               if (j.length > 1000000) throw new Error('글 하나가 너무 길어서 올리지 못했어요.');
+              ptCloudImgIds(j).forEach(x => gone.delete(x)); gone.forEach(x => { ptCloud.gone[x] = 1; }); ptCloudSaveMeta();
               await fs.setDoc(ptDocRef('entries', String(id)), { j, t, ts });
             }
             delete ptCloud.dirtyEnt[id];
@@ -10480,7 +10554,9 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
           else { const d = await ptCloudShrink(blob); if (d) await fs.setDoc(ptDocRef('tkimg', id), { d, t, ts }); }
           delete ptCloud.dirtyTk[id];
         }
+        await ptCloudSweep();
         ptCloud.lastSave = Date.now(); ptCloudSaveMeta(); ptCloudBusy = false; ptCloudRender();
+        if (newer) { setStatus('다른 기기에서 잠근 사진을 불러왔어요. 화면을 새로 고칠게요.'); setTimeout(() => location.reload(), 900); }
         return true;
       } catch (e) {
         ptCloudSaveMeta(); ptCloudBusy = false; ptCloudRender(); ptCloudError(e); return false;
@@ -10509,10 +10585,16 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
           }
           ptCloud.kvT[key] = d.t; delete ptCloud.dirtyKv[key]; changed++;
         }
-        const cache = new Map();
+        const cache = new Map(); let locals = null;
         for (const docSnap of entSnap.docs) {
           const d = docSnap.data(); seen(d); const id = docSnap.id;
-          if ((ptCloud.entT[id] || 0) >= (d.t || 0)) continue;
+          // 잠그거나 푼 횟수가 앞선 쪽이 이김: 예전 내용을 가진 기기가 잠금을 되돌리지 못하게
+          let lead = 0;
+          const mine = (locals ||= await ptBackupDBRequestRaw('readonly', 'getAll') || []).find(e => String(e.id) === id);
+          if (mine && !d.del) lead = Number(JSON.parse(d.j).sealRev || 0) - Number(mine.sealRev || 0);
+          if (lead < 0) { ptCloud.entT[id] = Math.max(Date.now(), (d.t || 0) + 1); ptCloud.dirtyEnt[id] = 1; continue; }
+          if (lead === 0 && (ptCloud.entT[id] || 0) >= (d.t || 0)) continue;
+          ptCloud.imgUp = {};
           if (d.del) await ptBackupDBRequestRaw('readwrite', 'delete', isNaN(Number(id)) ? id : (await ptBackupDBRequestRaw('readonly', 'getAll')).find(e => String(e.id) === id)?.id ?? id);
           else await ptBackupDBRequestRaw('readwrite', 'put', await ptCloudUnpack(JSON.parse(d.j), cache));
           ptCloud.entT[id] = d.t; delete ptCloud.dirtyEnt[id]; changed++;
@@ -10557,7 +10639,7 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
         try { for (const e of (await ptBackupDBRequestRaw('readonly', 'getAll') || [])) await ptBackupDBRequestRaw('readwrite', 'delete', e.id); } catch (e) {}
         try { const db = await ptTkDB(); await new Promise((res, rej) => { const tx = db.transaction('imgs', 'readwrite'); tx.objectStore('imgs').clear(); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); } catch (e) {}
       } finally { ptCloudApplying = false; }
-      ptCloud = { auto: ptCloud.auto, lastPull: 0, lastSave: 0, kvT: {}, entT: {}, tkT: {}, imgUp: {}, alias: {}, dirtyKv: {}, dirtyEnt: {}, dirtyTk: {}, signedIn: false, email: '' };
+      ptCloud = { auto: ptCloud.auto, lastPull: 0, lastSave: 0, kvT: {}, entT: {}, tkT: {}, imgUp: {}, alias: {}, dirtyKv: {}, dirtyEnt: {}, dirtyTk: {}, gone: {}, signedIn: false, email: '' };
       ptCloudSaveMeta();
     }
     function ptCloudError(e){
@@ -11055,7 +11137,7 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
       if (backupCropTarget.kind === 'draft') return backupDraftImages[backupCropTarget.index] || null;
       if (backupCropTarget.kind === 'photoDraft') return photoDraftImages[backupCropTarget.index] || null;
       if (backupCropTarget.kind === 'versionDraft') return backupDraftVersionImages[backupCropTarget.index] || null;
-      const entry = backupEntriesData.find(item => item.id === backupCropTarget.entryId);
+      const entry = paPlain(backupEntriesData.find(item => item.id === backupCropTarget.entryId));
       if (backupCropTarget.kind === 'versionSaved') {
         const version = (Array.isArray(entry?.versions) ? entry.versions : []).find(item => String(item.id) === String(backupCropTarget.versionId));
         return version?.images?.[backupCropTarget.index] || null;
@@ -11116,6 +11198,7 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
 
     async function persistBackupEntryAfterImageEdit(entry) {
       if (backupStorageMode !== 'indexedDB') throw new Error('기존 백업 저장소에 연결되지 않아 이미지 편집 내용을 저장하지 않았습니다.');
+      if (await paPersistOpen(entry)) return true;
       await backupDBRequest('readwrite', 'put', entry);
       return true;
     }
@@ -11129,7 +11212,7 @@ footwear|suede chelsea boots|스웨이드 첼시 부츠|m|classic,casual|발목 
       image.crop = { x: crop.x, y: crop.y, zoom: crop.zoom };
       image.ratio = crop.ratio;
       if (['saved','photoSaved','versionSaved'].includes(backupCropTarget.kind)) {
-        const entry = backupEntriesData.find(item => item.id === backupCropTarget.entryId);
+        const entry = paPlain(backupEntriesData.find(item => item.id === backupCropTarget.entryId));
         try {
           await persistBackupEntryAfterImageEdit(entry);
           if (entry.kind === 'photo') renderPhotoGallery();
@@ -12124,7 +12207,7 @@ function backupGetEntryVersions(entry) {
     }
 
     function editPhotoArchiveEntry(id) {
-      const entry=backupEntriesData.find(item=>item.id===id && item.kind==='photo'); if(!entry) return;
+      const entry=paPlain(backupEntriesData.find(item=>item.id===id && item.kind==='photo')); if(!entry||(entry.seal&&paSeal?.id!==id)) return;
       photoEditingId=id;
       document.getElementById('photoArchiveTitleInput').value=entry.title || '';
       document.getElementById('photoArchiveNoteInput').value=entry.description || '';
@@ -12150,11 +12233,12 @@ function backupGetEntryVersions(entry) {
       };
       try {
         if(backupStorageMode!=='indexedDB') throw new Error('기존 백업 저장소가 연결되지 않아 사진 저장을 중단했습니다.');
+        record=await paSealForSave(record,existing);
         await backupDBRequest('readwrite','put',record);
       } catch (error) { setStatus(`사진 저장을 중단했습니다: ${error.message || '기존 저장소를 확인해주세요.'}`); return; }
       const index=backupEntriesData.findIndex(item=>item.id===record.id);
       if(index>=0) backupEntriesData[index]=record; else backupEntriesData.unshift(record);
-      resetPhotoArchiveDraft(); renderPhotoGallery(); showPhotoArchiveView('grid'); setStatus('사진 갤러리에 저장했습니다.');
+      resetPhotoArchiveDraft(); if(record.seal){paRelock(true);paSel=null;} renderPhotoGallery(); showPhotoArchiveView('grid'); setStatus(record.seal?'고친 내용을 다시 잠가서 저장했어요.':'사진 갤러리에 저장했습니다.');
     }
 
     async function deletePhotoArchiveEntry() {
@@ -12180,7 +12264,7 @@ function backupGetEntryVersions(entry) {
       document.querySelectorAll('[data-archive-section]').forEach(button=>button.addEventListener('click',()=>switchBackupArchiveSection(button.dataset.archiveSection)));
       document.getElementById('photoArchiveNew').addEventListener('click',createPhotoArchiveEntry);
       document.getElementById('photoArchiveBack').addEventListener('click',()=>{renderPhotoGallery();showPhotoArchiveView('grid');});
-      document.getElementById('photoArchiveCancel').addEventListener('click',()=>{resetPhotoArchiveDraft();showPhotoArchiveView('grid');});
+      document.getElementById('photoArchiveCancel').addEventListener('click',()=>{resetPhotoArchiveDraft();if(paSeal){paRelock(true);paSel=null;renderPhotoGallery();}showPhotoArchiveView('grid');});
       document.getElementById('photoArchiveEdit').addEventListener('click',()=>editPhotoArchiveEntry(photoCurrentEntryId));
       document.getElementById('photoArchiveDelete').addEventListener('click',deletePhotoArchiveEntry);
       document.getElementById('photoArchiveSave').addEventListener('click',savePhotoArchiveEntry);
@@ -14254,6 +14338,218 @@ function backupGetEntryVersions(entry) {
     let ptPromptWidth = 0;
     window.addEventListener('resize', () => { if (ptPromptWidth === innerWidth) return; ptPromptWidth = innerWidth; document.querySelectorAll('.pe-row textarea').forEach(field => { field.style.height = 'auto'; field.style.height = field.scrollHeight + 'px'; }); });
     window.ptPromptForget = () => { ptPromptState.entry = null; ptPromptState.map.clear(); };
+
+    // ===== v26: 사진 글 가리기 — 흐리게 / 잠그기(비밀번호로 암호화) =====
+    // 잠근 글에는 제목·카테고리·날짜만 그대로 남고, 사진·메모·태그·출처는 AES-GCM 암호문으로만 저장된다.
+    const PT_SEAL_TYPE = 'application/x-ptseal', PT_SEAL_ITER = 600000;
+    const PT_SEAL_KEEP = ['id', 'kind', 'title', 'category', 'hideAll', 'pinned', 'pinnedAt', 'createdAt', 'updatedAt'];
+    const PT_LOCK_SVG = '<svg class="pt-lk" viewBox="0 0 20 20" aria-hidden="true"><rect x="4.2" y="9" width="11.6" height="8" rx="1.8"/><path d="M6.8 9V6.4a3.2 3.2 0 0 1 6.4 0V9"/></svg>';
+    const PT_EYE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+    var paSeal = null;          // 지금 연 잠긴 글 하나: {id, mk, view, hold}. 메모리에만 있고 저장하지 않음
+    var paShown = null, paForce = null, paCov = null, paSealBusy = false;
+    const ptB64 = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 8192) s += String.fromCharCode(...u8.subarray(i, i + 8192)); return btoa(s); };
+    const ptUnB64 = text => Uint8Array.from(atob(text), c => c.charCodeAt(0));
+    const ptPwNorm = text => String(text || '').normalize('NFC').trim();
+    const ptRand = n => crypto.getRandomValues(new Uint8Array(n));
+    async function ptKek(pw, salt, iter) {
+      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(ptPwNorm(pw)), 'PBKDF2', false, ['deriveKey']);
+      return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: iter }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+    }
+    const ptEnc = async (key, bytes) => { const iv = ptRand(12); return { iv: ptB64(iv), out: new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, bytes)) }; };
+    const ptDec = async (key, iv, bytes) => new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: ptUnB64(iv) }, key, bytes));
+    const ptMkImport = raw => crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']);
+    async function ptSealKeyNew(pw, hint) {
+      const salt = ptRand(16), raw = ptRand(32), w = await ptEnc(await ptKek(pw, salt, PT_SEAL_ITER), raw), mk = await ptMkImport(raw); raw.fill(0);
+      return { mk, lock: { v: 1, salt: ptB64(salt), iter: PT_SEAL_ITER, kiv: w.iv, key: ptB64(w.out), hint: String(hint || '').trim().slice(0, 60) } };
+    }
+    // 비밀번호가 틀리면 null
+    async function ptSealKeyOpen(seal, pw) {
+      let raw; try { raw = await ptDec(await ptKek(pw, ptUnB64(seal.salt), seal.iter), seal.kiv, ptUnB64(seal.key)); } catch (e) { return null; }
+      const mk = await ptMkImport(raw); raw.fill(0); return mk;
+    }
+    const ptImgBlob = async image => image.blob || await (await fetch(image.dataUrl)).blob();
+    // 목록용 흐린 색: 사진 전체를 색 12칸으로 줄이고 서로 섞은 값만 남김 (형태는 복원할 수 없음)
+    async function ptSealTint(blob) {
+      const url = URL.createObjectURL(blob);
+      try {
+        const im = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+        const cv = document.createElement('canvas'); cv.width = 60; cv.height = 80; const c = cv.getContext('2d', { willReadFrequently: true }); c.drawImage(im, 0, 0, 60, 80);
+        const d = c.getImageData(0, 0, 60, 80).data, cell = Array.from({ length: 12 }, () => [0, 0, 0]);
+        for (let y = 0; y < 80; y++) for (let x = 0; x < 60; x++) { const k = Math.floor(y / 20) * 3 + Math.floor(x / 20), p = (y * 60 + x) * 4; for (let j = 0; j < 3; j++) cell[k][j] += d[p + j] / 400; }
+        const mean = [0, 1, 2].map(j => cell.reduce((n, v) => n + v[j], 0) / 12), grey = (mean[0] + mean[1] + mean[2]) / 3, lift = Math.max(-70, Math.min(70, 158 - grey)) * .75;
+        return cell.map(v => '#' + v.map((n, j) => Math.max(0, Math.min(255, Math.round((n * .5 + mean[j] * .5 + lift) / 8) * 8)).toString(16).padStart(2, '0')).join(''));
+      } catch (e) { return null; } finally { URL.revokeObjectURL(url); }
+    }
+    const ptTintUrls = new Map();
+    function ptTintUrl(tint) {
+      const key = tint.join(''); if (ptTintUrls.has(key)) return ptTintUrls.get(key);
+      const a = document.createElement('canvas'); a.width = 3; a.height = 4; const c = a.getContext('2d'); tint.forEach((h, i) => { c.fillStyle = h; c.fillRect(i % 3, Math.floor(i / 3), 1, 1); });
+      const b = document.createElement('canvas'); b.width = 48; b.height = 64; const o = b.getContext('2d'); o.imageSmoothingEnabled = true; o.imageSmoothingQuality = 'high'; o.drawImage(a, .5, .5, 2, 3, 0, 0, 48, 64);
+      const url = b.toDataURL('image/png'); ptTintUrls.set(key, url); return url;
+    }
+    async function ptSealMake(entry, mk, lock, look) {
+      const images = paImgs(entry), photos = [], info = [], same = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+      if (!images.length) throw new Error('잠글 사진이 없어요.');
+      for (const image of images) {
+        const blob = await ptImgBlob(image), raw = new Uint8Array(await blob.arrayBuffer());
+        let lite = raw, liteType = blob.type || 'image/jpeg', full = null;
+        if (raw.length > 700000) {
+          const small = await ptCloudShrink(blob); if (!small) throw new Error('사진 하나가 너무 커서 잠그지 못했어요.');
+          lite = ptUnB64(small.split(',')[1]); liteType = 'image/jpeg'; full = await ptEnc(mk, raw);
+          if (!same(await ptDec(mk, full.iv, full.out), raw)) throw new Error('암호화한 사진을 확인하지 못했어요.');
+        }
+        const e = await ptEnc(mk, lite);
+        if (!same(await ptDec(mk, e.iv, e.out), lite)) throw new Error('암호화한 사진을 확인하지 못했어요.');
+        photos.push({ iv: e.iv, lite: new Blob([e.out], { type: PT_SEAL_TYPE }), ...(full ? { fiv: full.iv, full: new Blob([full.out], { type: PT_SEAL_TYPE + '-full' }) } : {}) });
+        const { blob: _b, dataUrl: _d, ...rest } = image; info.push({ rest, type: blob.type || 'image/jpeg', liteType });
+      }
+      const keep = {}, rest = {};
+      Object.entries(entry).forEach(([k, v]) => { if (PT_SEAL_KEEP.includes(k)) keep[k] = v; else if (!['images', 'seal', 'sealRev', 'cover'].includes(k)) rest[k] = v; });
+      const body = await ptEnc(mk, new TextEncoder().encode(JSON.stringify({ rest, info })));
+      const tint = look === 'tint' ? await ptSealTint(await ptImgBlob(images[0])) : null;
+      return { ...keep, category: paCatOf(entry), images: [], sealRev: Number(entry.sealRev || 0) + (entry.seal ? 0 : 1), seal: { ...lock, look: look === 'tint' ? 'tint' : 'plain', ...(tint ? { tint } : {}), biv: body.iv, body: ptB64(body.out), photos } };
+    }
+    const ptSealLock = seal => Object.fromEntries(['v', 'salt', 'iter', 'kiv', 'key', 'hint'].map(k => [k, seal[k]]));
+    async function ptSealRead(entry, mk) {
+      const { rest, info } = JSON.parse(new TextDecoder().decode(await ptDec(mk, entry.seal.biv, ptUnB64(entry.seal.body))));
+      const images = [];
+      for (let i = 0; i < info.length; i++) {
+        const p = entry.seal.photos[i], useFull = !!p?.full, src = useFull ? p.full : p?.lite;
+        if (!src) throw new Error('사진을 아직 다 받지 못했어요. 설정 › 로그인에서 불러오기를 눌러 주세요.');
+        const out = await ptDec(mk, useFull ? p.fiv : p.iv, new Uint8Array(await src.arrayBuffer()));
+        images.push({ ...info[i].rest, blob: new Blob([out], { type: useFull ? info[i].type : info[i].liteType }) });
+      }
+      return { ...entry, ...rest, images };
+    }
+    // 연 글이면 풀린 내용을, 아니면 저장된 그대로
+    function paPlain(entry) { return entry?.seal && paSeal?.id === entry.id ? paSeal.view : entry; }
+    function paForget(entry) { paImgs(entry).forEach(image => { const url = paUrls.get(image.blob); if (url) { URL.revokeObjectURL(url); paUrls.delete(image.blob); } }); }
+    function paRelock(force) {
+      if (!paSeal || (paSeal.hold && !force)) return false;
+      if (ptFV) ptFullClose();
+      paForget(paSeal.view); paSeal = null; return true;
+    }
+    // 저장: 잠긴 글을 고쳤으면 다시 잠가서 저장
+    async function paSealForSave(record, existing) {
+      if (!existing) return record;
+      const next = { ...record, ...(existing.sealRev ? { sealRev: existing.sealRev } : {}), ...(existing.cover ? { cover: existing.cover } : {}) };
+      if (!existing.seal) return next;
+      if (paSeal?.id !== existing.id) throw new Error('잠금이 다시 걸렸어요. 글을 열고 다시 고쳐 주세요.');
+      return ptSealMake({ ...next, seal: existing.seal }, paSeal.mk, ptSealLock(existing.seal), existing.seal.look);
+    }
+    async function paPut(next) {
+      if (backupStorageMode !== 'indexedDB') throw new Error('기존 백업 저장소가 연결되지 않았어요.');
+      await backupDBRequest('readwrite', 'put', next);
+      const at = backupEntriesData.findIndex(item => item.id === next.id); if (at >= 0) backupEntriesData[at] = next;
+    }
+    async function paPersistOpen(view) {
+      const raw = backupEntriesData.find(item => item.id === view.id);
+      if (!raw?.seal) return false;
+      if (paSeal?.id !== view.id) throw new Error('잠금이 다시 걸렸어요.');
+      await paPut(await ptSealMake({ ...view, seal: raw.seal }, paSeal.mk, ptSealLock(raw.seal), raw.seal.look)); return true;
+    }
+    const paVault = () => backupEntriesData.filter(entry => entry.seal).sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')))[0]?.seal || null;
+
+    // --- 화면 ---
+    function ptPwField(name, label, extra = '') {
+      return `<span class="pg-f"><input type="text" class="pt-pw" name="${name}" lang="ko" placeholder="${label}" aria-label="${label}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="100"><button type="button" class="pg-eye" data-pw-eye aria-label="비밀번호 보기" aria-pressed="false">${PT_EYE_SVG}</button>${extra}</span>`;
+    }
+    function paGateHtml(entry) {
+      const hint = entry.seal.hint;
+      return `<div class="pa-sel pa-gate"><span class="pg-k">SEALED</span><b class="pg-t">잠긴 사진</b>${hint ? `<p class="pg-h">힌트 · ${paEsc(hint)}</p>` : ''}
+        <form data-pa-gate autocomplete="off">${ptPwField('pw', '비밀번호', '<button type="submit" class="pg-go">열기 →</button>')}<p class="pg-m" role="alert"></p></form>
+        <div class="pt-acts"><button type="button" data-paa="del">지우기</button><button type="button" data-paa="close">닫기</button></div></div>`;
+    }
+    function paCoverHtml(entry) {
+      if (paCov?.id !== entry.id) return '';
+      const now = entry.seal ? 'lock' : entry.cover === 'blur' ? 'blur' : 'none', mode = paCov.mode || now, look = paCov.look || entry.seal?.look || 'plain', vault = paVault();
+      const ops = [['none', '그대로'], ['blur', '흐리게'], ['lock', '잠그기']].map(([k, l]) => `<button type="button" data-cov="${k}" class="${mode === k ? 'on' : ''}" aria-pressed="${mode === k}">${l}</button>`).join('');
+      if (mode !== 'lock') return `<div class="pa-cov"><div class="pc-op">${ops}</div></div>`;
+      const looks = [['tint', '흐린 색'], ['plain', '단색']].map(([k, l]) => `<button type="button" data-look="${k}" class="${look === k ? 'on' : ''}" aria-pressed="${look === k}"><span class="pa-im ${k === 'tint' ? 'lk-a' : 'lk-b'}">${k === 'tint' && paCov.tint ? `<img src="${ptTintUrl(paCov.tint)}" alt="">` : ''}${PT_LOCK_SVG}</span>${l}</button>`).join('');
+      const go = '<button type="submit" class="pg-go">잠그기 →</button>';
+      const form = entry.seal ? '' : vault
+        ? `<form data-pa-lock autocomplete="off">${ptPwField('pw', '비밀번호', go)}<p class="pg-m" role="alert"></p>${vault.hint ? `<p class="pc-n">힌트 · ${paEsc(vault.hint)}</p>` : ''}</form>`
+        : `<form data-pa-lock autocomplete="off">${ptPwField('pw', '새 비밀번호')}${ptPwField('pw2', '한 번 더')}<span class="pg-f"><input type="text" name="hint" placeholder="힌트 (선택)" aria-label="힌트" autocomplete="off" maxlength="60">${go}</span><p class="pg-m" role="alert"></p><p class="pc-n">비밀번호를 잊으면 잠근 사진은 다시 열 수 없어요. 길수록 안전하고, 힌트는 누구에게나 보여요.</p></form>`;
+      return `<div class="pa-cov"><div class="pc-op">${ops}</div><div class="pc-lk" role="group" aria-label="목록에서 보일 모양">${looks}</div>${form}</div>`;
+    }
+    function paCellHtml(entry) {
+      if (entry.seal) return entry.seal.look === 'tint' && entry.seal.tint ? `<span class="pa-im lk-a"><img src="${ptTintUrl(entry.seal.tint)}" alt="잠긴 사진">${PT_LOCK_SVG}</span>` : `<span class="pa-im lk-b" role="img" aria-label="잠긴 사진">${PT_LOCK_SVG}</span>`;
+      const imgs = paImgs(entry);
+      return `<span class="pa-im${entry.cover === 'blur' ? ' bl' : ''}"><img src="${paEsc(paUrl(imgs[0]))}" alt="">${imgs.length > 1 ? `<span class="pa-num" aria-label="사진 ${imgs.length}장">${imgs.length}</span>` : ''}</span>`;
+    }
+    const paCovered = entry => !!entry && ((entry.seal && paSeal?.id !== entry.id) || (entry.cover === 'blur' && paShown !== entry.id));
+    // 잠근 뒤 계정에 있던 원본 지우기
+    async function paSealPushed() {
+      if (!ptCloud.signedIn) return '사진을 잠갔어요.';
+      if (!ptCloud.auto) return '사진을 잠갔어요. 설정 › 로그인에서 ‘지금 저장’을 눌러야 계정에 있던 원본도 지워져요.';
+      const done = await ptCloudPush();
+      return done && !Object.keys(ptCloud.gone || {}).length ? '사진을 잠갔어요. 계정에 있던 원본도 지웠어요.' : '사진을 잠갔어요. 계정에 있던 원본은 인터넷에 연결되면 지워요.';
+    }
+    async function paSetCover(id, mode) {
+      const raw = backupEntriesData.find(item => item.id === id), view = paPlain(raw); if (!raw || paCovered(raw) && raw.seal) return;
+      const { seal, cover, ...rest } = view;
+      const next = { ...rest, ...(mode === 'blur' ? { cover: 'blur' } : {}), ...(seal ? { sealRev: Number(raw.sealRev || 0) + 1 } : {}) };
+      if (mode === 'none' && seal && !confirm('잠금을 풀까요? 비밀번호 없이 보이고, 암호화도 풀려요.')) return;
+      if (mode === 'blur' && seal && !confirm('잠금을 풀고 흐리게만 할까요? 암호화가 풀려요.')) return;
+      await paPut(next); if (seal) { paSeal = null; } paShown = id; paCov = { id }; renderPhotoGallery();
+      setStatus(mode === 'blur' ? '이제 목록에서 흐리게 보여요.' : seal ? '잠금을 풀었어요.' : '이제 그대로 보여요.');
+    }
+    async function paGateSubmit(form) {
+      if (paSealBusy) return; const raw = backupEntriesData.find(item => item.id === paSel), msg = form.querySelector('.pg-m'), pw = form.elements.pw.value, go = form.querySelector('.pg-go');
+      if (!raw?.seal) return; if (!ptPwNorm(pw)) { msg.textContent = '비밀번호를 적어 주세요.'; return; }
+      paSealBusy = true; go.disabled = true; msg.textContent = '여는 중이에요…';
+      try {
+        const mk = await ptSealKeyOpen(raw.seal, pw);
+        if (!mk) { msg.textContent = '비밀번호가 달라요.'; form.elements.pw.select(); return; }
+        const view = await ptSealRead(raw, mk);
+        if (document.visibilityState === 'hidden' || paSel !== raw.id) return;
+        paSeal = { id: raw.id, mk, view, hold: false }; paIdx = 0; renderPhotoGallery(); setStatus('사진을 열었어요. 닫거나 앱을 나가면 다시 잠겨요.');
+      } catch (err) { msg.textContent = `열지 못했어요: ${err.message || '다시 시도해 주세요.'}`; }
+      finally { paSealBusy = false; go.disabled = false; }
+    }
+    async function paLockSubmit(form) {
+      if (paSealBusy) return; const raw = backupEntriesData.find(item => item.id === paSel), msg = form.querySelector('.pg-m'), pw = form.elements.pw.value, go = form.querySelector('.pg-go'), vault = paVault();
+      if (!raw || raw.seal) return;
+      if (!crypto?.subtle) { msg.textContent = '이 주소에서는 암호화를 쓸 수 없어요. https 주소로 열어 주세요.'; return; }
+      if (!ptPwNorm(pw)) { msg.textContent = '비밀번호를 적어 주세요.'; return; }
+      if (!vault) {
+        if ([...ptPwNorm(pw)].length < 4) { msg.textContent = '비밀번호는 네 글자 이상으로 정해 주세요.'; return; }
+        if (ptPwNorm(pw) !== ptPwNorm(form.elements.pw2.value)) { msg.textContent = '두 번 적은 비밀번호가 서로 달라요.'; return; }
+        const hint = ptPwNorm(form.elements.hint.value); if (hint && hint.includes(ptPwNorm(pw))) { msg.textContent = '힌트에 비밀번호가 그대로 들어 있어요.'; return; }
+      }
+      paSealBusy = true; go.disabled = true; msg.textContent = '잠그는 중이에요…';
+      try {
+        if (vault && !(await ptSealKeyOpen(vault, pw))) { msg.textContent = '전에 정한 비밀번호와 달라요.'; return; }
+        const { mk, lock } = await ptSealKeyNew(pw, vault ? vault.hint : form.elements.hint.value);
+        const { cover, ...plain } = raw;
+        await paPut(await ptSealMake(plain, mk, lock, paCov?.look || 'plain'));
+        paForget(raw); if (paSel === raw.id) { if (ptFV) ptFullClose(); paSel = null; paCov = null; } renderPhotoGallery(); setStatus('사진을 잠갔어요.');
+        setStatus(await paSealPushed());
+      } catch (err) { msg.textContent = `잠그지 못했어요: ${err.message || '다시 시도해 주세요.'}`; }
+      finally { paSealBusy = false; go.disabled = false; }
+    }
+    function paSealInit(grid) {
+      grid.addEventListener('submit', e => { e.preventDefault(); if (e.target.matches('[data-pa-gate]')) paGateSubmit(e.target); else if (e.target.matches('[data-pa-lock]')) paLockSubmit(e.target); });
+      grid.addEventListener('click', async e => {
+        const eye = e.target.closest('[data-pw-eye]');
+        if (eye) { const f = eye.parentElement.querySelector('input'), on = f.classList.toggle('show'); eye.classList.toggle('on', on); eye.setAttribute('aria-pressed', String(on)); eye.setAttribute('aria-label', on ? '비밀번호 가리기' : '비밀번호 보기'); return; }
+        const cov = e.target.closest('[data-cov]'), look = e.target.closest('[data-look]'); if (!cov && !look || paSealBusy) return;
+        const raw = backupEntriesData.find(item => item.id === paSel); if (!raw || !paCov) return;
+        try {
+          if (look) {
+            if (raw.seal) { if (raw.seal.look !== look.dataset.look) { paSealBusy = true; await paPut(await ptSealMake({ ...paPlain(raw), seal: raw.seal }, paSeal.mk, ptSealLock(raw.seal), look.dataset.look)); setStatus('목록에서 보일 모양을 바꿨어요.'); } paCov.look = null; renderPhotoGallery(); }
+            else { paCov.look = look.dataset.look; grid.querySelectorAll('[data-look]').forEach(b => { b.classList.toggle('on', b === look); b.setAttribute('aria-pressed', String(b === look)); }); }
+          } else if (cov.dataset.cov === 'lock') { paCov.mode = 'lock'; if (!paCov.tint) paCov.tint = await ptSealTint(await ptImgBlob(paImgs(paPlain(raw))[0])); renderPhotoGallery(); }
+          else if (cov.dataset.cov === (raw.seal ? 'lock' : raw.cover || 'none')) { paCov.mode = null; renderPhotoGallery(); }
+          else await paSetCover(raw.id, cov.dataset.cov);
+        } catch (err) { setStatus(`바꾸지 못했어요: ${err.message || '다시 시도해 주세요.'}`); }
+        finally { paSealBusy = false; }
+      });
+      const leave = () => { if (paSeal?.hold) return; const had = paRelock(); if (had || paShown) { paShown = null; paSel = null; paCov = null; renderPhotoGallery(); } };
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') leave(); });
+      window.addEventListener('pagehide', leave);
+      document.addEventListener('click', e => { if (e.target.closest('#appRoutebar [data-route], #openRoomSettings, [data-archive-section]')) leave(); }, true);
+    }
 
     // ===== 대표 사진 (목록 표지) =====
     let backupDraftCover = null;
